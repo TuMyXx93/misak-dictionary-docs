@@ -41,34 +41,10 @@
 ## 📸 Vista Previa del Sistema
 
 <p align="center">
-  <b>🖥️ Interfaz Principal y Búsqueda Inmersiva en Namtrik (Modo Oscuro & Claro)</b>
+  <b>🖥️ Interfaz Principal y Plataforma Educativa Namtrik</b>
 </p>
 <p align="center">
-  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.1.home-hero-dark.webp" width="48%" alt="Diccionario Misak Hero Dark Mode" />
-  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.2.home-hero-light.webp" width="48%" alt="Diccionario Misak Hero Light Mode" />
-</p>
-
-<p align="center">
-  <b>📚 Exploración por Campos Semánticos y Detalle Multimedia Cultural</b>
-</p>
-<p align="center">
-  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/2.1.dictionary-search-dark.webp" width="48%" alt="Búsqueda Semántica de Palabras Namtrik" />
-  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/2.2.dictionary-detail-dark.webp" width="48%" alt="Detalle de Palabra y Fonética" />
-</p>
-
-<p align="center">
-  <b>⚙️ Panel Administrativo y Gestión de Contenido Cultural (RBAC)</b>
-</p>
-<p align="center">
-  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/3.1.admin-dashboard-dark.webp" width="48%" alt="Panel Administrativo General" />
-  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/3.2.admin-words-management.webp" width="48%" alt="Gestión de Léxico y Validación" />
-</p>
-
-<p align="center">
-  <b>📱 Experiencia PWA Offline y Dispositivos Móviles</b>
-</p>
-<p align="center">
-  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/4.1.mobile-pwa-view.webp" width="30%" alt="Experiencia PWA Móvil" />
+  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.home.webp" width="85%" alt="Diccionario Cultural Misak - Vista Principal" />
 </p>
 
 ---
