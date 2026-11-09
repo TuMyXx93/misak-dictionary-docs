@@ -1,228 +1,122 @@
-# Diccionario Cultural Misak · Plataforma Enterprise 🌄
+# Wamtɵrmarɵpik — Diccionario Misak 🌄
 
 <p align="center">
   <a href="https://github.com/TuMyXx93/misak-dictionary-docs">
-    <img src="https://img.shields.io/badge/Status-v0.4.0--alpha.0-brightgreen?style=for-the-badge&logo=github" alt="Status" />
+    <img src="https://img.shields.io/badge/Status-v0.5.0--alpha.0-brightgreen?style=for-the-badge&logo=github" alt="Status v0.5.0-alpha.0" />
   </a>
-  <a href="https://github.com/TuMyXx93/misak-dictionary-docs">
-    <img src="https://img.shields.io/badge/Architecture-Clean_Architecture_+_DDD-blue?style=for-the-badge&logo=diagramsdotnet" alt="Architecture" />
+  <a href="docs/03-architecture/README.md">
+    <img src="https://img.shields.io/badge/Architecture-Clean_Architecture_+_SDD-0055AA?style=for-the-badge&logo=diagramsdotnet" alt="Architecture" />
   </a>
-  <a href="https://github.com/TuMyXx93/misak-dictionary-docs">
-    <img src="https://img.shields.io/badge/Monorepo-pnpm_Workspaces-yellow?style=for-the-badge&logo=pnpm" alt="Monorepo" />
+  <a href="docs/01-executive-reports/quality-and-accessibility-kpis.md">
+    <img src="https://img.shields.io/badge/Tests-994_Unit_+_13_Integration_PASS-E52D6D?style=for-the-badge&logo=vitest" alt="Tests" />
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
+    <img src="https://img.shields.io/badge/Patrimonio-Pueblo_Misak_(Guambia)-000000?style=for-the-badge" alt="Patrimonio Colectivo Misak" />
   </a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-5.9-blue.svg?style=flat-square&logo=typescript" alt="TypeScript 5.9" />
-  <img src="https://img.shields.io/badge/React-19.2-61DAFB.svg?style=flat-square&logo=react" alt="React 19" />
-  <img src="https://img.shields.io/badge/Fastify-5.6-000000.svg?style=flat-square&logo=fastify" alt="Fastify 5" />
-  <img src="https://img.shields.io/badge/Prisma-7.0-2D3748.svg?style=flat-square&logo=prisma" alt="Prisma 7" />
-  <img src="https://img.shields.io/badge/PostgreSQL-18.1-4169E1.svg?style=flat-square&logo=postgresql" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6.svg?style=flat-square&logo=typescript" alt="TypeScript 5.9" />
+  <img src="https://img.shields.io/badge/React-19.2-61DAFB.svg?style=flat-square&logo=react" alt="React 19.2" />
+  <img src="https://img.shields.io/badge/Vite-7.3-646CFF.svg?style=flat-square&logo=vite" alt="Vite 7.3" />
+  <img src="https://img.shields.io/badge/TailwindCSS-4.2-06B6D4.svg?style=flat-square&logo=tailwindcss" alt="TailwindCSS 4.2" />
+  <img src="https://img.shields.io/badge/Fastify-5.8-000000.svg?style=flat-square&logo=fastify" alt="Fastify 5.8" />
+  <img src="https://img.shields.io/badge/Prisma-7.4-2D3748.svg?style=flat-square&logo=prisma" alt="Prisma 7.4" />
+  <img src="https://img.shields.io/badge/PostgreSQL-18.6_+_pgvector-4169E1.svg?style=flat-square&logo=postgresql" alt="PostgreSQL 18.6" />
+  <img src="https://img.shields.io/badge/Node.js-24.15_LTS-339933.svg?style=flat-square&logo=nodedotjs" alt="Node 24.15 LTS" />
   <img src="https://img.shields.io/badge/pnpm-10.20-F69220.svg?style=flat-square&logo=pnpm" alt="pnpm 10.20" />
-  <img src="https://img.shields.io/badge/Node.js-24.15_LTS-339933.svg?style=flat-square&logo=nodedotjs" alt="Node 24" />
-  <img src="https://img.shields.io/badge/Biome-v2.4-60A5FA.svg?style=flat-square&logo=biome" alt="Biome v2" />
+  <img src="https://img.shields.io/badge/Biome-2.4-60A5FA.svg?style=flat-square&logo=biome" alt="Biome 2.4" />
 </p>
 
-> **Plataforma Enterprise de Preservación Cultural Digital para el Pueblo Indígena Misak (Guambiano) de Colombia.**  
-> Sistema de diccionario bilingüe Namtrik-Español diseñado con Clean Architecture, React 19, Fastify 5, PostgreSQL 18 y un sistema de validación comunitaria.
+> **Plataforma digital bilingüe (`Namtrik – Castellano`) dedicada a la preservación lingüística, la navegación semántica territorial y el gobierno editorial soberano del patrimonio léxico y audiovisual del Pueblo Indígena Misak (Resguardo de Guambia, Cauca, Colombia).**
 
 ---
 
-## 📌 Repositorio de Documentación y Especificaciones
+## 📌 Propósito de Este Repositorio Público (`misak-dictionary-docs`)
 
 > [!NOTE]
-> Este repositorio público contiene la **documentación técnica oficial, especificaciones de arquitectura, ADRs (Architecture Decision Records), guías de desarrollo y contratos de API** del proyecto **Diccionario Cultural Misak**. El código fuente de la aplicación se mantiene en un repositorio privado por razones de protección de propiedad intelectual y salvaguarda del patrimonio cultural digital.
+> Este repositorio aloja la **documentación ejecutiva oficial, informes de avance laboral, especificaciones funcionales, registros de decisiones arquitectónicas (`ADR-0001`..`ADR-0008`) y el Hub de Contexto "AI-Ready"** de **`Wamtɵrmarɵpik — Diccionario Misak`**.  
+> El código fuente propietario, la infraestructura interna y los volcados brutos del corpus se gestionan en un repositorio privado bajo estricta política de confidencialidad (**Zero-Leak Policy**) y salvaguarda del patrimonio colectivo del **Pueblo Misak**.
 
 ---
 
-## 📸 Vista Previa del Sistema
+## 📸 Vista Previa de la Plataforma
 
 <p align="center">
-  <b>🖥️ Interfaz Principal y Plataforma Educativa Namtrik</b>
+  <b>🖥️ Portada Territorial Scrollytelling y Constelación Semántica Namtrik</b>
 </p>
 <p align="center">
-  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.home.webp" width="85%" alt="Diccionario Cultural Misak - Vista Principal" />
+  <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.home.webp" width="85%" alt="Wamtɵrmarɵpik — Diccionario Misak - Vista Principal" />
 </p>
 
 ---
 
-## 📋 Tabla de Contenidos
+## 📊 Indicadores Consolidados del Ecosistema (`v0.5.0-alpha.0`)
 
-- [📖 Descripción General y Misión](#-descripción-general-y-misión)
-- [🛡️ Pilares del Sistema](#️-pilares-del-sistema)
-- [🛠️ Stack Tecnológico](#️-stack-tecnológico)
-- [🏗️ Arquitectura del Monorepo](#️-arquitectura-del-monorepo)
-- [📊 Cobertura y Métricas de Calidad](#-cobertura-y-métricas-de-calidad)
-- [🌐 Resumen de la API RESTful](#-resumen-de-la-api-restful)
-- [🚦 Fases del proyecto y Roadmap](#-fases-del-proyecto-y-roadmap)
-- [📚 Índice Completo de Documentación](#-índice-completo-de-documentación)
-- [📄 Licencia](#-licencia)
-
----
-
-## 📖 Descripción General y Misión
-
-El **Pueblo Misak** (Guambiano) habita principalmente en el departamento del Cauca, Colombia. Su lengua materna, el **Namtrik** (*Namuiwam*), representa la piedra angular de su cosmovisión, memoria ancestral y organización territorial.
-
-El **Diccionario Cultural Misak** es una plataforma pionera diseñada para la salvaguarda digital de la lengua y cultura Misak mediante tecnología web enterprise:
-
-* **Diccionario Bilingüe Interactivo**: Consulta léxica Namtrik - Español con pronunciación en audio, ejemplos de uso y taxonomía lingüística.
-* **Jerarquía Semántica Territorial**: Clasificación de conceptos ligada al territorio (Campos Semánticos, Subcampos y Microcampos).
-* **Storytelling Inmersivo**: Narrativas interactivas con animaciones sincronizadas al scroll (*scrollytelling*) que integran contexto histórico y cultural.
-* **PWA Offline-First**: Acceso asegurado en zonas rurales de baja conectividad mediante Service Workers y Workbox.
-* **Validación Comunitaria**: Contenidos supervisados y avalados por las autoridades del **Cabildo Indígena del Resguardo de Guambía**.
+| Dimensión del Proyecto | Indicador Verificado | Detalle Ejecutivo |
+| :--- | :--- | :--- |
+| **Taxonomía Semántica (`v1`)** | **`65` nodos recursivos + `7` Home Slots** | `4` Campos Semánticos activos (*Ya*, *Ya tul*, *Tra tul*, *Kau ushamera*), `18` Subcampos y `43` Microcampos/Subniveles + `3` campos en preparación (*Namui Nu Pirɵ*, *Namui Nu Isuik*, *Srɵ Wammera*). |
+| **Corpus Léxico Canónico (`v1`)** | **`1.351` sentidos · `1.451` formas Namtrik** | Modelo **`Sentido + Formas`** (`ADR-0003`) con variantes (`V. 1..3`), homónimos, neologismos, nombres científicos biológicos y entradas dialógicas. |
+| **Matriz de Equivalencias Bilingüe** | **`1.633` equivalencias indexadas** | Conexión simétrica `Namtrik ↔ Castellano` por glosa directa, sub-acepción, núcleo nominal, raíz morfológica y afinidad cultural (`ADR-0008`). |
+| **Catálogo Gramatical Oficial** | **`41` abreviaturas lingüísticas** | Normalizadas desde el documento oficial del **Equipo Lingüístico Misak**, con insignias interactivas accesibles y gestión dinámica protegida. |
+| **Pruebas Automatizadas (Vitest 4)** | **`994` tests unitarios (`138` suites) + `13` integración** | `554` tests frontend (`77` suites) + `440` tests backend (`61` suites) + suite PostgreSQL 18 real de ranking cultural (`100% PASS`). |
+| **Especificaciones SDD Completadas** | **`12` Specs (`Spec 001` – `Spec 012 v0.3.0`)** | Requisitos en sintaxis EARS, aceptación Gherkin, 8 ADRs canónicos y puertas de calidad automatizadas. |
+| **Identidad Visual y Accesibilidad** | **WCAG 2.2 AA / AAA (`21:1` en titulares)** | Paleta oficial de los 4 colores sagrados Misak (`#E52D6D`, `#0055AA`, `#FFFFFF`, `#000000`) y pila tipográfica compuesta para el grafema **`ɵ` (`U+0275`)**. |
 
 ---
 
-## 🛡️ Pilares del Sistema
+## 🧭 Arquitectura Documental del Repositorio
 
-### 📱 1. Web Client (Frontend)
-- **Framework**: React 19.2 + Vite 7.2 + TypeScript 5.9 + TailwindCSS 4.1
-- **PWA**: Soporte offline completo con `vite-plugin-pwa` (66 KB gzipped total bundle size).
-- **Animaciones**: Framer Motion 12 para transiciones culturales fluidas.
-- **Calidad**: 175 tests automatizados con Vitest (98.78% coverage).
+Explora cada sección según tu rol o necesidad (informes ejecutivos, evaluación funcional, arquitectura de sistemas o integración con agentes de IA):
 
-### ⚙️ 2. Backend Service (API REST)
-- **Framework**: Fastify 5.6 + Prisma 7.0 + PostgreSQL 18.1
-- **Patrón**: Clean Architecture (Domain, Application, Infrastructure, Presentation) + DDD.
-- **Seguridad**: Autenticación JWT (access 15m + refresh 7d) con Bcrypt y RBAC de 5 roles.
-- **Calidad**: 246 tests automatizados con Vitest (threshold de cobertura 80%).
+### 1. 🧠 [Hub de Contexto "AI-Ready" e Identidad del Equipo Lingüístico](docs/00-ai-context/README.md)
+*(Insumo estructurado para conectar con otros chats de IA y sesiones de investigación de marca)*
+- 📖 **[Identidad del Proyecto, Cosmovisión y Glosario Canónico](docs/00-ai-context/project-identity-and-glossary.md)** — Significado de *Wamtɵrmarɵpik*, *Namui Wam*, *Nupirau*, *Nuisuik* y los 7 campos semánticos.
+- 🎨 **[Canon Visual, Simbólico y Tipográfico Oficial](docs/00-ai-context/visual-and-typographic-canon.md)** — Los 4 colores sagrados Misak, historia de la Bandera (1980) y el Escudo *Nuisuik* (1988), y armonización del grafema `ɵ` (`U+0275`).
+- 🎯 **[Dossier Estratégico: Creación del Logo del Equipo Lingüístico Misak](docs/00-ai-context/linguistic-team-brand-brief.md)** — Brief integral (valores, semiótica en espiral, tejido *pɵrtsi*, grafema `ɵ` y especificaciones técnicas) para diseñar el tercer emblema de la galería oficial.
 
-### 🏛️ 3. Gobernanza Cultural
-- Proceso formal de revisión de término por el comité lingüístico (`cultural_reviewer`).
-- Trazabilidad y auditoría completa de modificaciones de términos (Event Sourcing audit patterns).
+### 2. 📊 [Informes Ejecutivos y Avances Laborales](docs/01-executive-reports/README.md)
+- 📌 **[Estado Ejecutivo Consolidado (`v0.5.0-alpha.0`)](docs/01-executive-reports/current-state-v0.5.0.md)** — Los 9 grandes logros en operación y resumen de métricas.
+- 🏛️ **[Bitácora de Hitos SDD (`Spec 001` a `Spec 012 v0.3.0`)](docs/01-executive-reports/sdd-milestones-log.md)** — Trazabilidad ejecutiva de cada especificación entregada.
+- 🧪 **[Indicadores de Calidad, Accesibilidad y Soberanía (KPIs)](docs/01-executive-reports/quality-and-accessibility-kpis.md)** — Cobertura de pruebas, WCAG 2.2, PWA rural y Principios CARE.
 
----
+### 3. ✨ [Módulos Funcionales y Experiencia de Usuario](docs/02-functional-modules/README.md)
+- 🌿 **[Taxonomía Semántica Recursiva y Modelo «Sentido + Formas»](docs/02-functional-modules/semantic-taxonomy-and-lexicon.md)** — Organización territorial de los `65` nodos y `1.351` sentidos.
+- 🔍 **[Buscador Global Híbrido Multinivel y UX Mobile/Desktop](docs/02-functional-modules/hybrid-search-and-ux.md)** — Fusión RRF, modal `<dialog>`, lupa flotante con persistencia canónica (`FabAnchor`), suite *Keyboard Geek* y *Deep Linking* anti-CLS.
+- 📖 **[Catálogo Dinámico de las 41 Abreviaturas Gramaticales](docs/02-functional-modules/abbreviations-and-grammar.md)** — Clasificación lingüística oficial e insignias interactivas.
+- 🔊 **[Sistema Multimedia Escalonado y Experiencia Offline Rural](docs/02-functional-modules/cultural-media-experience.md)** — Pronunciación nativa *single-instance*, streaming parcial y caché Workbox.
+- 🏛️ **[Gobierno Editorial, Ratificación Cultural y Gestión Taxonómica](docs/02-functional-modules/editorial-governance-workflow.md)** — Flujo de 4 ojos, editor multiforma, protección `409 Conflict` y 6 roles RBAC.
 
-## 🛠️ Stack Tecnológico
+### 4. 🏗️ [Arquitectura Conceptual del Sistema](docs/03-architecture/README.md)
+- 🌐 **[Topología del Sistema, Monorepo y Clean Architecture](docs/03-architecture/system-topology.md)**
+- 🗄️ **[Modelo Conceptual de Dominio](docs/03-architecture/domain-model-conceptual.md)**
+- 🎨 **[Arquitectura Frontend, Sistema de Diseño y PWA](docs/03-architecture/frontend-design-system.md)**
+- 🛡️ **[Soberanía de Datos Indígenas (CARE) y Postura de Seguridad](docs/03-architecture/data-sovereignty-and-security.md)**
 
-| Dominio | Tecnología | Versión | Propósito |
-|---|---|---|---|
-| **Runtime** | Node.js | `24.15.0 LTS` | Entorno de ejecución servidor y tooling |
-| **Package Manager** | pnpm | `10.20.0` | Gestión monorepo y workspaces ultrarrápidos |
-| **Linter / Formatter** | Biome | `v2.4+` | Toolchain unificada de análisis de código |
-| **Frontend Framework** | React | `19.2` | Interfaz declarativa de usuario |
-| **Build Tool** | Vite | `7.2` | Bundle y dev server ultrarrápido |
-| **Styles** | TailwindCSS | `4.1` | Motor de utilidades CSS |
-| **Backend Framework** | Fastify | `5.6` | HTTP server de alto rendimiento y bajo overhead |
-| **ORM** | Prisma | `7.0` | Mapeo objeto-relacional y migraciones tipadas |
-| **Database** | PostgreSQL | `18.1` | Base de datos relacional con extensiones `citext`, `pg_trgm`, `pgvector` |
-| **Testing** | Vitest | `4.0` | Suite de pruebas unitarias e integración |
-| **CI/CD** | GitHub Actions | Standard | Pipelines automáticos de Test, Lint y Build |
+### 5. 💡 [Registros de Decisiones Arquitectónicas (`ADR-0001` – `ADR-0008`)](docs/04-adr/README.md)
+- 📝 [ADR-0001: Adopción de Spec-Driven Development (SDD)](docs/04-adr/ADR-0001-spec-driven-development.md)
+- 📝 [ADR-0002: Arquitectura de Ingeniería Multi-Agente y Puertas de Calidad](docs/04-adr/ADR-0002-multi-agent-engineering-workflow.md)
+- 📝 [ADR-0003: Modelo Léxico Canónico «Sentido + Formas» y Ubicación Multinivel](docs/04-adr/ADR-0003-canonical-lexicon-sense-and-forms.md)
+- 📝 [ADR-0004: Sesión Administrativa Híbrida y Separación de Funciones en Gobierno Editorial](docs/04-adr/ADR-0004-editorial-governance-and-role-separation.md)
+- 📝 [ADR-0005: Almacenamiento Seguro de Medios Culturales, Validación Binaria y Streaming Parcial](docs/04-adr/ADR-0005-cultural-media-streaming-and-integrity.md)
+- 📝 [ADR-0006: Pila Tipográfica Compuesta y Armonización Métrica del Grafema Namtrik `ɵ` (`U+0275`)](docs/04-adr/ADR-0006-composite-typography-namtrik-grapheme.md)
+- 📝 [ADR-0007: Saneamiento Integral de Deuda Técnica, Unificación de Marca y Despliegue Endurecido](docs/04-adr/ADR-0007-technical-debt-sanitization-and-canonical-docs.md)
+- 📝 [ADR-0008: Matriz de Equivalencias Bilingüe, Búsqueda Híbrida RRF y Soberanía de Datos Indígenas](docs/04-adr/ADR-0008-bilingual-equivalence-matrix-and-hybrid-search.md)
 
----
-
-## 🏗️ Arquitectura del Monorepo
-
-```
-misak-dictionary/
-├── apps/
-│   ├── web-client/              # Client PWA React 19 + Vite 7 (175 tests)
-│   │   ├── src/                 # UI components, layout, sections, hooks
-│   │   └── docs/                # Documentación del cliente
-│   ├── backend-service/         # REST API Fastify 5 + Prisma 7 (246 tests)
-│   │   ├── src/                 # Clean Arch: domain, application, infrastructure, presentation
-│   │   └── prisma/              # Migraciones y esquema PostgreSQL
-│   └── prototypes/              # Prototipos interactivos de laboratorio
-├── packages/
-│   └── shared-types/            # Contratos de TypeScript compartidos entre Frontend y Backend
-├── docs/                        # Especificaciones maestras y guías
-├── scripts/                     # Scripts de automatización y verificación pnpm
-└── biome.json                   # Configuración global de formateo y linting
-```
+### 6. 🛣️ [Hoja de Ruta Estratégica (`Roadmap`)](docs/05-roadmap/roadmap.md) & [Historial de Versiones (`CHANGELOG.md`)](CHANGELOG.md)
 
 ---
 
-## 📊 Cobertura y Métricas de Calidad
+## 🏛️ Créditos Institucionales y Soberanía Patrimonial
 
-| Proyecto / App | Tests Pasar | Test Files | Cobertura | Build Size / Metrics |
-|---|---|---|---|---|
-| **Frontend (`web-client`)** | 175 / 175 (100%) | 16 archivos | **98.78%** | 66.37 KB (gzipped bundle) |
-| **Backend (`backend-service`)** | 246 / 246 (100%) | 24 archivos | **> 80.0%** | 27 endpoints (12 públicos, 12 CRUD admin, 3 auth) |
-| **Total Ecosistema** | **421 tests** | 40 archivos | **High Baseline** | Zero-leak linting con Biome v2 |
-
----
-
-## 🌐 Resumen de la API RESTful
-
-El backend expone 27 endpoints estructurados en dos bloques:
-
-1. **API Pública Diccionario (12 endpoints)**:
-   - `GET /api/v1/dictionary/words` — Búsqueda paginada y filtrado por idioma (Namtrik / Español).
-   - `GET /api/v1/dictionary/words/:id` — Detalle completo de palabra con multimedia y fonética.
-   - `GET /api/v1/dictionary/categories` — Jerarquía semántica de campos culturales.
-   - `GET /api/v1/dictionary/search` — Búsqueda full-text trigram.
-
-2. **API Administrativa & Auth (15 endpoints)**:
-   - `POST /api/v1/auth/login` — Autenticación JWT de administradores.
-   - `POST /api/v1/auth/refresh` — Renovación de access token.
-   - `POST /api/v1/auth/logout` — Revocación de sesión.
-   - `POST/PUT/DELETE /api/v1/admin/words` — Gestión CRUD protegida por roles (`super_admin`, `content_admin`, `cultural_reviewer`).
-
----
-
-## 🚦 Fases del proyecto y Roadmap
-
-- [x] **Fase 1: Fundación Enterprise (v0.1.0 - v0.4.0)** ✅
-  - Setup de Monorepo modular pnpm workspaces.
-  - Implementación del Web Client React 19 con PWA y 175 tests (98.78% coverage).
-  - Implementación del Backend Service Fastify 5 con Prisma 7 y 246 tests.
-  - Migración exitosa de linters a Biome v2.4.
-- [ ] **Fase 2: Motor Semántico & Multimedia (Q3 2026)** 🔄
-  - Motor de búsqueda con Vector Embeddings / ElasticSearch para búsqueda conceptual.
-  - Integración de CDN multimedia Cloudinary para clips fonéticos de audio.
-  - Panel Admin avanzado con workflow de aprobación de 3 pasos.
-- [ ] **Fase 3: Innovación Territorial & Móvil (Q4 2026)** 📅
-  - Mapas interactivos 3D del territorio Guambía vinculados al léxico.
-  - Lanzamiento de App Móvil nativa con React Native / Expo.
-
----
-
-## 📚 Índice Completo de Documentación
-
-Para explorar en detalle la arquitectura y guías del proyecto, ingresa a la carpeta [`docs/`](docs/):
-
-### 📌 Documentos Principales
-- 📖 [Visión General del Proyecto](docs/overview.md) — Objetivos culturales y alcance.
-- 🛠️ [Stack Tecnológico](docs/tech-stack.md) — Especificación de librerías y componentes.
-- 🚀 [Roadmap de Desarrollo](docs/roadmap.md) — Hitos y entregables por fases.
-
-### 🏗️ Arquitectura (`docs/architecture/`)
-- 📐 [Monorepo & Workspaces](docs/architecture/monorepo.md) — Configuración y comandos pnpm.
-- ⚙️ [Backend Clean Architecture](docs/architecture/backend-clean-arch.md) — Capas DDD y patrones.
-- 🎨 [Frontend Architecture](docs/architecture/frontend-architecture.md) — Diseño atómico y estado.
-- 🗄️ [Esquema de Base de Datos](docs/architecture/database-schema.md) — Diagrama relacional y migraciones Prisma.
-
-### 🌐 Especificación de API (`docs/api/`)
-- 📖 [Índice de API](docs/api/README.md) — Overview de comunicación HTTP.
-- 🔓 [Endpoints Públicos](docs/api/public-api.md) — Diccionario y búsquedas.
-- 🔐 [Endpoints Autenticados & RBAC](docs/api/auth-api.md) — Autenticación y administración.
-
-### 💡 Registros de Decisiones de Arquitectura (`docs/adr/`)
-- 📝 [ADR-001: Adopción de Monorepo con pnpm Workspaces](docs/adr/ADR-001-monorepo-pnpm.md)
-- 📝 [ADR-002: Implementación de Clean Architecture en Backend](docs/adr/ADR-002-clean-architecture.md)
-- 📝 [ADR-003: Selección de PostgreSQL 18 + Prisma 7](docs/adr/ADR-003-postgresql-prisma.md)
-- 📝 [ADR-004: Migración de Tooling a Biome v2](docs/adr/ADR-004-biome-over-eslint.md)
-- 📝 [ADR-005: Modelo de Gobernanza y Validación Cultural](docs/adr/ADR-005-cultural-preservation-approach.md)
-
-### 💻 Guías y Runbooks (`docs/guides/` & `docs/runbook/`)
-- 🟢 [Setup de Desarrollo Local](docs/guides/development-setup.md)
-- 🧪 [Estrategia de Testing & Calidad](docs/guides/testing-strategy.md)
-- 🏛️ [Proceso de Validación con Cabildo Misak](docs/guides/cultural-validation.md)
-- 🔄 [Pipelines CI/CD GitHub Actions](docs/runbook/ci-cd.md)
-- ☁️ [Estrategia de Despliegue](docs/runbook/deployment.md)
-
----
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia **MIT**. Consulta el archivo [`LICENSE`](LICENSE) para obtener más detalles.
+- **Entidad Titular**: **Cabildo Indígena del Resguardo de Guambia** (Cauca, Colombia)
+  - *Máma*, Liliana Pechené Muelas — Gobernadora
+  - *Taita*, Esteban Ussa Tombé — Vicegobernador
+- **Investigación y Curaduría Lingüística**: **Equipo Lingüístico Misak** (`lingumisak@gmail.com` · `cabildoguambia@yahoo.es`)
+- **Propiedad Intelectual Colectiva**: Todo el contenido lingüístico, simbólico, taxonómico y audiovisual en lengua **Namtrik** pertenece de manera inalienable al patrimonio colectivo del **Pueblo Indígena Misak**. La documentación técnica de este repositorio se publica con fines informativos, académicos y de transparencia institucional.
 
 ---
 
 <p align="center">
-  Desarrollado con ❤️ para la preservación del patrimonio lingüístico del <b>Pueblo Indígena Misak</b>.
+  <b>Wamtɵrmarɵpik — Diccionario Misak</b> · Preservación digital y soberanía lingüística del <b>Pueblo Indígena Misak</b>.
 </p>

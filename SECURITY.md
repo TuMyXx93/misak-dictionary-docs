@@ -1,40 +1,48 @@
-# Política de Seguridad 🛡️
+# Política de Seguridad y Salvaguarda Patrimonial 🛡️
 
-La seguridad y privacidad de los datos en la plataforma del **Diccionario Cultural Misak** es una prioridad fundamental, especialmente en lo relativo al resguardo de información y la integridad de los sistemas.
-
----
-
-## 📋 Versiones Respaldadas
-
-Actualmente proporcionamos actualizaciones de seguridad y correcciones para las siguientes versiones:
-
-| Versión | Soportada |
-|---|---|
-| `v0.4.x` | Yes ✅ |
-| `< v0.4.0` | No ❌ |
+La seguridad informática, la integridad editorial y la soberanía sobre el patrimonio lingüístico en **`Wamtɵrmarɵpik — Diccionario Misak`** constituyen una prioridad institucional de primer orden.
 
 ---
 
-## 🔒 Reporte de Vulnerabilidades
+## 📋 Versiones Soportadas
 
-Si descubres un problema o vulnerabilidad de seguridad en cualquier componente del ecosistema Diccionario Misak:
-
-1. **NO** abras un Issue público en GitHub.
-2. Envía un correo electrónico directo con los detalles técnicos a: `security@tumi-dev.org` o `lingumisak@gmail.com`.
-3. Incluye en tu reporte:
-   - Descripción detallada de la vulnerabilidad.
-   - Pasos para reproducir el problema o PoC (Proof of Concept).
-   - Componente o servicio afectado (`web-client`, `backend-service`, autenticación JWT, etc.).
-
-### Tiempo de Respuesta
-- Agradeceremos la recepción de tu reporte en un plazo máximo de **24 a 48 horas**.
-- Proporcionaremos un tiempo estimado de resolución y te mantendremos informado sobre el avance del parche.
+| Versión | Estado de Soporte |
+| :--- | :---: |
+| **`v0.5.x`** (`v0.5.0-alpha.0`) | ✅ Soportada activamente |
+| `< v0.5.0` | ❌ Obsoleta (actualizada por `Spec 001..012`) |
 
 ---
 
-## 🛡️ Medidas de Seguridad Implementadas
+## 🔒 Reporte Responsable de Vulnerabilidades
 
-- **Autenticación JWT**: Algoritmos seguros de firmas de tokens con rotación de refresh tokens.
-- **Protección de Enlaces HTTP**: Inserción de cabeceras de seguridad con Helmet (HSTS, CSP, X-Frame-Options).
-- **Control de Frecuencia (Rate Limiting)**: Prevención de ataques de fuerza bruta y denegación de servicio.
-- **Validación de Entradas**: Sanitización estricta de todos los payloads HTTP usando schemas Zod.
+Si identificas un posible riesgo de seguridad en la plataforma o en cualquiera de sus recursos asociados:
+
+1. **NO abras un Issue público en GitHub** ni publiques detalles técnicos sensibles en canales abiertos.
+2. Envía un reporte confidencial por correo electrónico a los canales institucionales:
+   - `lingumisak@gmail.com`
+   - `cabildoguambia@yahoo.es`
+3. Incluye en tu comunicación:
+   - Descripción clara del hallazgo y su impacto potencial.
+   - Pasos reproducibles de forma ética y responsable.
+   - Ámbito afectado (interfaz pública, flujo multimedia, panel editorial, etc.).
+
+### Compromiso de Respuesta
+- Acusaremos recibo de tu reporte en un plazo estimado de **24 a 48 horas hábiles**.
+- Evaluaremos el hallazgo bajo nuestras puertas de seguridad (`version-gate` / `merge-gate`) y coordinaremos la remediación antes de cualquier divulgación.
+
+---
+
+## 🛡️ Pilares de Nuestra Postura de Seguridad (`ADR-0004`, `ADR-0005`, `ADR-0007`, `ADR-0008`)
+
+1. **Criptografía y Sesión Híbrida Endurecida**:
+   - Hashing de contraseñas con **Argon2id** bajo parámetros recomendados por OWASP.
+   - Tokens de acceso efímeros mantenidos exclusivamente en memoria volátil (mitigación de exfiltración por XSS) y rotación automática de sesiones mediante cookies `HttpOnly` de mismo origen.
+   - Protección contra fuerza bruta, bloqueo temporal automático ante intentos fallidos y cambio forzoso de contraseñas temporales.
+2. **Gobernanza RBAC de 6 Roles y Principio de Cuatro Ojos**:
+   - Separación estricta de funciones entre edición lexicográfica (`content_admin`) y ratificación cultural (`cultural_reviewer`), impidiendo la auto-ratificación a nivel de dominio y base de datos.
+   - Bitácora de auditoría inmutable (`AuditLog`) para toda operación administrativa o editorial.
+3. **Integridad Binaria Multimedia**:
+   - Verificación estricta de firmas binarias reales (*magic bytes*) en servidor antes de aceptar cualquier audio o ilustración, almacenamiento opaco particionado y cabeceras de seguridad con Helmet (CSP, HSTS, `Cache-Control: no-store` en rutas protegidas).
+4. **Soberanía de Datos Indígenas (Principios CARE) y Política Zero-Leak**:
+   - Cero envío del corpus Namtrik a APIs externas comerciales de IA.
+   - Separación estricta entre el repositorio privado de código fuente y este repositorio público de documentación conceptual y ejecutiva.

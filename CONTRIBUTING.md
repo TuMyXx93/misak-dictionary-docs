@@ -1,52 +1,44 @@
-# Guía de Contribución 🤝
+# Guía de Contribución y Protocolo de Validación Cultural 🤝
 
-¡Gracias por tu interés en contribuir al proyecto del **Diccionario Cultural Misak**!
+¡Gracias por tu interés en apoyar a **`Wamtɵrmarɵpik — Diccionario Misak`**!
 
-Este proyecto representa una iniciativa pionera para la salvaguarda y difusión digital de la lengua **Namtrik** y el patrimonio cultural del **Pueblo Indígena Misak**.
-
----
-
-## 📌 Naturaleza del Repositorio
-
-> Este repositorio (`misak-dictionary-docs`) contiene la **documentación pública, especificaciones de arquitectura, contratos de API y guías técnicas** del proyecto. El código fuente de la aplicación se gestiona en un repositorio privado por razones de protección de propiedad intelectual y gobernanza de la comunidad.
-
-Puedes contribuir a este proyecto a través de dos áreas principales:
-
-1. **Contribución Cultural y Lingüística**: Correcciones de traducción, sugerencias de vocabulario Namtrik, contextuación territorial o material multimedia.
-2. **Contribución Técnica a la Documentación**: Mejoras en guías de arquitectura, diagramas, especificaciones OpenAPI, correcciones de redacción o ejemplos de uso.
+Esta plataforma es una iniciativa dedicada a la salvaguarda, enseñanza y difusión digital de la lengua materna **Namtrik** (*Namui Wam*) y del patrimonio territorial del **Pueblo Indígena Misak** (Resguardo de Guambia, Cauca, Colombia).
 
 ---
 
-## 🏛️ Gobernanza Cultural y Validación
+## 📌 Naturaleza de Este Repositorio (`misak-dictionary-docs`)
 
-Todo el contenido lingüístico y cultural de esta plataforma es supervisado y autorizado por la autoridad legítima del **Cabildo Indígena del Resguardo de Guambía**.
+> Este repositorio público aloja la **documentación ejecutiva, informes de progreso, especificaciones funcionales, arquitectura conceptual y el Hub de Contexto "AI-Ready"** del proyecto. El código fuente se gestiona en un repositorio privado bajo normas estrictas de propiedad intelectual y soberanía comunitaria.
 
-- Sugerencias de nuevas palabras o correcciones gramaticales en Namtrik pasan obligatoriamente por el rol `cultural_reviewer`.
-- Contactos institucionales de validación: `cabildoguambia@yahoo.es` / `lingumisak@gmail.com`.
+Las colaboraciones externas a través de este repositorio se canalizan en dos ámbitos:
 
----
-
-## 📝 Proceso de Contribución a Documentación
-
-1. **Creación de Issues**:
-   - Abre un *Issue* en este repositorio describiendo la mejora propuesta en la documentación o la sugerencia lingüística.
-   - Usa una plantilla descriptiva: `[Docs] Tipo de mejora` o `[Cultural] Sugerencia léxica`.
-
-2. **Pull Requests (PRs)**:
-   - Haz un *Fork* del repositorio.
-   - Crea una rama descriptiva: `git checkout -b docs/mejora-arquitectura-backend` o `git checkout -b docs/guia-desarrollo`.
-   - Realiza tus cambios asegurando formato Markdown limpio.
-   - Envía tu Pull Request detallando los cambios introducidos.
+1. **Aportes Lingüísticos, Etnográficos y Pedagógicos**: Observaciones sobre glosas, variantes dialectales en Namtrik, contextualización de plantas/animales del territorio o propuestas para el diseño de identidad del **Equipo Lingüístico Misak**.
+2. **Mejoras a la Documentación Pública**: Claridad de diagramas conceptuales, correcciones editoriales o enriquecimiento de las guías de uso comunitario.
 
 ---
 
-## 🎨 Normas de Estilo para Documentación
+## 🏛️ Gobernanza Cultural y Ratificación Comunitaria (Invariante `C1`)
 
-- Utiliza formato GitHub Flavored Markdown (GFM).
-- Mantén un tono respetuoso, técnico e incluyente.
-- Para bloques de código, especifica siempre el lenguaje correspondiente (e.g., ````typescript`, ````bash`, ````mermaid`).
-- Incluye diagramas Mermaid siempre que ilustren flujos complejos o estructuras de datos.
+De acuerdo con la **Constitución del Proyecto (`C1.1` – `C1.3`)**:
+
+1. **Autoridad Competente**: Todo el contenido lingüístico y simbólico en lengua Namtrik es supervisado y ratificado exclusivamente por el **Equipo Lingüístico Misak** bajo la autoridad legítima del **Cabildo Indígena del Resguardo de Guambia**.
+2. **Fidelidad Ortográfica (`ɵ` `U+0275`)**: Toda contribución escrita en Namtrik debe emplear el grafema central normativo **`ɵ`** (`U+0275`) / **`Ɵ`** (`U+019F`) y respetar la estructura primaria `Namtrik → Castellano`.
+3. **Canales Institucionales de Contacto**:
+   - `lingumisak@gmail.com`
+   - `cabildoguambia@yahoo.es`
+   - `barmuel@gmail.com`
+   - `gyalanda@edumisak.edu.co`
 
 ---
 
-¡Muchas gracias por apoyar la preservación digital de las lenguas indígenas! 🌄
+## 📝 Cómo Proponer una Mejora Documental o Sugerencia Cultural
+
+1. **Apertura de un Issue**:
+   - Describe con claridad la sugerencia utilizando el prefijo `[Cultural]` (para observaciones lingüísticas o de identidad) o `[Docs]` (para mejoras en los documentos de este repositorio).
+2. **Pull Requests sobre Documentación**:
+   - Realiza un *Fork* de este repositorio y crea una rama descriptiva (`docs/mejora-...`).
+   - Verifica que tus cambios respeten la denominación oficial **`Wamtɵrmarɵpik — Diccionario Misak`**, el glosario canónico ([`docs/00-ai-context/project-identity-and-glossary.md`](docs/00-ai-context/project-identity-and-glossary.md)) y el canon visual ([`docs/00-ai-context/visual-and-typographic-canon.md`](docs/00-ai-context/visual-and-typographic-canon.md)).
+
+---
+
+¡Gracias por caminar junto al **Pueblo Indígena Misak** en la defensa y vitalidad del **Namtrik**! 🌄
