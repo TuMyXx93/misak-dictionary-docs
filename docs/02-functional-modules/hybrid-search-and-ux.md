@@ -1,56 +1,71 @@
-# Buscador Global Híbrido Multinivel y Experiencia UX (Mobile & Desktop) 🔍
+# Buscador Global Híbrido Multinivel y UX (Mobile & Desktop) 🔍
 
-El motor de búsqueda y descubrimiento de **`Wamtɵrmarɵpik — Diccionario Misak`** (`Spec 009` y `Spec 012 v0.3.0`) ha sido diseñado para que cualquier persona —desde un estudiante escolar en Guambia hasta un investigador lingüístico— encuentre al instante tanto **categorías territoriales** como **términos específicos, variantes dialectales y especies biológicas**.
+El motor de búsqueda y la experiencia de lectura de **`Wamtɵrmarɵpik — Diccionario Misak`** (`Spec 009`, `Spec 012`, `Spec 015`, `Spec 016`, `Spec 020`, `Spec 021`) están diseñados para que estudiantes, sabedores e investigadores encuentren al instante **categorías territoriales**, **términos en Namtrik**, **equivalencias en castellano** y **especies biológicas** tanto en escritorio como en teléfonos móviles.
+
+| Buscador Global Híbrido `<dialog>` Semaforizado | Ficha Léxica, Cursivas y Nombres Científicos |
+| :---: | :---: |
+| ![Buscador global nativo dialog con resultados multinivel semaforizados][shot-search] | ![Ficha de términos en Namtrik con tipografía Andika, cursivas lexicográficas y epítetos científicos][shot-terminos] |
 
 ---
 
 ## 1. Búsqueda Híbrida Multinivel Semaforizada (`>= 1` Carácter)
 
-Desde la primera letra introducida (incluyendo monografemas en Namtrik como **`ú`** o **`u`** para *Ú — Flor*), el buscador consulta y jerarquiza simultáneamente **5 niveles estructurales** identificados con insignias cromáticas semaforizadas:
+Desde el primer carácter (incluyendo monografemas como **`ú`** o **`u`** para *Ú — Flor*), el endpoint `GET /api/dictionary/words/search` jerarquiza simultáneamente **5 niveles** con insignias semaforizadas y clave compuesta determinista `resultKey` (`${tipoResultado}:${id}`, acotando los resultados taxonómicos a `page = 1` para evitar duplicaciones):
 
 | Nivel Visual | Tipo de Resultado | Ejemplo de Consulta | Destino de Navegación |
 | :---: | :--- | :--- | :--- |
-| **Nivel 1** | **Campo Semántico** | `"ya"`, `"casa"`, `"animales"` | Vista principal del Campo (`/campos/:fieldSlug`) |
+| **Nivel 1** | **Campo Semántico** | `"ya"`, `"tusrmera"`, `"territorio"` | Vista del Campo (`/campos/:fieldSlug`) |
 | **Nivel 2** | **Subcampo Semántico** | `"cocina"`, `"nakchak"`, `"aves"` | Vista del Subcampo (`/campos/:fieldSlug/:subfieldSlug`) |
 | **Nivel 3** | **Microcampo Semántico** | `"chumbe"`, `"pɵrtsi"`, `"fogón"` | Vista del Microcampo (`.../microfieldSlug`) |
 | **Nivel 4** | **Subnivel Recursivo** | `"emociones"`, `"fisiológicas"` | Anclaje directo al Subnivel (`#subnivel-{slug}`) |
-| **Nivel 5** | **Término Léxico / Especie** | `"pura"`, `"maíz"`, `"estrella"`, `"Gastropoda"` | Anclaje profundo a la ficha del término (`#term-{id}`) |
+| **Nivel 5** | **Término Léxico / Especie** | `"pura"`, `"maíz"`, `"Gastropoda"` | Anclaje profundo al término (`#term-{id}`) |
 
 ---
 
-## 2. Matriz Bilingüe (`1.633` Equivalencias) y Fusión de Rankings (RRF)
+## 2. Matriz Bilingüe (`1.960`+ Equivalencias) y Fusión de Rankings (RRF)
 
-### 2.1 Simetría Bilingüe (`Namtrik ↔ Castellano`)
-En muchos diccionarios indígenas, buscar una palabra cotidiana en español no arroja resultados si la definición fue redactada como una frase descriptiva (por ejemplo, cuando *Kɵnchapik* se glosa como *"Representación de la estrella"* o *Kɵrɵishik* como *"Nuestro mundo"*).
-
-Para resolver esta asimetría, `Wamtɵrmarɵpik` incorpora una **Matriz Relacional de `1.633` Equivalencias Bilingües** que indexa:
-- **Glosas directas y sub-acepciones** separadas atómicamente.
-- **Núcleos nominales** extraídos de locuciones descriptivas (*"estrella"* → *Kɵnchapik*, *"mundo"* → *Kɵrɵishik*).
-- **Familias y raíces morfológicas Namtrik** (como la familia del maíz: *Pura*, *Puratɵ*, *Pura pishintɵ*, *Purakɵtɵ*).
-- **Nombres científicos taxonómicos** de flora y fauna.
-
-### 2.2 Normalización Fonética Armónica y Transparencia Semántica
-- **Insensibilidad inteligente a diacríticos y variantes de teclado**: Una persona usuaria puede escribir `"corazon"` o `"corazón"`, `"malo"` o `"malɵ"`, o usar variantes de teclado (`ø`, `θ`, `ə`) y el sistema normaliza automáticamente la consulta hacia la grafía canónica Namtrik (`ɵ` `U+0275`).
-- **Insignias de Tipo de Coincidencia**: Cada resultado informa con total transparencia por qué apareció: **Exacta**, **Prefijo**, **Equivalencia** o **En descripción** (mostrando en este último caso un extracto contextual con el término resaltado).
-- **Fusión de Rankings (*Reciprocal Rank Fusion — RRF*)**: El motor combina señales léxicas exactas, equivalencias de la matriz bilingüe, similitud tolerante a errores tipográficos (*trigramas*), texto completo y arquitectura vectorial local (`pgvector`) asegurando que las coincidencias exactas de lema y glosa ocupen siempre las primeras posiciones.
+- **Simetría Bilingüe (`Namtrik ↔ Castellano`)**: La matriz indexa **`1.960` equivalencias en Neon** (`2.055` en desarrollo local) conectando glosas directas, sub-acepciones, núcleos nominales, raíces morfológicas y nombres científicos biológicos sobre **PostgreSQL 18 + `pgvector`**.
+- **Normalización Fonética Armónica y RRF ($k = 60$)**: Convierte variantes de teclado (`ø`, `θ`, `ə`, cirílico `\u04e9`) hacia `ɵ` (`U+0275`), ignora tildes (`corazon` ↔ `corazón`, `malo` ↔ `malɵ`), combina coincidencias exactas, prefijos, trigramas (`pg_trgm`), FTS y similitud vectorial local bajo **Principios CARE**, e informa el motivo de coincidencia (**Exacta**, **Prefijo**, **Equivalencia**, **En descripción**).
 
 ---
 
-## 3. Experiencia Interactiva en Móvil, Tablet y Escritorio
+## 3. Tipografía `Andika`, Renderizado Lingüístico y Rendimiento (`Spec 021`)
 
-### 3.1 Modal Global `<dialog>` y Lupa Flotante Persistente (`DraggableSearchTrigger`)
-- **Acceso Universal en 1 Acción**: Disponible desde cualquier página mediante el botón flotante con el icono de búsqueda o mediante atajos de teclado (`⌘K`, `Ctrl+K` o `/`).
-- **Persistencia Canónica de Posición (`FabAnchor`)**: La persona usuaria puede arrastrar la lupa flotante a cualquier borde o esquina cómoda de su pantalla. El sistema guarda sus coordenadas proporcionales y **preserva su posición exacta** al abrir y cerrar el buscador, al desplegar o retraer el teclado virtual en móviles, al girar la pantalla (vertical ↔ horizontal) y al navegar entre secciones o rutas.
-- **Adaptación a Teclado Virtual Móvil**: En teléfonos y tablets, el diálogo de búsqueda otorga foco de escritura inmediato al abrirse y ajusta dinámicamente su altura útil conforme al área visible real (`visualViewport`), evitando que el teclado en pantalla oculte los resultados.
+- **Tipografía `Andika` WOFF2-Only y Jerarquía Móvil (`Namtrik > Castellano`)**:
+  - Autoalojamiento estricto de `8` archivos `.woff2` (`@fontsource/andika`, cobertura nativa offline de `ɵ` `U+0275` y `Ɵ` `U+019F`) eliminando cualquier salto tipográfico en fichas (`TermRow`), buscador y vistas móviles.
+  - En móvil y escritorio, el lema en Namtrik encabeza con mayor jerarquía visual frente a la glosa castellana.
+- **`<ScientificName />` y `<NamtrikInlineText />`**:
+  - `<ScientificName />` envuelve directamente `nombreCientifico` en `<i lang="la" className="italic">` sin listas cerradas.
+  - `<NamtrikInlineText />` (`namtrikInlineTokenizer.ts`, `0` `dangerouslySetInnerHTML`) detecta palabras con `[ɵƟ]`, voces Namtrik del glosario puente `C1`–`C6` y marcado editorial `_texto_` (renderizando `<i lang="gum">` o `<i className="italic">` neutro según contenido), **excluyendo explícitamente `Guambía`** (siempre en redonda).
+  - Las **`46` abreviaturas gramaticales** se muestran en cursiva lexicográfica accesible WCAG 2.2 AA.
 
-### 3.2 Suite "Keyboard Geek" para Usuarios Avanzados de Teclado
-Para investigadores, editores y usuarios de escritorio, el buscador ofrece una experiencia tipo *Command Palette* de alto rendimiento:
-- **Apertura y Cierre Instantáneo**: `⌘K` / `Ctrl+K` o tecla `/` para abrir; `Escape` para limpiar o cerrar devolviendo el foco al elemento previo.
-- **Navegación Fluida con Auto-Scroll Determinista**: Flechas `↑`/`↓`, `Ctrl+N`/`Ctrl+P`, saltos de bloque `PageUp`/`PageDown` y extremos `Ctrl+Home`/`Ctrl+End` manteniendo siempre visible la opción activa dentro de la lista sin desplazar el documento de fondo.
-- **Acciones Rápidas**: `Enter` para navegar al resultado seleccionado, `Ctrl+Enter` para abrir en pestaña nueva, `Alt+O` para insertar instantáneamente el grafema **`ɵ`** en la posición del cursor, y `Ctrl+U` para limpiar la consulta.
+---
 
-### 3.3 Deep Linking Determinista Anti-CLS (`#term-{id}` y `#subnivel-{slug}`)
-Cuando el usuario selecciona un término o subnivel en el buscador (o comparte un enlace directo con `#term-...`), la plataforma:
-1. Navega hasta el Campo, Subcampo o Microcampo donde habita el término.
-2. Supervisa la carga asíncrona de tarjetas e ilustraciones para evitar saltos de maquetación (*Cumulative Layout Shift*).
-3. Desplaza suavemente la vista hasta centrar el término exacto, aplica un **anillo de resaltado visual accesible** y transfiere el foco de lectura para tecnologías de asistencia.
+## 4. UX Mobile/Desktop, Keyboard Geek, Optimización GPU y Deep Linking
+
+- **Modal `<dialog>` y Lupa Flotante Persistente (`FabAnchor`)**: Acceso con `⌘K` / `Ctrl+K` / `/` o desde la lupa arrastrable (`DraggableSearchTrigger`) con persistencia proporcional de coordenadas y adaptación en tiempo real al teclado virtual (`--vvh >= 160 px`) y modo *landscape* (`safe-area-inset-*`, tap targets `>= 44px`/`48px`, hints por `@media (hover: hover) and (pointer: fine)`).
+- **Optimización GPU (`Spec 016`, `Spec 020`)**: Supresión de `backdrop-filter` apilados y `animate-pulse`, pausa de animaciones de fondo mientras el `<dialog>` está abierto (`body:has(dialog.misak-search-dialog[open])`), `content-visibility: auto` en `TermList` y `<ScrollRestoration />` determinista en documento raíz.
+- **Suite *Keyboard Geek* y Deep Linking Anti-CLS**: Navegación con `↑`/`↓`, `Ctrl+N/P`, `PageUp/Down`, `Ctrl+Home/End`, `Ctrl+Enter`, `Alt+O` (inserta `ɵ`), `Ctrl+U`, guardia IME en `Escape`, y anclaje estabilizado (`#term-{id}`, `#subnivel-{slug}`) con `MutationObserver` + `ResizeObserver`.
+
+<details>
+<summary><strong>📱 Evidencias Móviles Verificadas (<code>5</code> capturas — <code>v0.8.0</code>)</strong></summary>
+
+| Portada Móvil (`Andika`) | Espiral Móvil Vertical | Buscador y Lupa Flotante |
+| :---: | :---: | :---: |
+| <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil1.webp?v=0.8.0" width="240" alt="Portada móvil de Wamtɵrmarɵpik con tipografía Andika y jerarquía visual Namtrik" /><br>[Ver tamaño completo][shot-movil1] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil2.webp?v=0.8.0" width="240" alt="Espiral de Cosmovisión Misak en pantalla móvil con etiquetas Namtrik legibles" /><br>[Ver tamaño completo][shot-movil2] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil3.webp?v=0.8.0" width="240" alt="Buscador global híbrido móvil adaptado a viewport y lupa flotante persistente" /><br>[Ver tamaño completo][shot-movil3] |
+
+| Catálogo Semántico Móvil | Ficha Léxica y Audio Móvil | |
+| :---: | :---: | :---: |
+| <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil4.webp?v=0.8.0" width="240" alt="Exploración taxonómica en móvil con tap targets accesibles" /><br>[Ver tamaño completo][shot-movil4] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil5.webp?v=0.8.0" width="240" alt="Ficha léxica móvil con jerarquía Namtrik sobre Castellano, cursivas y audio" /><br>[Ver tamaño completo][shot-movil5] | *Todas las vistas móviles cumplen tap targets `≥ 48×48 px` y cero desbordamiento horizontal.* |
+
+</details>
+
+---
+
+[shot-search]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/9.search.webp?v=0.8.0
+[shot-terminos]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/10.terminos.webp?v=0.8.0
+[shot-movil1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil1.webp?v=0.8.0
+[shot-movil2]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil2.webp?v=0.8.0
+[shot-movil3]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil3.webp?v=0.8.0
+[shot-movil4]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil4.webp?v=0.8.0
+[shot-movil5]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil5.webp?v=0.8.0

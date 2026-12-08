@@ -1,6 +1,6 @@
 # Topología del Sistema, Monorepo y Clean Architecture 🌐
 
-**`Wamtɵrmarɵpik — Diccionario Misak`** está construido sobre una arquitectura moderna, tipada de extremo a extremo y desacoplada, optimizada para ofrecer máxima velocidad de respuesta en consulta pública y rigor transaccional en el gobierno editorial.
+**`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.8.0`) está construido sobre una arquitectura moderna, tipada de extremo a extremo y desacoplada, optimizada para operar tanto en contenedores Docker locales/VPS como en entorno cloud a `` `$0 USD` `` (`ADR-0013`, `ADR-0015`).
 
 ---
 
@@ -14,67 +14,71 @@ flowchart LR
     end
 
     subgraph Edge["🌐 Capa de Entrega (Mismo Origen)"]
-        Gateway["Servidor Web Estático + Proxy Reverso"]
-        PWA["Web Client PWA (React 19)\n[Bundle Público / Chunk Admin Aislado]"]
+        Gateway["BFF Edge (Cloudflare Pages Functions)\no Nginx Reverse Proxy (Docker)"]
+        PWA["Web Client PWA (React 19 + Vite 8 + Andika)\n[Bundle Público 81.30 kB / 4 Chunks Admin Aislados]"]
     end
 
     subgraph Core["⚙️ Núcleo de Aplicación (Clean Architecture)"]
-        API["Servicio API HTTP (Fastify 5)\n[Dominio · Aplicación · Infraestructura · Presentación]"]
+        API["Servicio API HTTP (Fastify 5 + Node 24)\n[Dominio · Aplicación · Infraestructura · Presentación]"]
     end
 
-    subgraph Persistencia["🗄️ Persistencia Soberana Local"]
-        DB[("Motor Relacional & Vectorial\n(PostgreSQL 18 + Trigramas + RRF)")]
-        MediaStore[("Almacenamiento Multimedia Validado\n(Streaming Parcial HTTP 206)")]
+    subgraph Persistencia["🗄️ Persistencia Soberana y Almacenamiento"]
+        DB[("PostgreSQL 18.6 + pgvector\n(Trigramas + RRF + 19 Migraciones)")]
+        MediaStore[("IStorageService POSIX\n(storage/media en Docker · R2_MEDIA_BUCKET en Cloud)")]
     end
 
     PublicUser --> Gateway
     EditorialTeam --> Gateway
     Gateway --> PWA
-    Gateway -->|"/api/* · /auth/*"| API
+    Gateway -->|"/api/* · /auth/* (X-Misak-Edge-Secret)"| API
+    Gateway -->|"/api/media/:uuid/stream (200/206 anti-SSRF)"| MediaStore
     API --> DB
     API --> MediaStore
 ```
 
 ### Principios de las Fronteras Arquitectónicas
-1. **Despliegue Unificado de Mismo Origen (*Same-Origin*)**: En producción, tanto la aplicación web progresiva (PWA) como las rutas de datos y autenticación se sirven bajo un único origen a través de un proxy reverso endurecido, eliminando fricciones de red y reforzando la seguridad de las sesiones.
-2. **Separación Estricta Cliente-Servidor**: El cliente web consume exclusivamente contratos HTTP validados y flujos de streaming multimedia; toda regla de negocio, normalización lingüística y control de permisos reside en el servidor.
-3. **Aislamiento de Carga Pública vs. Administrativa**: El código del panel administrativo se empaqueta en un módulo diferido independiente, garantizando que el usuario público en zonas rurales descargue únicamente los recursos esenciales de consulta.
+1. **Despliegue Unificado de Mismo Origen (*Same-Origin*)**: Tanto la PWA como `/api/*`, `/auth/*` y el streaming de medios (`/api/media/:uuid/stream`) operan bajo un único origen (`https://<PUBLIC_DOMAIN>` en cloud mediante Pages Functions `proxy.ts` + `stream.ts`, o Nginx en Docker), preservando cookies `HttpOnly` en Safari/iOS y evitando fricciones CORS.
+2. **Separación Estricta Cliente-Servidor**: El cliente web consume únicamente contratos HTTP validados y flujos de streaming multimedia; toda regla de negocio, normalización UTS #39, validación de *magic bytes* y control RBAC reside en el servidor.
+3. **Aislamiento de Carga Pública vs. Administrativa**: El espacio editorial se divide en `4` chunks independientes (`admin`, `admin-editorial`, `admin-home`, `admin-media-governance`) excluidos del precache Workbox, reduciendo el bundle público inicial a **`81.30 kB`** (`-65.65 %`).
 
 ---
 
 ## 2. Organización Modular del Monorepo (`pnpm Workspaces`)
 
-El ecosistema se gestiona como un monorepo gobernado por **Node.js 24 LTS**, **pnpm 10** y **TypeScript 5.9** con verificación estática unificada en **Biome 2.4**:
+El ecosistema se gestiona como un monorepo gobernado por **Node.js `24.15.0` LTS**, **pnpm `10.20.0`** y **TypeScript `5.9.3`** con verificación estática unificada en **Biome `2.4.6`** (`515` archivos / `0` errores):
 
 ```text
 misak-dictionary/
 ├── apps/
-│   ├── web-client/             # Aplicación Web Progresiva (React 19 + Vite 7 + TailwindCSS 4 + Framer Motion 12)
-│   └── backend-service/        # Servicio API HTTP (Fastify 5 + Prisma 7 + PostgreSQL 18, Clean Architecture)
+│   ├── web-client/             # PWA (React 19.2 + Vite 8.3 Rolldown/Oxc + TailwindCSS 4.2 + Framer Motion 12)
+│   │   └── functions/          # Cloudflare Pages Functions BFF (proxy.ts + stream.ts anti-SSRF)
+│   └── backend-service/        # API HTTP (Fastify 5.8 + Prisma 7.4 + PostgreSQL 18.6, Clean Architecture)
 ├── data/
-│   ├── taxonomy/v1/            # Manifiestos declarativos de la taxonomía territorial y slots de portada
-│   └── lexicon/v1/             # Corpus curado (Sentidos, Formas Namtrik, Equivalencias y 41 Abreviaturas)
-├── docker/                     # Definiciones de contenedores multi-stage de desarrollo y producción endurecida
-├── docs/                       # Documentación maestra de arquitectura y estado del proyecto
-├── scripts/                    # Guardas de calidad, validación de entorno y sincronización de herramientas
-└── specs/                      # Especificaciones SDD (Constitución L0, Steering, ADRs L1 y Features EARS/Gherkin L2)
+│   ├── taxonomy/v1/            # Taxonomía declarativa oficial (76 nodos C1..C6 + 6 Home Slots dinámicos)
+│   └── lexicon/v1/             # Corpus curado (1.671 sentidos, 1.789 formas Namtrik y 46 abreviaturas)
+├── docker/                     # Contenedores multi-stage de desarrollo y producción endurecida (media_data)
+├── docs/                       # Documentación maestra del código fuente (project.md, CURRENT-STATE.md)
+├── scripts/                    # Guardas de runtime, presupuesto de bundle y sincronización de agentes
+└── specs/                      # Especificaciones SDD (Constitución L0, Steering, ADR-0001..0016 y Specs 001..021)
 ```
 
 ---
 
 ## 3. Clean Architecture en el Servicio Backend
 
-El servidor (`apps/backend-service`) implementa **Clean Architecture** combinada con **Domain-Driven Design (DDD)**, donde las dependencias apuntan estrictamente hacia el núcleo de dominio:
+El servidor (`apps/backend-service`) implementa **Clean Architecture** combinada con **Domain-Driven Design (DDD)**:
 
 ```mermaid
 graph TD
-    Pres["Capa de Presentación y API\n(Controladores HTTP, Middlewares RBAC, Rutas Modulares)"] --> App["Capa de Aplicación\n(Casos de Uso Puros, Orquestación y Esquemas DTO)"]
-    App --> Dom["Capa de Dominio\n(Entidades Léxicas/Taxonómicas, Reglas Culturales y Puertos I*Repository / I*Service)"]
-    Infra["Capa de Infraestructura\n(Adaptadores de Persistencia, Criptografía Argon2id, Validador Binario y Streaming)"] -. Implementa Puertos .-> Dom
-    Infra -. Provee Servicios .-> App
+    Pres["Capa de Presentación y API\n(Controladores HTTP, edgeProxyGuard, publicAccessGuard, RBAC)"] --> App["Capa de Aplicación\n(Casos de Uso Puros, Orquestación y Esquemas Zod)"]
+    App --> Dom["Capa de Dominio\n(Entidades Léxicas/Taxonómicas/DAM y Puertos I*Repository / I*Service)"]
+    Infra["Capa de Infraestructura\n(Prisma 7 PG 18, Argon2id, sharp WebP, Local/S3StorageAdapter, Caches)"] -.->|"Implementa Puertos"| Dom
+    Infra -.->|"Provee Servicios"| App
 ```
 
-- **Dominio (`domain/`)**: Define las entidades puras (`SentidoLexico`, `FormaNamtrik`, `CampoSemantico`, `EquivalenciaBilingue`, `AbreviaturaGramatical`, `MedioCultural`, `User`) y los contratos de puerto (incluyendo `ISemanticEmbeddingProvider` para soberanía de IA local), sin depender de ningún framework.
-- **Aplicación (`application/`)**: Ejecuta los casos de uso del negocio (búsqueda híbrida, ratificación cultural con bloqueo de auto-ratificación, gestión taxonómica con validación de dependencias, auditoría transaccional).
-- **Infraestructura (`infrastructure/`)**: Implementa los repositorios optimizados sobre PostgreSQL 18, el motor de ranking híbrido RRF, el cifrado Argon2id y el validador de firmas binarias (*magic bytes*) para medios culturales.
-- **Presentación y API (`presentation/` & `api/`)**: Expone las rutas públicas y administrativas con validación estricta de esquemas en tiempo de ejecución (Zod 4), control de frecuencia (*rate limiting*) y cabeceras de seguridad.
+- **Dominio (`domain/`)**: Define entidades puras (`SentidoLexico`, `FormaNamtrik`, `CampoSemantico`, `EquivalenciaBilingue`, `AbreviaturaGramatical`, `MedioCultural`, `HeroSlide`, `TaxonomiaMedio`, `User`) y puertos (`IStorageService`, `ISemanticEmbeddingProvider`).
+- **Aplicación (`application/`)**: Casos de uso puros (búsqueda híbrida RRF, ratificación con OCC `version`, consolidación idempotente de duplicados `lexicon:consolidate`, gestión taxonómica `409`, auditoría transaccional).
+- **Infraestructura (`infrastructure/` & `shared/`)**: Adaptadores Prisma sobre PostgreSQL 18, Argon2id, `sharp` WebP, `LocalStorageAdapter` (`storage/media` + fallback `uploads/media`) / `S3StorageAdapter` (`<R2_MEDIA_BUCKET>`), `RefreshGraceStore` (`15 s`), `rbacMicroCache` (`15 s`), `RatifiedMediaMetaCache` (`60 s`) y `SystemSettingsService`.
+- **Presentación y API (`presentation/` & `api/`)**: Rutas `/auth/*`, `/api/dictionary/*`, `/api/public/status`, `/api/media/*` y `/api/admin/*` protegidas por `edgeProxyGuard`, `publicAccessGuard`, validación de enteros positivos y cabeceras `no-store`.
+
+👉 Consulta la vista física de despliegue en nube en **[Arquitectura de Despliegue y Operación (`$0 USD`)](deployment-and-operations.md)**.

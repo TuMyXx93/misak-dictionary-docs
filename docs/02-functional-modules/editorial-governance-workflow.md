@@ -1,60 +1,61 @@
-# Gobierno Editorial, Flujo de Ratificación y Gestión Taxonómica 🏛️
+# Gobierno Editorial, Portada DAM, Acceso Público y Flujo de Ratificación 🏛️
 
-El **Panel de Gobierno Editorial** (`Spec 006`, `Spec 008`, `Spec 012`, `ADR-0004`) dota al **Equipo Lingüístico Misak** y a las autoridades delegadas por el **Cabildo Indígena del Resguardo de Guambia** de una suite administrativa completa para gestionar el ciclo de vida del diccionario con autonomía técnica, seguridad institucional y trazabilidad histórica.
+El **Panel de Gobierno Editorial** (`Spec 006`, `Spec 008`, `Spec 012`–`014`, `Spec 017`, `Spec 020`, `v0.7.1`) dota al **Equipo Lingüístico Misak** y a las autoridades del **Cabildo Indígena del Resguardo de Guambia** de una suite administrativa aislada en `4` chunks independientes (`admin`, `admin-editorial`, `admin-home`, `admin-media-governance`) con temas **Claro**, **Oscuro** y **Sistema** validados bajo **WCAG 2.2 AA**.
+
+| Acceso Seguro al Panel (`/admin/login`) | Tablero Editorial — Tema Claro | Tablero Editorial — Tema Oscuro |
+| :---: | :---: | :---: |
+| ![Pantalla de acceso al panel editorial de Wamtɵrmarɵpik][shot-login] | ![Tablero administrativo de Wamtɵrmarɵpik en tema Claro WCAG 2.2 AA][shot-dashboard-light] | ![Tablero administrativo de Wamtɵrmarɵpik en tema Oscuro WCAG 2.2 AA][shot-dashboard-dark] |
 
 ---
 
-## 1. Separación Estricta de Funciones (Principio de Cuatro Ojos)
-
-Para resguardar la pureza ortográfica, fonética y cultural del idioma Namtrik, la plataforma hace cumplir por arquitectura la separación entre **edición lexicográfica** y **ratificación cultural**:
+## 1. Separación Estricta de Funciones y Concurrencia Optimista (`409`)
 
 ```mermaid
 stateDiagram-v2
     [*] --> Borrador: Creación por Editor (content_admin / admin)
     Borrador --> Borrador: Edición de formas, glosas, abreviaturas o medios
-    Borrador --> Ratificado: Revisión y Ratificación Cultural (cultural_reviewer)\n[Autor != Último Editor]
-    Ratificado --> Borrador: Cualquier modificación posterior sobre contenido cultural\n[Degradación automática para nueva revisión]
+    Borrador --> Ratificado: Ratificación Cultural (cultural_reviewer, autor != último editor)
+    Ratificado --> Borrador: Edición posterior sobre contenido (degrada a revisión)
     Borrador --> Papelera: Envío a papelera (Soft Delete)
     Ratificado --> Papelera: Envío a papelera (Soft Delete)
     Papelera --> Borrador: Restauración íntegra
 ```
 
-### Garantías del Flujo Editorial
-1. **Prohibición de Auto-Ratificación**: Ningún editor puede aprobar ni ratificar un término cuyo último cambio haya sido realizado por él mismo. El sistema exige la intervención de un revisor cultural distinto (`cultural_reviewer`).
-2. **Re-validación Automática ante Cambios**: Si un sentido que ya estaba `ratificado` recibe cualquier modificación en sus formas Namtrik, glosa, explicación, nombre científico o diálogo, su estado regresa automáticamente a `borrador` e incrementa su versión para que el comité lingüístico vuelva a auditarlo.
-3. **Ratificación Masiva por Lote con Control de Concurrencia**: Los revisores culturales pueden auditar un microcampo completo mediante una lista de verificación de 4 dimensiones (ortografía `ɵ`, categorías gramaticales, glosas castellanas y nombres científicos). Si algún término cambió mientras el revisor leía la pantalla, el sistema detiene la aprobación en lote para evitar ratificar cambios no vistos.
-4. **Modo Dual de Publicación (`PUBLIC_ONLY_RATIFIED`)**: La dirección del proyecto puede alternar en tiempo real entre mostrar únicamente los términos `ratificados` o permitir la visualización pública de términos en curaduría identificados con la insignia accesible **«En revisión»**.
+### Garantías del Flujo Editorial (`Spec 013`, `ADR-0009`)
+1. **Prohibición de Auto-Ratificación y Versión Real**: Ningún editor puede ratificar un registro cuyo último cambio haya sido suyo (`409 SELF_RATIFICATION_FORBIDDEN`). La ratificación individual y por lote (`snapshot`) propaga siempre la propiedad obligatoria `version: number`, desambiguando `VERSION_CONFLICT`, `ALREADY_RATIFIED`, `INVALID_EDITORIAL_STATE` y `BATCH_RATIFICATION_CONFLICT`.
+2. **Fuente Única RBAC (`ADMIN_ROUTE_POLICIES`)**: El router, la barra lateral y `canAccessAdminPath` consumen un contrato único, evitando falsas pantallas de «Sin permiso» post-login y bloqueando de inmediato cuentas suspendidas (`403 AUTH_ACCOUNT_SUSPENDED`).
+3. **Resiliencia de Sesión en Redes Inestables (`Spec 020`, `ADR-0015`)**: `SessionRepository.rotateSession()` opera atómicamente con **CAS** dentro de `$transaction` + `RefreshGraceStore` (`15 s`), coordinado en el navegador mediante `navigator.locks` + `BroadcastChannel`, refresh proactivo cada `12 min` y banner no destructivo que conserva formularios abiertos ante errores transitorios `502`/`503`/`504`.
 
 ---
 
-## 2. Editor Multiforma de Sentidos Léxicos (`SentidoEditorPage`)
+## 2. Portada Administrable (`/admin/portada`), Taxonomía Visual y Control de Acceso
 
-Reconstruido en la `Spec 012`, el editor editorial permite modelar toda la riqueza del corpus sin limitaciones técnicas:
-- **Gestión Dinámica de Múltiples Formas (`1..N`)**: Adición, reordenamiento e identificación del lema principal y sus variantes (`V. 1`, `V. 2`, `V. 3`), homónimos, marcas de neologismo (`neol.`) y rasgos morfosintácticos.
-- **Inserción Asistida del Grafema `ɵ`**: Controles dedicados y normalización automática para escribir en Namtrik con fluidez desde cualquier teclado físico o móvil.
-- **Sección de Taxonomía Biológica**: Campo especializado para el registro y validación de nombres científicos (`nombreCientifico`) en entradas de botánica y zoología.
-- **Modo Estándar y Modo Dialógico**: Soporte completo para entradas conversacionales de pregunta/saludo y respuesta con sus respectivas traducciones y audios.
-- **Selector y Gestor In-Situ de Abreviaturas**: Vinculación directa con las 41 abreviaturas oficiales del diccionario.
-
----
-
-## 3. Módulo de Gestión Taxonómica con Protección Patrimonial (`409 Conflict`)
-
-El módulo `/admin/taxonomia` ofrece una vista interactiva del árbol de **Campos, Subcampos, Microcampos y Subniveles recursivos**:
-- Permite crear nuevos nodos, editar sus nombres en Namtrik y Castellano, y reorganizar su orden de presentación a medida que el Equipo Lingüístico entrega nuevos avances (como la preparación de los Campos 5, 6 y 7).
-- **Bloqueo Estricto contra Borrado Accidental**: Si un administrador intenta eliminar un Campo, Subcampo o Microcampo que contiene subniveles hijos o sentidos léxicos asociados, el sistema bloquea la operación (`HTTP 409 Conflict`) e informa con exactitud cuántas entidades dependen de ese nodo, impidiendo cualquier pérdida de patrimonio lingüístico.
+- **Consola `/admin/portada` (`Spec 017`, `ADR-0012`)**:
+  - **`HeroSlidesManager`**: gestión de diapositivas del carrusel Hero conectadas al DAM (con filtro *"Desde Taxonomía"*, badges de origen `Campo`/`Subcampo`/`Microcampo` vs. `Directa`, puntos focales separados escritorio/móvil, *scrim*, vigencia y unicidad activa `uq_hero_slides_medio_active`).
+  - **`HomeSlotsManager` y `HeroConfigForm`**: configuración dinámica de los `6` *Home Slots* activos (`C1`–`C6`, extensibles a `N`) y parámetros de rotación del Hero (`HOME_HERO_CONFIG` con OCC `version`).
+  - **Curación Bidireccional y Cola de Revisión**: desde `/admin/taxonomia`, `TaxonomyMediaSection` administra la portada única (`portada`) y galería (`galeria`) de cada nodo con acción directa *"Mostrar en Hero"* / *"Quitar del Hero"*; `/admin/revision` incorpora la pestaña de **Slides del Hero** junto a sentidos y nodos.
+- **Control de Acceso Público (`PUBLIC_ACCESS_ENABLED`, `v0.7.1`)**:
+  - Interruptor gobernado desde `/admin/ajustes` con diálogo de confirmación (`SystemSettingsService` + auditoría `settings:manage`) complementario a `PUBLIC_ONLY_RATIFIED`.
+  - Cuando está desactivado, `publicAccessGuard` responde **`503 PUBLIC_ACCESS_RESTRICTED`** (`Cache-Control: no-store`, `Retry-After: 3600`) al público mostrando la pantalla institucional WCAG 2.2 AA (`PublicRestrictedScreen`), mientras los usuarios editoriales autenticados obtienen **vista previa en vivo** (`X-Misak-Preview: 1`, `Cache-Control: private, no-store`) excluida de caché Edge y Workbox.
 
 ---
 
-## 4. Los 6 Roles Institucionales (RBAC) y Bitácora de Auditoría
+## 3. Editor Multiforma, Árbol Taxonómico, Papelera y 6 Roles RBAC
+
+- **Editor Multiforma (`SentidoEditorPage`)**: gestión in-place de múltiples formas (`1..N`, `V. 1..3`), homónimos, neologismos, taxonomía biológica (`nombreCientifico`), modo dialógico, inserción asistida de `ɵ` y gestor in-situ de las **`46` abreviaturas oficiales**.
+- **Árbol Taxonómico (`/admin/taxonomia`) y Papelera (`/admin/papelera`)**: protección `HTTP 409 Conflict` frente a borrado de nodos con dependencias; papelera recuperable (habilitada para `media_admin` acotada a `nivel === 'medio'`) con limpieza de objetos en almacenamiento al purgar (`super_admin`) y bitácora `AuditLog` inmutable.
 
 | Rol Institucional | Responsabilidad Principal en el Ecosistema |
 | :--- | :--- |
-| **`super_admin`** | Custodia institucional suprema (Equipo Namtrik / Cabildo), configuración global de publicación y purga definitiva bajo salvaguardas. |
-| **`admin`** | Administración operativa de cuentas de usuario, asignación de roles no-root, supervisión editorial y consulta de auditoría. |
-| **`cultural_reviewer`** | **Autoridad Lingüística**: Evaluación, ratificación cultural y reversión de sentidos léxicos, nodos taxonómicos y recursos multimedia. |
-| **`content_admin`** | Investigadores y lexicógrafos: creación y edición de sentidos, formas Namtrik, abreviaturas y asociación multimedia. |
-| **`media_admin`** | Especialistas audiovisuales: carga, catalogación etnográfica y curaduría de grabaciones de pronunciación e ilustraciones. |
-| **`analytics_viewer`** | Observadores institucionales: consulta en solo lectura de métricas de avance de ratificación, estado del corpus y bitácora. |
+| **`super_admin`** | Custodia institucional suprema, ajustes globales y purga definitiva bajo código de seguridad. |
+| **`admin`** | Administración de cuentas de usuario, asignación de roles no-root, ajustes (`settings:manage`) y auditoría. |
+| **`cultural_reviewer`** | **Autoridad Lingüística**: ratificación y reversión cultural (`taxonomy:ratify` / `taxonomy:revert`) de sentidos, nodos, medios y Hero slides. |
+| **`content_admin`** | Investigadores y lexicógrafos: creación y edición de sentidos, formas Namtrik, abreviaturas y vinculación multimedia. |
+| **`media_admin`** | Especialistas audiovisuales: carga `sharp` WebP, metadatos etnográficos, portada/galería y papelera de medios (`media:delete`). |
+| **`analytics_viewer`** | Observadores institucionales: consulta en solo lectura de progreso, diccionario, medios y bitácora. |
 
-Toda acción de creación, edición, ratificación, reversión, cambio de rol o gestión de usuarios queda registrada de forma inmutable en la **Bitácora de Auditoría**, conservando el estado anterior y el nuevo estado para total transparencia comunitaria.
+---
+
+[shot-login]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/12.login.webp?v=0.8.0
+[shot-dashboard-light]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/13.dashboard-light.webp?v=0.8.0
+[shot-dashboard-dark]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/14.dashboard-dark.webp?v=0.8.0

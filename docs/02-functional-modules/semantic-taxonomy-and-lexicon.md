@@ -1,51 +1,77 @@
-# Taxonomía Semántica Recursiva y Modelo Léxico «Sentido + Formas» 🌿
+# Taxonomía Semántica Recursiva, Espiral Polar `C¹` y Modelo «Sentido + Formas» 🌿
 
-A diferencia de los diccionarios alfabéticos convencionales, **`Wamtɵrmarɵpik — Diccionario Misak`** organiza el conocimiento siguiendo el orden natural y cosmogónico del territorio Misak, comenzando por el fuego del hogar (*Ya*) y abriéndose hacia la huerta cercana (*Ya tul*), la huerta de montaña (*Tra tul*) y los seres originarios del territorio (*Kau ushamera*).
+A diferencia de los diccionarios alfabéticos convencionales, **`Wamtɵrmarɵpik — Diccionario Misak`** organiza el conocimiento siguiendo el orden cosmogónico del territorio Misak, comenzando por el fuego del hogar (*Ya*) y expandiéndose en espiral hacia la huerta cercana (*Ya tul*), la huerta de montaña (*Tra tul*), los animales originarios (*Kau ushamera*), las plantas (*Tusrmera*) y el territorio grande (*Namui nu pirɵ*).
 
 ---
 
-## 1. Arquitectura de la Taxonomía Semántica (`v1` — 65 Nodos)
+## 1. Arquitectura de la Taxonomía Semántica (`v1` — `76` Nodos y `6` Home Slots)
 
-El árbol taxonómico oficial, elaborado y validado junto al **Equipo Lingüístico Misak**, se estructura en **cuatro niveles jerárquicos con soporte recursivo**:
+El árbol taxonómico oficial (`Spec 004`, `Spec 019`, `ADR-0014`) integra **`76` nodos** organizados en **cuatro niveles jerárquicos con soporte recursivo** más **`6` `HomeSlot`s activos 1:1** (extensibles dinámicamente a `N` campos futuros):
 
 ```mermaid
 graph TD
-    Root["Cosmovisión Territorial Misak (7 Espacios en Portada)"] --> C1["C1 · Ya (La casa)"]
+    Root["Espiral Cosmovisión Misak (6 Home Slots Activos 1:1 → N)"] --> C1["C1 · Ya (La casa)"]
     Root --> C2["C2 · Ya tul (La huerta)"]
     Root --> C3["C3 · Tra tul (La huerta lejana)"]
-    Root --> C4["C4 · Kau ushamera (Los animales originarios)"]
-    Root -.-> C5_7["C5..C7 · Namui Nu Pirɵ · Namui Nu Isuik · Srɵ Wammera (En preparación)"]
+    Root --> C4["C4 · Kau ushamera (Animales originarios)"]
+    Root --> C5["C5 · Tusrmera (Las plantas · 143 directos)"]
+    Root --> C6["C6 · Namui nu pirɵ (Nuestro territorio · 9 subcampos)"]
 
-    C1 --> S1["Subcampos (18 activos)\nEj. Nakchak (Cocina), Yaketa (Corredor)"]
-    S1 --> M1["Microcampos (34 de 1.er nivel)\nEj. Nakkuk (Fogón), Pɵrtsi (El chumbe)"]
+    C1 --> S1["Subcampos (27 activos en C1..C4, C6)\nEj. Nakchak, Yaketa, Illimera, Pimera"]
+    S1 --> M1["Microcampos (34 de 1.er nivel)\nEj. Nakkuk (Fogón), Pɵrtsi (Chumbe)"]
     M1 --> Sub["Subniveles Recursivos (9 activos)\nEj. Funciones fisiológicas, Emociones"]
 ```
 
-### Distribución Oficial de Nodos Activos (`v1`)
+### Distribución Oficial de los `6` Campos Semánticos Activos (`v1`)
 
-| Campo Semántico Raíz | Nombre en Namtrik | Nombre en Castellano | Subcampos | Microcampos y Subniveles Destacados |
+| Campo | Nombre en Namtrik | Castellano | Subcampos | Alcance y Particularidades (`v0.8.0`) |
 | :---: | :--- | :--- | :---: | :--- |
-| **`C1`** | **Ya** | *La casa* | `6` subcampos (*Nakchak*, *Wallikatɵ*, *Yaketa*, *Yamenta*, *Ya chitɵtɵkaik kuik*, *Pek pek Misak*) | **37 microcampos** (incluye 21 microcampos en *Nakchak — Cocina* con 9 subniveles recursivos en *Namui asru mɵrɵraik — Acciones y estados humanos*, además de los tejidos en *Yaketa*: *Pasrɵntsik*, *Pɵrtsi*, *Upisha Isik Tamarɵp*, *Wasr srap*, *Kuari Marɵp*). |
-| **`C2`** | **Ya tul** | *La huerta* | `5` subcampos (*Yatulyu ellmarik wammera*, *Partes de las plantas*, *Productos de pan coger*, *Mɵ tsilɵmera — Plantas medicinales*, *Ya ushamera — Animales domésticos*) | **2 microcampos** especializados en sonidos (*Ushamerai wam*) y acciones con animales domésticos (*Ushameran katɵrap*), más términos directos por subcampo. |
-| **`C3`** | **Tra tul** | *La huerta lejana* | `1` subcampo (*Tusryu kuantrɵmera — Enfermedades de las plantas*) | Términos agrícolas de labranza de altura colgados tanto directamente del campo raíz `C3` como de su subcampo fitosanitario. |
-| **`C4`** | **Kau ushamera** | *Los animales originarios* | `6` subcampos (*Illimera — Aves*, *Terrestres*, *Acuáticos*, *Anfibios*, *Pɵlɵmmera — Insectos*, *Kushimera — Vermes*) | **3 microcampos** de acciones y voces asociadas a aves, animales terrestres e insectos, más nomenclatura biológica (`nombreCientifico`) en cada subcampo. |
+| **`C1`** | **Ya** | *La casa* | `6` | *Nakchak*, *Wallikatɵ*, *Yaketa*, *Yamenta*, *Ya chitɵtɵkaik kuik*, *Pek pek Misak*; incluye `37` microcampos (con `9` subniveles recursivos en *Namui asru mɵrɵraik*). |
+| **`C2`** | **Ya tul** | *La huerta* | `5` | Terminología agrícola, partes de las plantas, pan coger, plantas medicinales (*Mɵ tsilɵmera*) y animales domésticos (*Ya ushamera*, `2` microcampos). |
+| **`C3`** | **Tra tul** | *La huerta lejana* | `1` | Labranza de altura (términos directos en `C3`) y enfermedades de las plantas (*Tusryu kuantrɵmera*). |
+| **`C4`** | **Kau ushamera** | *Los animales originarios* | `6` | Aves (*Illimera*), terrestres, acuáticos, anfibios, insectos (*Pɵlɵmmera*) y vermes (*Kushimera*), `3` microcampos y nomenclatura científica (`nombreCientifico`). |
+| **`C5`** | **Tusrmera** | *Las plantas* | `0` *(plano)* | **`143` términos directos** colgados del campo raíz sin subcampos intermedios, habilitados vía `_count.sentidosUbicacion` y SVG cultural de flora (*Muin tusr* + *Pinpur*). |
+| **`C6`** | **Namui nu pirɵ** | *Nuestro territorio* | `9` (`C6.S1..S9`) | **`175` términos** distribuidos en: Relieve, Rocas y minerales, Pisos térmicos, Las aguas, Recursos hídricos, Horizontes del suelo, Tipos de suelo, Toponimias y Actores armados dentro del territorio; SVG territorial (*Cordillera Tun*, *Pientamu*/*Ñimpisu*, *Pirɵ*). |
+
+*(Los campos proyectados **Namui nu isuik** y **Srɵ wammera** permanecen diferidos hasta contar con corpus lingüístico ratificable).*
 
 ---
 
-## 2. Modelo Léxico Canónico: «Sentido + Formas» (`1.351` Sentidos · `1.451` Formas)
+## 2. Espiral Polar `C¹` Hermite y Portadas Taxonómicas (`Spec 017`, `Spec 021`)
 
-El corpus real del Namtrik presenta una riqueza morfológica y dialectal que no cabe en una tabla plana `1 palabra = 1 traducción`. Por ello, la plataforma implementa el modelo **`Sentido + Formas`**:
+- **Espiral de Cosmovisión Misak (`misakSpiralLayout.ts`, `ADR-0016`)**: Posiciona los `6` campos activos en sentido horario desde el centro hacia afuera (**`Ya` → `Ya tul` → `Tra tul` → `Kau ushamera` → `Tusrmera` → `Namui nu pirɵ`**) mediante interpolación polar `C¹` monótona (Hermite / Fritsch-Carlson sobre `ρ(θ)` con muestreo `~3.5°` y **`0.0 px` de desvío nodal**), preservando etiquetas Namtrik visibles en escritorio y móvil vertical e `icon-only` en *landscape* bajo.
+- **Portadas y Galerías (`TaxonomyCoverImage`, `ADR-0012`)**: En `/campos` y niveles derivados, la fotografía WebP ratificada (`taxonomia_medios`) toma el protagonismo visual excluyendo el emblema SVG de respaldo cuando existe portada disponible.
 
-### 2.1 Separación entre Concepto (`SentidoLexico`) y Realización (`FormaNamtrik`)
-- **Un Sentido Léxico (`1.351` activos)** representa una unidad de significado única dentro de un contexto cultural, conteniendo:
-  - **Glosa en castellano** y **explicación ampliada** opcional.
-  - **Contexto de uso en lengua Namtrik** (oración o narrativa etnográfica).
-  - **Nombre científico taxonómico** (`nombreCientifico`) cuando el término designa una especie botánica o zoológica (p. ej., *Gastropoda* ↔ *Milu kalik*).
-  - **Estructura Dialógica** para saludos y fórmulas sociales (*Kuel kuel wamap amɵnamelɵ*), articulando el par **Pregunta / Saludo en Namtrik** y su **Réplica / Respuesta esperada**.
-- **Múltiples Formas Namtrik (`1.451` activas)** se vinculan a ese mismo sentido con un orden explícito:
-  - **Lema principal (`orden = 1`)** y sus **variantes fonéticas o dialectales (`V. 1`, `V. 2`, `V. 3`)**.
-  - **Categoría gramatical** y **rasgos morfosintácticos** (`pl.`, `sing.`, `f.`, `m.`, `plac.`, `plaq.`, `plaqui.`, `plan.`).
-  - **Marca de neologismo (`neol.`)** y **número de homónimo** (p. ej., *Sruutra 1*, *Sruutra 2*).
+---
 
-### 2.2 Ubicación Polimórfica Multinivel
-En fidelidad al material lingüístico original, un sentido léxico no está forzado a pertenecer artificialmente a un microcampo hoja: puede habitar directamente en un **Campo** (`C3 Tra tul`), en un **Subcampo** (*Plantas medicinales*, *Animales acuáticos*), en un **Microcampo** (*El fogón*, *El chumbe*) o en un **Subnivel recursivo** (*Emociones y estados afectivos*). La interfaz pública renderiza de forma adaptativa tanto los términos directos del nivel actual como las tarjetas de navegación hacia sus subdivisiones hijas.
+## 3. Modelo Léxico Canónico: «Sentido + Formas» (`1.671` Sentidos · `1.789` Formas)
+
+- **Sentido Léxico (`1.671` activos)** con código de negocio estable independiente de la posición de fila (`ADR-0014`): almacena glosa en castellano, explicación ampliada, oración de contexto, `nombreCientifico` (`<i lang="la">`), par dialógico pregunta/respuesta y estado editorial (`borrador` | `ratificado`).
+- **Formas Namtrik (`1.789` activas)** reconciliadas *in-place* por `orden` (`LexiconRepository`) para preservar `medios_culturales.forma_id` asociados a lemas principales y variantes (`V. 1..3`), homónimos, marcas `neol.` y las `46` abreviaturas gramaticales.
+- **Ubicación Polimórfica Multinivel**: Cada sentido puede habitar directamente en un Campo (`C3`, `C5`), Subcampo (`C2.S4`, `C6.S1..S9`), Microcampo o Subnivel recursivo.
+
+<details>
+<summary><strong>🧭 Evidencias de Navegación Taxonómica <code>C1</code>–<code>C6</code> (<code>6</code> capturas — <code>v0.8.0</code>)</strong></summary>
+
+| Campo `C1 · Ya` (Cabecera y Fotografía) | Campo `C1 · Ya` (Subcampos Territoriales) |
+| :---: | :---: |
+| ![Vista superior del campo C1 Ya con fotografía de referencia y jerarquía bilingüe][shot-cs1-a] | ![Listado de subcampos de C1 Ya en tarjetas accesibles con contraste WCAG 2.2 AAA][shot-cs1-b] |
+
+| Subcampo `C1.S1 · Nakchak` (Parte 1) | Subcampo `C1.S1 · Nakchak` (Parte 2) |
+| :---: | :---: |
+| ![Subcampo C1.S1 Nakchak (Cocina) con contextualización etnográfica][shot-cs1-ss1-a] | ![Microcampos internos de C1.S1 Nakchak para navegación profunda][shot-cs1-ss1-b] |
+
+| Microcampo `C1.S1.M1 · Wammera` | Índice General (`C1`–`C6`) |
+| :---: | :---: |
+| ![Microcampo C1.S1.M1 Wammera mostrando lemas Namtrik en tipografía Andika y abreviaturas en cursiva][shot-cs1-ss1-ms1] | ![Índice general de los 6 campos semánticos C1 a C6 con portadas WebP y emblemas Misak][shot-cs] |
+
+</details>
+
+---
+
+[shot-cs1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/3.CS1.webp?v=0.8.0
+[shot-cs1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/4.CS1.webp?v=0.8.0
+[shot-cs1-ss1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/5.CS1-SS1.webp?v=0.8.0
+[shot-cs1-ss1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/6.CS1-SS1.webp?v=0.8.0
+[shot-cs1-ss1-ms1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/7.CS1-SS1-MS1.webp?v=0.8.0
+[shot-cs]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/8.CS.webp?v=0.8.0

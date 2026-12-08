@@ -1,45 +1,51 @@
 # Hoja de Ruta Estratégica (Roadmap) 🛣️
 
-Este documento presenta el estado de avance real de **`Wamtɵrmarɵpik — Diccionario Misak`** al cierre de la versión consolidada **`v0.5.0-alpha.0`** (`Spec 001` – `Spec 012 v0.3.0`) y las siguientes etapas planificadas junto al **Equipo Lingüístico Misak** y el **Cabildo Indígena del Resguardo de Guambia**.
+Este documento presenta el estado de avance real de **`Wamtɵrmarɵpik — Diccionario Misak`** al cierre de la versión consolidada **`v0.8.0`** (`Spec 001` – `Spec 021`) y las siguientes etapas planificadas junto al **Equipo Lingüístico Misak** y el **Cabildo Indígena del Resguardo de Guambia**.
 
 ---
 
 ## 🟢 Fase 1: Fundación Arquitectónica y Gobernanza SDD (Completada ✅)
 
-- [x] **Monorepo Modular y Calidad Automatizada**: Configuración en `pnpm workspaces`, Node.js 24 LTS, TypeScript 5.9 y migración integral a **Biome v2.4**.
-- [x] **Metodología Spec-Driven Development (`Spec 001`, `ADR-0001`, `ADR-0002`)**: Constitución del proyecto (`L0`), especificaciones EARS + Gherkin y puertas de calidad automatizadas.
-- [x] **Seguridad Institucional y RBAC (`Spec 002`, `Spec 008`, `ADR-0004`)**: Cifrado **Argon2id**, sesión híbrida en memoria con rotación automática y **6 roles institucionales**.
+- [x] **Monorepo Modular y Calidad Automatizada**: Node.js `24.15.0` LTS, `pnpm 10.20`, TypeScript `5.9.3` y **Biome `2.4.6`** (`515` archivos / `0` errores).
+- [x] **Metodología Spec-Driven Development (`Spec 001`, `ADR-0001`, `ADR-0002`)**: Constitución del proyecto (`L0`), especificaciones EARS + Gherkin y `16` ADRs (`ADR-0001`..`ADR-0016`).
+- [x] **Seguridad Institucional y RBAC (`Spec 002`, `Spec 008`, `ADR-0004`)**: Cifrado **Argon2id**, sesión híbrida en memoria con cookies `HttpOnly` y **6 roles institucionales**.
 
 ---
 
-## 🟢 Fase 2: Corpus Territorial `v1`, Motor Híbrido y Gobierno Editorial (Completada ✅ — `v0.5.0-alpha.0`)
+## 🟢 Fase 2: Corpus `v1` (`C1`–`C4`), Motor Híbrido y Gobierno Editorial (Completada ✅ — `v0.5.0`)
 
-- [x] **Taxonomía Semántica Recursiva `v1` (`Spec 003`, `Spec 004`)**: `65` nodos oficiales (`4` Campos Semánticos activos: *Ya*, *Ya tul*, *Tra tul*, *Kau ushamera*; `18` Subcampos; `43` Microcampos con subniveles recursivos) y `7` espacios en portada (*Home Slots*).
-- [x] **Modelo Léxico Canónico «Sentido + Formas» (`Spec 005`, `ADR-0003`)**: Persistencia e ingesta gobernada de **`1.351` sentidos léxicos activos** y **`1.451` formas en lengua Namtrik** (variantes `V. 1..3`, homónimos, neologismos, nombres científicos y estructuras dialógicas).
-- [x] **Panel Administrativo y Gobierno Editorial (`Spec 006`, `ADR-0004`)**: Separación estricta de funciones (bloqueo de auto-ratificación), ratificación individual y en lote, Editor Multiforma, Gestor Taxonómico con protección `409 Conflict`, Papelera, Bitácora de Auditoría y temas Claro/Oscuro WCAG 2.2 AA en chunk aislado.
-- [x] **Sistema Multimedia Escalonado (`Spec 007`, `ADR-0005`)**: Validación de firmas binarias (*magic bytes*), streaming parcial `HTTP 206`, reproductor de pronunciación *single-instance*, visor etnográfico accesible y caché offline en la PWA.
-- [x] **Identidad Visual Misak y Armonización del Grafema `ɵ` (`Spec 009`, `Spec 010`, `Spec 011`, `ADR-0006`, `ADR-0007`)**: Paleta oficial de los 4 colores sagrados (`#E52D6D`, `#0055AA`, `#FFFFFF`, `#000000`), tarjetas 3D de los Símbolos Misak, pila tipográfica compuesta (`Spline Sans` + `Noto Sans`) para el grafema `ɵ` (`U+0275`) y contenedores de producción endurecidos.
-- [x] **Matriz Bilingüe, Buscador Global Híbrido Multinivel y 41 Abreviaturas (`Spec 012 v0.3.0`, `ADR-0008`)**: **`1.633` equivalencias bilingües**, búsqueda híbrida RRF con soberanía de datos CARE, modal `<dialog>` con suite *Keyboard Geek*, lupa flotante con persistencia canónica (`FabAnchor`), *Deep Linking* anti-CLS y catálogo dinámico de **41 abreviaturas gramaticales**.
-- [x] **Suite de Calidad Consolidada**: **`994` pruebas unitarias pasando en `138` suites** + **suite de integración PostgreSQL 18 real (`13` tests)**.
+- [x] **Taxonomía Inicial y Modelo «Sentido + Formas» (`Spec 003`–`005`, `ADR-0003`)**: `65` nodos iniciales (`C1..C4`), `1.351` sentidos, `41` abreviaturas y modelo multiforma.
+- [x] **Panel Administrativo, Medios e Identidad Inicial (`Spec 006`–`012`, `ADR-0005`–`0008`)**: Principio de 4 ojos, streaming `HTTP 206`, tarjetas 3D de símbolos Misak, buscador híbrido RRF, modal `<dialog>` + `FabAnchor` y *Deep Linking* anti-CLS.
+- [x] **Endurecimiento RBAC, DAM RFC 9110, Scroll Raíz y GPU (`Spec 013`–`016`, `ADR-0009`–`0011`)**: `ADMIN_ROUTE_POLICIES`, códigos `409` tipados, `ETag`/`304`/`If-Range`, `<ScrollRestoration />` en `window`, píldora FLIP GPU, `resultKey` y ergonomía *landscape*.
 
 ---
 
-## 🟡 Fase 3: Identidad del Equipo Lingüístico, Curaduría Multimedia y Campos `C5..C7` (En Progreso 🔄)
+## 🟢 Fase 3: Portada DAM, Nube `$0 USD`, Campos `C5`–`C6`, Resiliencia y `Andika` (Completada ✅ — `v0.6.0` → `v0.8.0`)
 
+- [x] **Hero Multi-Imagen, Portadas Taxonómicas y Pipeline `sharp` WebP (`Spec 017`, `ADR-0012`)**: Stripping EXIF/GPS, bloqueo SVG en DAM, `4` perfiles WebP, consola `/admin/portada`, portadas en taxonomía y curación cruzada Taxonomía ↔ Hero.
+- [x] **Despliegue Cloud a `` `$0 USD` `` (`Spec 018`, `ADR-0013`)**: `Cloudflare Pages + Pages Functions BFF` → `Render Docker` → `Neon PostgreSQL 18` + `Cloudflare R2` privado `<R2_MEDIA_BUCKET>`, `edgeProxyGuard`, contención en `512 MB RAM` y respaldo diario cifrado **AES-256-CBC** con retención de `30` días.
+- [x] **Campos `C5`–`C6`, Ingesta No Destructiva y `46` Abreviaturas (`Spec 019`, `ADR-0014`)**: Extractor OOXML seguro (`.xlsm`), normalización UTS #39, códigos estables, consolidación `lexicon:consolidate`, reconciliación *in-place* de formas, **`C5` *Tusrmera*** (`143` términos directos) y **`C6` *Namui nu pirɵ*** (`9` subcampos, `175` términos) para **`76` nodos**, **`1.671` sentidos**, **`1.789` formas**, **`46` abreviaturas** y **`6` Home Slots** dinámicos extensibles a `N`.
+- [x] **Resiliencia Admin, Streaming Mismo Origen y E2E WCAG 2.2 AA (`Spec 020`, `v0.7.1`, `ADR-0015`)**: Rotación CAS + `RefreshGraceStore` (`15 s`), `keepAlive` PG, entrega mismo origen `200`/`206` anti-SSRF, Workbox `image`-only, Lightbox `<dialog>` *top-layer*, `PUBLIC_ACCESS_ENABLED`, monitor *keep-warm* (`10 min`) y suite **`18/18` Playwright (`Slow 3G` + `axe-core`)**.
+- [x] **Tipografía `Andika`, Cursivas, Espiral Polar `C¹` y Escudo Oficial (`Spec 021`, `ADR-0016`)**: `8/8` `.woff2` `Andika` (sustituyendo `ADR-0006`), `<NamtrikInlineText />` (`_texto_`, `Guambía` en redonda), `<ScientificName />` en `<i lang="la">`, título `Wamtɵrmarɵpik – Diccionario`, Espiral polar `C¹` Hermite (`0.0 px` desvío) y Escudo oficial sin recorte (`18 %` `maskable`).
+
+---
+
+## 🟡 Fase 4: Ratificación `C5`–`C6`, Cursivas OOXML `C7`+ y Apertura Pública (En Progreso 🔄)
+
+- [ ] **Preservación de Cursivas OOXML para `C7`+ (`ooxmlWorkbookReader.ts` + `/admin`)**:
+  - Capturar automáticamente las corridas en cursiva (`<r><rPr><i/></rPr>`) de futuras entregas `.xlsm` como marcado `_texto_` en `ooxmlWorkbookReader.ts` y habilitar un botón explícito de **Cursiva** en el editor de `/admin`, eliminando la dependencia del glosario puente `C1`–`C6`.
+- [ ] **Ratificación Cultural de `C5`–`C6` y Apertura de `PUBLIC_ACCESS_ENABLED`**:
+  - Revisión y ratificación comunitaria de *Tusrmera* (`C5`) y *Namui nu pirɵ* (`C6`) en `/admin/revision`, carga progresiva de pronunciaciones e ilustraciones en `/admin/medios`, y transición controlada de `PUBLIC_ACCESS_ENABLED=true` junto con `VITE_ROBOTS_POLICY=allow` para apertura pública.
 - [ ] **Identidad Visual Oficial del Equipo Lingüístico Misak**:
-  - Investigación semiótica, diseño y ratificación del **Logo oficial del Equipo Lingüístico Misak** (basado en el dossier [`docs/00-ai-context/linguistic-team-brand-brief.md`](../00-ai-context/linguistic-team-brand-brief.md)) para su integración definitiva en la tercera tarjeta interactiva 3D de la sección «Símbolos del pueblo Misak».
-- [ ] **Curaduría Progresiva de Voces Nativas e Ilustraciones Etnográficas**:
-  - Carga y ratificación cultural de grabaciones de pronunciación de hablantes nativos e ilustraciones propias desde el módulo `/admin/medios`.
-- [ ] **Ingesta de los Campos Semánticos `C5`, `C6` y `C7`**:
-  - Activación de ***Namui Nu Pirɵ*** (*Nuestro Territorio*), ***Namui Nu Isuik*** (*Cosmovisión*) y ***Srɵ Wammera*** (*Neologismos*) a medida que el Equipo Lingüístico concluya la sistematización de sus matrices léxicas (la base de datos y la interfaz ya se encuentran 100% preparadas para recibirlos sin cambios estructurales).
-- [ ] **Limpieza Definitiva de Esquema Transicional**:
-  - Retiro físico programado de las tablas vacías de compatibilidad inicial una vez verificado el respaldo definitivo de producción.
+  - Diseño y ratificación del **Logo oficial del Equipo Lingüístico Misak** (según [`docs/00-ai-context/linguistic-team-brand-brief.md`](../00-ai-context/linguistic-team-brand-brief.md)) para la tercera tarjeta 3D en `/#simbolos`.
+- [ ] **Ingesta Futura de `C7`+ (*Namui nu isuik*, *Srɵ wammera*) y Retiro Controlado de Tablas Heredadas**:
+  - Incorporación de nuevos campos semánticos sobre la arquitectura extensible a `N` slots, junto con la migración Prisma dedicada para retirar las tablas heredadas vacías (`Opción B` de `ADR-0007`) tras respaldo verificado.
 
 ---
 
-## 🔵 Fase 4: Secciones Educativas Dinámicas y Expansión Pedagógica (Próxima Etapa 📅)
+## 🔵 Fase 5: Secciones Educativas Dinámicas y Expansión Semántica (Próxima Etapa 📅)
 
-- [ ] **Módulo Educativo Infantil y Pedagógico 100% Dinámico**:
-  - Creación de secciones interactivas para el aprendizaje escolar del Namtrik gobernadas dinámicamente desde el panel administrativo (sin depender de activos estáticos codificados en el cliente), permitiendo al Equipo Lingüístico publicar actividades, relatos y ejercicios fonéticos de forma autónoma.
+- [ ] **Módulo Educativo Infantil y Pedagógico 100 % Dinámico**:
+  - Secciones interactivas para el aprendizaje escolar del Namtrik gobernadas desde el panel editorial.
 - [ ] **Inferencia Semántica Local (`ONNX` en Contenedor Interno)**:
-  - Activación opcional de un modelo ligero multilingüe ejecutado 100% en CPU local sobre el puerto `ISemanticEmbeddingProvider` y el índice `pgvector` HNSW ya desplegados, manteniendo intacta la soberanía de datos del Resguardo de Guambia.
+  - Activación de un modelo ligero multilingüe ejecutado 100 % en CPU local sobre `ISemanticEmbeddingProvider` y `pgvector` HNSW bajo los **Principios CARE**.

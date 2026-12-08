@@ -1,55 +1,50 @@
 # Arquitectura Frontend, Sistema de Diseño y PWA 🎨
 
-La aplicación cliente (`apps/web-client`) es una **Progressive Web App (PWA)** desarrollada con **React 19.2**, **Vite 7.3**, **TailwindCSS 4.2** (`Lightning CSS`) y **Framer Motion 12.35**, diseñada bajo principios *mobile-first*, accesibilidad **WCAG 2.2 AA/AAA** y fidelidad cultural Misak.
+La aplicación cliente (`apps/web-client`) es una **Progressive Web App (PWA)** desarrollada con **React `19.2`**, **Vite `8.3` (`Rolldown` + `Oxc`)**, **TailwindCSS `4.2` (`Lightning CSS`)**, **React Router `7.13`** y **Framer Motion `12.35`**, diseñada bajo principios *mobile-first*, accesibilidad **WCAG 2.2 AA/AAA** y fidelidad cultural Misak (`v0.8.0`).
 
 ---
 
-## 1. Arquitectura de Capas y Aislamiento de Bundles en el Cliente
+## 1. Arquitectura de Capas, Scroll en Documento Raíz y Chunks Aislados
 
 ```mermaid
 graph TD
-    Router["Enrutador Declarativo (React Router 7)\n[Code Splitting por Ruta]"] --> PublicScope["Ámbito Público (.misak-public-scope)\nLienzo Territorial Oscuro #000000"]
-    Router --> AdminScope["Ámbito Editorial (.misak-admin-scope)\nChunk 'admin' Aislado · Temas Claro/Oscuro/Sistema"]
+    Root["RootLayout + ScrollRestoration + route.lazy"] --> PublicScope["PublicLayout (.misak-public-scope)\nScroll nativo en window · Lienzo #000000"]
+    Root --> AdminScope["AdminLayout (.misak-admin-scope)\n4 Chunks Admin Aislados · Temas Claro/Oscuro/Sistema"]
 
-    PublicScope --> Sections["Portada Scrollytelling\n(Hero 2D, Video, Metáfora, Símbolos 3D, Créditos)"]
-    PublicScope --> Catalog["Explorador Taxonómico Multinivel\n(Campos → Subcampos → Microcampos → Subniveles)"]
-    PublicScope --> GlobalSearch["Buscador Global Híbrido <dialog>\n+ Lupa Flotante Persistente (FabAnchor)"]
-    PublicScope --> MediaUI["Reproductor Single-Instance\n+ Lightbox Etnográfico WAI-ARIA"]
+    PublicScope --> Sections["Portada en Flujo Documental\n(Hero Limpio, Espiral Polar C¹, Video, Símbolos 3D, Créditos)"]
+    PublicScope --> Catalog["Explorador Taxonómico C1..C6\n(Portadas WebP + TermList content-visibility: auto)"]
+    PublicScope --> GlobalSearch["Buscador Global dialog nativo + FabAnchor\n(NamtrikInlineText + ScientificName)"]
+    PublicScope --> MediaUI["AudioPlayerContext + CulturalMediaLightbox\n(dialog Top-Layer createPortal)"]
 
-    AdminScope --> SenseEditor["Editor Multiforma de Sentidos\n+ Gestor In-Situ de 41 Abreviaturas"]
-    AdminScope --> TaxManager["Gestor de Árbol Taxonómico\n(Protección 409 Conflict)"]
-    AdminScope --> GovernanceUI["Consola de Ratificación por Lote,\nPapelera, Usuarios y Auditoría"]
+    AdminScope --> PortadaAdmin["/admin/portada & /admin/taxonomia\n(HeroSlides, HomeSlots, Curación Cruzada)"]
+    AdminScope --> EditorialAdmin["/admin/sentidos, /admin/medios & /admin/revision\n(Editor Multiforma, 46 Abreviaturas, Cola Hero)"]
+    AdminScope --> GovAdmin["/admin/usuarios, /admin/papelera, /admin/ajustes\n(PUBLIC_ACCESS_ENABLED, Auditoría Inmutable)"]
 ```
 
-### Estrategia de Empaquetado y Rendimiento
-- **Separación de Chunks (`vendor`, `animations`, `admin`)**: Todo el código del espacio administrativo (`/admin/*`) se compila en un paquete independiente y se excluye del precache del Service Worker. Un habitante o estudiante que consulta el diccionario desde su teléfono móvil jamás descarga el peso de las herramientas de administración.
-- **Compilación CSS Unificada (`TailwindCSS 4` + `Lightning CSS`)**: Configuración *CSS-first* mediante directivas `@theme` compiladas directamente hacia la línea base de navegadores modernos (`BROWSER_BASELINE`), minimizando el tamaño de hojas de estilo.
+### Estrategia de Empaquetado y Navegación (`ADR-0011`, `ADR-0015`)
+- **Bundle Inicial Optimizado (`81.30 kB` / `24.41 kB` gzip, `-65.65 %`)**: `rolldownOptions.output.codeSplitting.groups` separa `vendor`, `animations` y `4` chunks administrativos independientes (`admin`, `admin-editorial`, `admin-home`, `admin-media-governance`), excluidos del precache Workbox.
+- **Scroll Único y Píldora GPU**: Sin *scroll-snap* ni contenedores internos scrollable; `PublicHeader` usa `inert` al ocultarse y desliza una píldora activa FLIP (`layoutId`) sin CLS horizontal, mientras `HomeHeader` aísla el scroll-spy multi-observador sin re-renderizar secciones.
 
 ---
 
-## 2. Sistema de Diseño Cultural y Tokens Visuales
+## 2. Sistema de Diseño Cultural, Tipografía `Andika` y Espiral `C¹`
 
-### 2.1 Ámbito Público Curado (`.misak-public-scope`)
-Inspirado en los cuatro colores sagrados de la Bandera Misak (1980) y la indumentaria tradicional:
-- **Primario / Interacción**: Magenta Misak (`#E52D6D` / hover accesible `#C41E58`).
-- **Secundario / Estructura**: Azul Misak (`#0055AA`).
-- **Jerarquía Tipográfica**: Blanco Puro (`#FFFFFF`, contraste `21:1` AAA para todos los títulos `h1`, `h2`, `h3` mediante el componente canónico `<SectionHeading />`).
-- **Lienzo Territorial**: Negro Puro (`#000000`) con superficies elevadas `#07090D` y `#141820`.
-- **Componentes de Identidad**: `<MisakWordmark />` (renderizado normativo de `Wamtɵrmarɵpik`), `<MisakBandStripe />` (cinta tejida cuatricolor) y `<MisakBrandEmblem />` (emblemas oficiales en WebP con respaldo PNG).
+### 2.1 Paleta Oficial, Escudo Sin Recorte y Hero Limpio (`Spec 017`, `Spec 021`)
+- **4 Colores Sagrados**: Magenta `#E52D6D`, Azul `#0055AA`, Blanco `#FFFFFF` (`21:1` AAA en titulares) y Negro `#000000` (con `#07090D` y `#141820`), y temas Claro/Oscuro/Sistema *anti-FOUC* en `.misak-admin-scope`.
+- **Escudo Oficial Sin Recorte**: Activos regenerados en `escudo-misak.{png,webp}`, `favicon.ico`, `apple-touch-icon.png` e íconos PWA (`any` y `maskable` con `18 %` de zona segura, retirando `icon.svg`).
+- **Hero Minimalista y Título Unificado**: `<title>` y regiones `aria-live` usan `Wamtɵrmarɵpik – Diccionario`, suprimiendo `"Misak"` en el rotador del Hero y retirando los puntos paginadores para conservar únicamente `3` controles accesibles (*Anterior*, *Pausar/Reanudar*, *Siguiente*) + anuncio SR cuando `slides.length > 1`.
 
-### 2.2 Ámbito Editorial Administrativo (`.misak-admin-scope`)
-Pensado para jornadas extensas de trabajo lexicográfico por parte del Equipo Lingüístico:
-- Soporta modos **Claro**, **Oscuro** y **Sincronizado con el Sistema**, con inicialización temprana antes del primer pintado de pantalla (*anti-FOUC*) y contraste validado según **WCAG 2.2 AA**.
+### 2.2 Tipografía `Andika` WOFF2-Only (`ADR-0016`, sustituye `ADR-0006`)
+- **Cero dependencias externas para Namtrik**: Retiro de `Spline Sans` y de la regla sintética `MisakNamtrikHarmony`; autoalojamiento estricto de **`8` archivos `.woff2`** de **`Andika`** (`@fontsource/andika`: `latin` + `latin-ext`, `400`/`700` normal e itálica, `408.08 KiB` en precache, `0` `.woff`, CSP `font-src 'self'`) con cobertura nativa para `ɵ` (`U+0275`) y `Ɵ` (`U+019F`) y jerarquía móvil `Namtrik > Castellano`.
+- **Renderizado Lingüístico Seguro**: `Noto Sans` atiende prosa castellana, abreviaturas en cursiva accesible y epítetos latinos (`<ScientificName />` directo en `<i lang="la">`), mientras `<NamtrikInlineText />` (`0` `dangerouslySetInnerHTML`) distingue `<i lang="gum">` (con marcado `_texto_`) manteniendo `Guambía` en redonda.
 
-### 2.3 Armonización Tipográfica Compuesta (`Spline Sans` + `Noto Sans`)
-- **Titulares y Marca**: `Spline Sans` (`700 Bold`).
-- **Cuerpo Lexicográfico**: `Noto Sans`.
-- **Resolución del Grafema `ɵ` (`U+0275`)**: Mediante `@font-face` compuesto con `unicode-range: U+019F, U+0259, U+0268, U+0275, U+028A` y `size-adjust: 96%`, los glifos extendidos del alfabeto Namtrik se toman de `Noto Sans` ajustados exactamente a la geometría de `Spline Sans`, erradicando cualquier salto visual a fuentes del sistema operativo.
+### 2.3 Espiral de Cosmovisión Misak Polar `C¹` (`misakSpiralLayout.ts`)
+- Trazado horario desde el centro hacia afuera (`Ya → Ya tul → Tra tul → Kau ushamera → Tusrmera → Namui nu pirɵ`, extensible a `N > 6`) por interpolación polar `C¹` monótona (Hermite / Fritsch-Carlson sobre `ρ(θ)`, muestreo `~3.5°`, `0.0 px` de desvío nodal, `rx <= 1.55 · ry`) sin bucles GPU infinitos.
 
 ---
 
-## 3. Arquitectura PWA Offline-First (Workbox 7)
+## 3. PWA Workbox Filtrada, Top-Layer y Pantallas de Contingencia
 
-- **Manifiesto Instalable**: Identidad oficial **`Wamtɵrmarɵpik — Diccionario Misak`** (`short_name: "Diccionario Misak"`), color de tema `#000000` e iconos binarios adaptativos (`any` y `maskable`) generados con la paleta oficial Misak.
-- **Caché de Tipografías y Activos Estáticos (`CacheFirst`)**: Garantiza que la interfaz y las fuentes que contienen el grafema `ɵ` estén disponibles sin conexión desde la primera visita.
-- **Caché de Medios Culturales (`misak-cultural-media-cache`)**: Almacena localmente hasta 150 grabaciones de pronunciación e ilustraciones culturales consultadas (incluyendo respuestas parciales de streaming `HTTP 206`), permitiendo su reproducción offline en zonas rurales.
+- **Workbox 7.4 `image`-only (`ADR-0015`, `v0.7.1`)**: `runtimeCaching` opera únicamente sobre `request.destination === 'image'` y `statuses: [200]` (`CacheFirst` con `&h=`, `StaleWhileRevalidate` sin `&h=`), con `cacheWillUpdate` rechazando `private`/`no-store` y excluyendo streaming audio/video `206`, `/api/admin/*` y `X-Misak-Preview: 1`.
+- **Lightbox `<dialog>` *Top-Layer* (`v0.7.1`)**: `CulturalMediaLightbox` se portalea a `document.body` (`showModal()`, `overscroll-behavior: contain`) coexistiendo sin recortes con `content-visibility: auto` en `TermList`.
+- **Acceso Público Restringido**: Ante `503 PUBLIC_ACCESS_RESTRICTED`, `PublicRestrictedScreen` presenta un estado institucional accesible **WCAG 2.2 AA** con opción de vista previa editorial autenticada.

@@ -1,92 +1,85 @@
-# Bitácora Ejecutiva de Hitos SDD (`Spec 001` – `Spec 012 v0.3.0`) 🏛️
+# Bitácora Ejecutiva de Hitos SDD (`Spec 001` – `Spec 021`) 🏛️
 
-El desarrollo de **`Wamtɵrmarɵpik — Diccionario Misak`** se rige por la metodología **Spec-Driven Development (SDD)**: ninguna funcionalidad se codifica sin antes contar con una especificación formal aprobada (requisitos en notación **EARS** + criterios de aceptación en formato **Gherkin**), un plan técnico respaldado por **ADRs** y una lista de tareas atómicas verificables.
+El desarrollo de **`Wamtɵrmarɵpik — Diccionario Misak`** se rige por la metodología **Spec-Driven Development (SDD)**: ninguna funcionalidad se codifica sin antes contar con una especificación formal aprobada (requisitos en notación **EARS** + criterios de aceptación **Gherkin**), un plan técnico respaldado por **ADRs** y una lista de tareas verificables.
 
-A continuación se presenta el registro ejecutivo de las **12 especificaciones completadas** que conforman la versión `v0.5.0-alpha.0`:
+A continuación se presenta el registro ejecutivo completo de las **21 especificaciones y entregas consolidadas** hasta **`v0.8.0`**:
 
 ---
 
-## Mapa General de Especificaciones Completadas
+## Mapa General de Especificaciones Completadas (`Spec 001` – `Spec 021`)
 
-| Spec ID | Nombre del Hito | Dominio Principal | ADR Vinculado | Estado |
+| Spec / Hito | Nombre del Hito | Dominio Principal | ADR Vinculado | Estado |
 | :---: | :--- | :--- | :---: | :---: |
-| **`Spec 001`** | Campos Semánticos Responsivos y Fundación SDD | Frontend UX / Gobernanza | `ADR-0001`, `ADR-0002` | ✅ Completada y Archivada |
-| **`Spec 002`** | Autenticación Segura y Control de Acceso Basado en Roles (RBAC) | Seguridad / Backend | `ADR-0004` | ✅ Completada y Archivada |
-| **`Spec 003`** | Integración Vertical de Vistas Semánticas sobre API Viva | Full-Stack | — | ✅ Completada y Archivada |
-| **`Spec 004`** | Diseño de Esquema de Contenido y Taxonomía Recursiva `v1` | Base de Datos / Dominio | `ADR-0003` | ✅ Completada y Archivada |
-| **`Spec 005`** | Modelo Léxico Canónico «Sentido + Formas» e Ingesta del Corpus | Dominio Lingüístico | `ADR-0003` | ✅ Completada y Archivada |
-| **`Spec 006`** | Panel Administrativo y Gobierno Editorial del Léxico | Full-Stack / Gobernanza | `ADR-0004` | ✅ Completada y Archivada |
-| **`Spec 007`** | Medios Culturales Escalonados, Validación Binaria y Streaming | Multimedia / PWA | `ADR-0005` | ✅ Completada y Archivada |
-| **`Spec 008`** | Gobierno de Usuarios, Sesiones Híbridas y Flujo de Claves | Seguridad / Admin UI | `ADR-0004` | ✅ Completada y Archivada |
-| **`Spec 009`** | Rediseño UX de Portada, Navegación Condicional y Búsqueda Vectorizada | Frontend UX / Búsqueda | `ADR-0008` | ✅ Completada y Archivada |
-| **`Spec 010`** | Estandarización Tipográfica, Armonización del Grafema `ɵ` y Marca `Wamtɵrmarɵpik` | Identidad Visual / UI | `ADR-0006` | ✅ Completada y Archivada |
-| **`Spec 011`** | Auditoría, Saneamiento de Deuda Técnica y Alineación Documental/Docker | Arquitectura / DevSecOps | `ADR-0007` | ✅ Consolidada en `main` |
-| **`Spec 012`** | Matriz de Equivalencias Bilingüe, Búsqueda Híbrida Multinivel (`v0.3.0`), Deep Linking y Abreviaturas | Motor Semántico / Admin | `ADR-0008` | ✅ Consolidada en `main` |
+| **`Spec 001`** | Campos Semánticos Responsivos y Fundación SDD | Frontend UX / Gobernanza | `ADR-0001`, `ADR-0002` | ✅ Completada |
+| **`Spec 002`** | Autenticación Segura y Control de Acceso Basado en Roles (RBAC) | Seguridad / Backend | `ADR-0004` | ✅ Completada |
+| **`Spec 003`** | Integración Vertical de Vistas Semánticas sobre API Viva | Full-Stack | — | ✅ Completada |
+| **`Spec 004`** | Diseño de Esquema de Contenido y Taxonomía Recursiva `v1` | Base de Datos / Dominio | `ADR-0003` | ✅ Completada |
+| **`Spec 005`** | Modelo Léxico Canónico «Sentido + Formas» e Ingesta del Corpus | Dominio Lingüístico | `ADR-0003` | ✅ Completada |
+| **`Spec 006`** | Panel Administrativo y Gobierno Editorial del Léxico | Full-Stack / Gobernanza | `ADR-0004` | ✅ Completada |
+| **`Spec 007`** | Medios Culturales Escalonados, Validación Binaria y Streaming | Multimedia / PWA | `ADR-0005` | ✅ Completada |
+| **`Spec 008`** | Gobierno de Usuarios, Sesiones Híbridas y Flujo de Claves | Seguridad / Admin UI | `ADR-0004` | ✅ Completada |
+| **`Spec 009`** | Rediseño UX de Portada, Navegación Condicional y Búsqueda Vectorizada | Frontend UX / Búsqueda | `ADR-0008` | ✅ Completada |
+| **`Spec 010`** | Estandarización Tipográfica inicial y Marca `Wamtɵrmarɵpik` | Identidad Visual / UI | `ADR-0006` *(sust. `ADR-0016`)* | ✅ Completada |
+| **`Spec 011`** | Auditoría, Saneamiento de Deuda Técnica y Alineación Docker | Arquitectura / DevSecOps | `ADR-0007` | ✅ Completada |
+| **`Spec 012`** | Matriz de Equivalencias Bilingüe, Búsqueda Híbrida Multinivel (`v0.3.0`), Deep Linking y Abreviaturas | Motor Semántico / Admin | `ADR-0008` | ✅ Completada |
+| **`Spec 013`** | Endurecimiento RBAC, Política Única de Rutas (`ADMIN_ROUTE_POLICIES`) y Máquina Editorial `409` | Seguridad / Gobernanza | `ADR-0009` | ✅ Completada |
+| **`Spec 014`** | Ecosistema Bidireccional DAM, Streaming RFC 9110 (`ETag`/`304`/`If-Range`) y Aislamiento de Cuotas | Multimedia / Backend / UX | `ADR-0010` | ✅ Completada |
+| **`Spec 015`** | Navegación Pública Fluida en Documento Raíz (`<ScrollRestoration />`), Shell Persistente y Píldora FLIP GPU | Frontend UX / Navegación | `ADR-0011` | ✅ Completada |
+| **`Spec 016`** | Endurecimiento del Buscador Global (`resultKey`), Reducción GPU y Ergonomía *Landscape* | Frontend UX / Rendimiento | — | ✅ Completada |
+| **`Spec 017`** | Gestión Visual Administrable: Hero Multi-Imagen (`/admin/portada`), Taxonomía DAM y Pipeline `sharp` WebP | Multimedia / Admin / Cloud-Ready | `ADR-0012` | ✅ Completada |
+| **`Spec 018`** | Despliegue Cloud `$0 USD` (`Cloudflare Pages + Render Docker + Neon PG 18 + R2`), Proxy BFF y `edgeProxyGuard` | Cloud / DevSecOps / Seguridad | `ADR-0013` | ✅ Completada |
+| **`Spec 019`** | Ingesta OOXML Segura (`.xlsm`), Campos `C5`–`C6`, `46` Abreviaturas, SVGs Culturales y `6` Home Slots Dinámicos | Dominio Lingüístico / Datos / UI | `ADR-0014` | ✅ Completada |
+| **`Spec 020`** | Resiliencia de Sesiones Admin (`CAS + RefreshGraceStore`), Streaming Mismo Origen `$0 USD` y E2E Playwright `Slow 3G` | Resiliencia / Edge / QA | `ADR-0015` | ✅ Completada |
+| **`v0.7.1`** | Hotfix Lightbox `<dialog>` *Top-Layer*, Interruptor `PUBLIC_ACCESS_ENABLED` y Monitor *Keep-Warm* | UX / Gobernanza / Operación | `ADR-0013`, `ADR-0015` | ✅ Completada |
+| **`Spec 021`** | Tipografía `Andika` WOFF2-Only, `<NamtrikInlineText />`, `<ScientificName />`, Espiral Polar `C¹` y Escudo Oficial Sin Recorte | Tipografía / Cosmovisión / Identidad | `ADR-0016` | ✅ Completada |
 
 ---
 
-## Detalle Ejecutivo de Entregables por Especificación
+## Detalle Ejecutivo de Entregables (`Spec 001` – `Spec 021`)
 
-### 🔹 `Spec 001` — Campos Semánticos Responsivos y Fundación SDD
-- **Problema resuelto**: Necesidad de una interfaz *mobile-first* accesible para los 7 campos semánticos en la portada y establecimiento de reglas de ingeniería verificables.
-- **Logros clave**:
-  - Creación de la **Constitución del Proyecto** (invariantes culturales, técnicos, de accesibilidad WCAG 2.2 y de proceso).
-  - Ratificación comunitaria de los 7 nombres en Namtrik (*Ya*, *Ya Tul*, *Tra Tul*, *Kau Ushamera*, *Namui Nu Pirɵ*, *Namui Nu Isuik*, *Srɵ Wammera*).
-  - Diseño responsivo con áreas táctiles mínimas de `48×48 px` y respeto estricto a `prefers-reduced-motion`.
+### 🔹 `Spec 001` – `Spec 012 v0.3.0` — Fundación SDD, Corpus `v1` (`C1`–`C4`), Búsqueda Híbrida y Gobierno Editorial
+- Constitución del proyecto (`L0`), autenticación Argon2id + RBAC de 6 roles, taxonomía recursiva inicial (`65` nodos `C1`–`C4`), modelo `Sentido + Formas` (`1.351` sentidos iniciales), panel administrativo en chunk diferido, medios culturales con *magic bytes* y `HTTP 206`, tarjetas 3D de símbolos Misak, matriz bilingüe con fusión RRF, modal `<dialog>` (`⌘K`/`/`), lupa flotante `FabAnchor`, *Deep Linking* anti-CLS y catálogo inicial de `41` abreviaturas.
 
-### 🔹 `Spec 002` — Autenticación Endurecida y RBAC Institucional
-- **Problema resuelto**: Proteger la gestión del patrimonio lingüístico con estándares criptográficos modernos y trazabilidad de sesiones.
-- **Logros clave**:
-  - Adopción de **Argon2id** como algoritmo primario de hashing de contraseñas.
-  - Rotación atómica de sesiones con detección de reutilización y revocación en cascada.
-  - Definición de roles y permisos granulares con registro transaccional en bitácora de auditoría.
+### 🔹 `Spec 013` — Endurecimiento RBAC y Máquina de Estados Editorial (`ADR-0009`)
+- Centralización de rutas administrativas en `ADMIN_ROUTE_POLICIES` y validación `canAccessAdminPath` eliminando falsos bloqueos post-login.
+- Tipado estricto de `version: number` en mutaciones de ratificación/reversión y desambiguación de `409 Conflict` (`VERSION_CONFLICT`, `SELF_RATIFICATION_FORBIDDEN`, `ALREADY_RATIFIED`, `INVALID_EDITORIAL_STATE`, `BATCH_RATIFICATION_CONFLICT`).
+- Alineación de permisos (`dictionary:delete`, `taxonomy:revert`, `settings:manage`) y bloqueo inmediato de cuentas suspendidas (`403 AUTH_ACCOUNT_SUSPENDED`).
 
-### 🔹 `Spec 003` y `Spec 004` — Integración Vertical y Taxonomía Semántica Recursiva `v1`
-- **Problema resuelto**: Modelar con fidelidad el documento estructural entregado por el Equipo Lingüístico para los Campos 1 a 4, incluyendo subniveles anidados sin límite artificial de profundidad.
-- **Logros clave**:
-  - Creación del manifiesto declarativo e importador idempotente para los **65 nodos taxonómicos** (`4` campos, `18` subcampos y `43` microcampos/subniveles) y **7 slots de portada**.
-  - Prevención de ciclos jerárquicos a nivel de base de datos y navegación profunda por *slugs* semánticos en el cliente web (`/campos/:fieldSlug/:subfieldSlug/:microfieldSlug`).
+### 🔹 `Spec 014` — Ecosistema Bidireccional DAM y Streaming RFC 9110 (`ADR-0010`)
+- Vinculación bidireccional DAM ↔ `SentidoEditorPage` sin duplicar binarios, rollback de archivos huérfanos en fallos de BD y validación de `ETag` / `If-None-Match` (`304`) + `If-Range`.
+- Límites explícitos de pool `PrismaPg`, caché compartida `SystemSettingsService`, reproductor `CulturalVideoPlayer` (`preload="none"`) y regiones de tabla accesibles por teclado con `useDebounce`.
 
-### 🔹 `Spec 005` — Modelo Léxico Canónico «Sentido + Formas»
-- **Problema resuelto**: El corpus real del Equipo Lingüístico agrupa múltiples variantes en Namtrik bajo una misma acepción, incluye entradas dialógicas (saludos de pregunta y respuesta), nombres científicos biológicos y términos ubicados directamente en Campos o Subcampos.
-- **Logros clave**:
-  - Implementación de las entidades canónicas **`SentidoLexico` (`1.351` registros activos)**, **`FormaNamtrik` (`1.451` formas con orden y variantes `V. 1..3`)** y **`SentidoUbicacion`** (asignación multinivel polimórfica).
-  - Pipeline determinista de extracción, validación ortográfica (`ɵ`) e ingesta auditable.
+### 🔹 `Spec 015 v0.1.1` — Scroll en Documento Raíz y Restauración Determinista (`ADR-0011`)
+- Eliminación de *scroll-snap* y contenedores scrollable anidados (`MainLayout`) en favor del scroll nativo de `window`, `RootLayout` con `<ScrollRestoration />` de React Router 7 y `route.lazy`.
+- `PublicLayout` persistente con `PublicHeader` aislado en GPU, píldora activa FLIP (`layoutId`), scroll-spy multi-observador y fachada ligera `youtube-nocookie.com`.
 
-### 🔹 `Spec 006` y `Spec 008` — Panel Administrativo, Gobierno Editorial y Gestión de Usuarios
-- **Problema resuelto**: Dotar al Equipo Lingüístico y al Cabildo de un entorno seguro, accesible y auditable para editar, revisar y ratificar el diccionario sin intervención de desarrolladores.
-- **Logros clave**:
-  - Separación de funciones garantizada por sistema: quien edita un término (`content_admin`) no puede auto-ratificarlo; la ratificación requiere revisión independiente (`cultural_reviewer`).
-  - Ratificación individual y por lote con verificación de concurrencia (*snapshot* de versiones) y lista de chequeo lingüístico de 4 dimensiones.
-  - Módulo completo de **Gobierno de Usuarios** (bloqueo automático ante intentos fallidos, desbloqueo administrativo, generación de claves temporales con cambio forzoso en el primer ingreso) y **Papelera** con salvaguardas de restauración y purga.
-  - Aislamiento completo del panel en un chunk diferido (`admin`) y soporte de temas **Claro / Oscuro / Sistema** bajo **WCAG 2.2 AA**.
+### 🔹 `Spec 016` — Hardening del Buscador Global, Reducción GPU y Ergonomía *Landscape*
+- Clave compuesta `resultKey` (`${tipoResultado}:${id}`) con consulta taxonómica acotada a `page === 1` y deduplicación en cliente.
+- Mitigación de GPU eliminando `backdrop-filter` apilados y `animate-pulse`, pausa de animaciones al abrir `<dialog>` (`body:has(dialog.misak-search-dialog[open])`), soporte *landscape* (`safe-area-inset-*`, `--vvh >= 160px`, tap targets `>= 44px`/`48px`) y guardia IME.
 
-### 🔹 `Spec 007` — Medios Culturales Escalonados y Streaming Eficiente
-- **Problema resuelto**: Incorporar grabaciones de voz de hablantes nativos e ilustraciones culturales garantizando seguridad binaria y reproducción fluida en zonas rurales con baja señal móvil.
-- **Logros clave**:
-  - Validador de firmas binarias reales (*magic bytes*) en servidor y almacenamiento particionado opaco.
-  - Soporte de **streaming parcial `HTTP 206 Partial Content`** para reproducción inmediata sin descargas completas.
-  - Reproductor global de instancia única (`AudioPlayerContext`), visor de imágenes etnográficas accesible (`CulturalImageLightbox`) y caché offline automática en la PWA.
+### 🔹 `Spec 017` — Hero Multi-Imagen, Taxonomía Visual y Pipeline `sharp` WebP (`ADR-0012`)
+- Incorporación de `sharp` con auto-rotación, stripping completo EXIF/GPS/IPTC, bloqueo estricto de `image/svg+xml` en cargas DAM y `4` variantes WebP (`thumb_320`, `card_640`, `medium_1024`, `hero_1600`).
+- Refactor de `IStorageService` sobre claves POSIX, tablas `medios_variantes`, `hero_slides` (índice único parcial `uq_hero_slides_medio_active`) y `taxonomia_medios` (portada única + galería).
+- Consola `/admin/portada`, portadas `TaxonomyCoverImage` excluyendo el emblema SVG cuando hay foto ratificada, y curación cruzada *"Mostrar en Hero"* / *"Quitar del Hero"*.
 
-### 🔹 `Spec 009` y `Spec 010` — Rediseño UX de Portada, Símbolos 3D y Armonización del Grafema `ɵ`
-- **Problema resuelto**: Perfeccionar la experiencia visual de la portada, la navegación entre secciones y la uniformidad tipográfica del carácter identitario Namtrik `ɵ` (`U+0275`).
-- **Logros clave**:
-  - Constelación interactiva de 8 botones en el Hero (7 campos + Catálogo General) libre de colisiones en cualquier resolución.
-  - Tarjetas interactivas de los **Símbolos del pueblo Misak** con giro 3D (`SymbolFlipCard`) y lectura progresiva accesible de la historia de la Bandera (1980) y el Escudo *Nuisuik* (1988).
-  - **Pila Tipográfica Compuesta (`Spline Sans` + `Noto Sans`)** con `@font-face` y `size-adjust: 96%` para el grafema `ɵ` (`U+0275`), junto al componente canónico de marca `<MisakWordmark />`.
+### 🔹 `Spec 018` — Despliegue Staging `$0 USD` con Cloudflare R2 y Proxy BFF (`ADR-0013`)
+- Implementación de `S3StorageAdapter` (`@aws-sdk/client-s3` + presigner) para bucket privado `<R2_MEDIA_BUCKET>` con entrega `302` y exclusión de `/stream` en Workbox.
+- Proxy BFF en Cloudflare Pages Functions (`proxy.ts`) + `edgeProxyGuard` (`X-Misak-Edge-Secret` en tiempo constante + `X-Misak-Client-IP` vía `node:net` `isIP()`), contención en `512 MB RAM` (`NODE_OPTIONS`, `sharp.concurrency(1)`, `ARGON2_MEMORY_KIB=19456`), no-indexación reversible (`VITE_ROBOTS_POLICY`) y respaldo diario cifrado AES-256 hacia R2 (`postgres:18-alpine`).
 
-### 🔹 `Spec 011` — Saneamiento de Deuda Técnica y Alineación Productiva
-- **Problema resuelto**: Eliminar código heredado de fases tempranas, unificar la marca **`Wamtɵrmarɵpik — Diccionario Misak`** y endurecer la infraestructura contenedorizada.
-- **Logros clave**:
-  - Limpieza integral de componentes y rutas obsoletas.
-  - Regeneración de activos e iconos binarios de la PWA con los 4 colores sagrados Misak.
-  - Contenedores multi-stage endurecidos (ejecución sin privilegios, sistema de archivos en solo lectura y proxy reverso de mismo origen).
+### 🔹 `Spec 019` — Actualización `.xlsm`, Campos `C5`–`C6`, `46` Abreviaturas y `6` Home Slots (`ADR-0014`)
+- Extractor OOXML seguro (`ooxmlWorkbookReader.ts`, ignorando macros VBA), normalización Unicode UTS #39, preservación de códigos estables (`lexiconCodePreserver.ts`), consolidación idempotente (`lexicon:consolidate`) y reconciliación *in-place* de `FormaNamtrik` protegiendo `medios_culturales.forma_id`.
+- Migración `0019`, guarda anti-`-pooler.` en CLIs, incorporación de **`C5` *Tusrmera*** (`143` términos directos) y **`C6` *Namui nu pirɵ*** (`9` subcampos, `175` términos) alcanzando **`76` nodos**, **`1.671` sentidos**, **`1.789` formas** y **`46` abreviaturas**, más **`6` Home Slots** dinámicos extensibles a `N` y nuevos SVGs culturales (*flora* y *territory*).
 
-### 🔹 `Spec 012` (`v0.1.0` – `v0.3.0`) — Matriz Bilingüe, Búsqueda Híbrida Multinivel, Deep Linking y Abreviaturas
-- **Problema resuelto**: Lograr simetría total en búsquedas `Namtrik ↔ Castellano`, navegación directa sin saltos visuales hacia cualquier término o subnivel, experiencia móvil/teclado de primer nivel y catalogación dinámica de abreviaturas gramaticales.
-- **Logros clave**:
-  - **Matriz de Equivalencias Bilingüe (`1.633` relaciones)** y motor de búsqueda híbrido con **Reciprocal Rank Fusion (RRF)** y arquitectura `pgvector` soberana (Principios CARE).
-  - **Buscador Global Multinivel Semaforizado (`>= 1` carácter)** en modal nativo `<dialog>` con atajos **Keyboard Geek**, auto-foco móvil síncrono y **Lupa Flotante Arrastrable (`DraggableSearchTrigger`)** con persistencia canónica de posición (`FabAnchor`).
-  - **Deep Linking Anti-CLS** (`#term-{id}` y `#subnivel-{slug}`) con estabilización de scroll y resaltado visual accesible.
-  - **Catálogo Dinámico de 41 Abreviaturas Gramaticales** del Equipo Lingüístico con componente `AbbreviationBadge` responsivo y gestión administrativa protegida (`409 Conflict`).
-  - **Editor Multiforma de Sentidos** y **Módulo de Gestión Taxonómica** con protección contra borrado de nodos con dependencias.
+### 🔹 `Spec 020` — Resiliencia Admin, Streaming Mismo Origen `$0 USD` y E2E Playwright (`ADR-0015`)
+- Rotación atómica **CAS** en `SessionRepository.rotateSession()` + `RefreshGraceStore` (`15 s`), `keepAlive` en PostgreSQL, mapeo unificado `503`, micro-caché RBAC (`15 s`), reintentos Edge `GET`/`HEAD` (`28_000 ms`) y coordinación cross-tab no destructiva en `/admin` (`navigator.locks` + `BroadcastChannel`).
+- Pages Function `functions/api/media/[uuid]/stream.ts` entregando `200`/`206` en mismo origen con validación anti-SSRF hacia R2, caché Edge y Workbox filtrada a `request.destination === 'image'` + `statuses: [200]`, y `content-visibility: auto` en `TermList`.
+- Suite E2E Playwright (`Slow 3G`) + `@axe-core/playwright` (`18/18` PASS, `0` violaciones WCAG 2.2 AA críticas/serias).
+
+### 🔹 Hotfix `v0.7.1` — Lightbox Top-Layer, `PUBLIC_ACCESS_ENABLED` y Monitor *Keep-Warm*
+- Migración de `CulturalMediaLightbox` a `<dialog>` nativo portaleado a `document.body` (*top-layer*) compatible con `content-visibility: auto`.
+- Interruptor gobernable `PUBLIC_ACCESS_ENABLED` (`publicAccessGuard`, `503 PUBLIC_ACCESS_RESTRICTED`, vista previa editorial `X-Misak-Preview: 1` sin caché, `GET /api/public/status`), validación de enteros positivos (`400 INVALID_ID`/`INVALID_QUERY`) y monitor *keep-warm* en `GET /health` cada `10 min` sin despertar Neon.
+
+### 🔹 `Spec 021` — Tipografía `Andika`, Cursivas, Espiral Polar `C¹` y Escudo Oficial (`ADR-0016`)
+- Autoalojamiento estricto de **`Andika`** (`8` `.woff2`, `0` `.woff`, `408.08 KiB` precache, CSP `font-src 'self'`), retiro de `Spline Sans` (`ADR-0006` sustituido por `ADR-0016`) y jerarquía móvil `Namtrik > Castellano`.
+- `<NamtrikInlineText />` (`_texto_` cultural vs neutro, exclusión de `Guambía`), `<ScientificName />` directo en `<i lang="la">`, abreviaturas en cursiva real accesible, título unificado **`Wamtɵrmarɵpik – Diccionario`** y retiro de paginadores Hero conservando `3` controles + anuncio SR.
+- **Espiral de Cosmovisión Misak polar `C¹` Hermite** (`misakSpiralLayout.ts`, `0.0 px` de desvío nodal), regeneración del **Escudo oficial** sin recorte (`18 %` `maskable`), fallback de solo lectura hacia `uploads/media` en `LocalStorageAdapter` y endurecimiento de audio móvil.
