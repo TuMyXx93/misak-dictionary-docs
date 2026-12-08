@@ -1,6 +1,6 @@
 # Canon Visual, Simbólico y Tipográfico Oficial 🎨
 
-> **Propósito:** Especificar con exactitud matemática y simbólica la identidad visual vigente de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.5.0-alpha.0`). Este documento corrige cualquier referencia visual de versiones preliminares y constituye la norma obligatoria para diseño UI, material gráfico e investigación de marca.
+> **Propósito:** Especificar con exactitud matemática y simbólica la identidad visual vigente de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.8.0`). Este documento sustituye las referencias preliminares basadas en `Spline Sans` (`ADR-0006`, sustituido por `ADR-0016`) y constituye la norma obligatoria para diseño UI, material gráfico e investigación de marca.
 
 ---
 
@@ -48,6 +48,8 @@ En la sección pública **«Símbolos del pueblo Misak»** (`/#simbolos`), la pl
   4. **Verde claro (*Wampik*)**: El caminar por el valle grande, en contraste de verdes que revela la profundidad del paisaje natural.
   5. **La Bandera *Tsurɵpall***: Abraza y da la vuelta al mundo guambiano, al territorio grande, simbolizando las luchas del pasado, del presente y del futuro.
   6. **El Bastón de Mando con Machete**: El bastón representa la autoridad legítima y el machete la laboriosidad constante y milenaria del pueblo Misak.
+- **Integridad Gráfica e Iconografía PWA (`Spec 021`)**:
+  - El **Escudo oficial del Resguardo de Guambia** fue regenerado íntegramente **sin recorte** en `escudo-misak.{png,webp}`, `favicon.ico`, `apple-touch-icon.png` e íconos PWA (`any` y `maskable` con **`18 %` de zona segura**), retirando el icono vectorial provisional `icon.svg`.
 
 ### 2.3 El Tercer Emblema: Logo del Equipo Lingüístico Misak
 - **Ubicación en la Plataforma**: Ocupa la **tercera tarjeta de honor** en la sección «Símbolos del pueblo Misak», junto a la Bandera (1980) y el Escudo (1988).
@@ -56,14 +58,34 @@ En la sección pública **«Símbolos del pueblo Misak»** (`/#simbolos`), la pl
 
 ---
 
-## 3. Canon Tipográfico y Armonización del Grafema `ɵ` (`ADR-0006`)
+## 3. Canon Tipográfico: `Andika` WOFF2-Only (`ADR-0016`)
 
-### 3.1 Familias Tipográficas Oficiales
-- **Tipografía Display y de Marca (`--font-display`)**: **`Spline Sans`** (peso `700 Bold` para la marca `Wamtɵrmarɵpik` y titulares de impacto).
-- **Tipografía de Cuerpo y Lectura (`--font-body` / `--font-sans`)**: **`Noto Sans`** (lectura lexicográfica prolongada, glosas, ejemplos y soporte pan-Unicode).
+### 3.1 Migración desde `Spline Sans` (`ADR-0006`) hacia `Andika` (`ADR-0016`)
+El alfabeto **Namtrik** emplea de forma intensiva la vocal central **`ɵ`** (`U+0275`, bloque *IPA Extensions*) y su mayúscula **`Ɵ`** (`U+019F`, bloque *Latin Extended-B*).
+- **Situación previa (`ADR-0006`, sustituido)**: `Spline Sans` carecía de `ɵ`/`Ɵ` y dependía de una regla sintética `@font-face` (`MisakNamtrikHarmony`) con `local('Noto Sans')` y `size-adjust: 96%` además de descarga externa.
+- **Norma vigente (`Spec 021`, `ADR-0016`)**: Se retira definitivamente `Spline Sans` y la regla sintética `MisakNamtrikHarmony`, adoptando **`Andika`** (`@fontsource/andika`, SIL International, licencia `OFL-1.1`) como tipografía oficial para la lengua **Namtrik** y titulares principales:
+  - **Autoalojamiento estricto WOFF2-only**: `8` archivos `.woff2` (`latin` y `latin-ext`, pesos `400` y `700` en variantes `normal` e `italic`, `0` archivos `.woff`), con un peso total empaquetado de `408.08 KiB` en precache PWA (~`73 %` menos que importar CSS completos de Fontsource) y cumplimiento estricto de **CSP `font-src 'self'`**.
+  - **Cobertura nativa e idempotente**: Incluye glifos nativos de alta legibilidad para **`ɵ` (`U+0275`)**, **`Ɵ` (`U+019F`)**, vocales acentuadas y `ñ`/`Ñ` con `font-synthesis: none`, erradicando cualquier *per-character fallback*.
+  - **Tipografía complementaria (`Noto Sans`)**: Se conserva para prosa en castellano, abreviaturas gramaticales (`AbbreviationBadge`), epítetos científicos (`<i lang="la">`) y el panel editorial administrativo.
 
-### 3.2 Solución de Ingeniería Tipográfica para el Grafema Namtrik `ɵ` (`U+0275`)
-El alfabeto Namtrik emplea de forma intensiva la vocal central **`ɵ`** (`U+0275`, bloque *IPA Extensions*) y su mayúscula **`Ɵ`** (`U+019F`, bloque *Latin Extended-B*).
-- **Problema resuelto**: La fuente geométrica `Spline Sans` no incluye originalmente el glifo `U+0275`, lo que en navegadores estándar provocaba una caída (*fallback*) hacia fuentes del sistema operativo (`Arial`, `Segoe UI`), generando una asimetría visual en altura de `x` y grosor de trazo dentro de la palabra **`Wamtɵrmarɵpik`**.
-- **Arquitectura de Pila Compuesta**: La plataforma define una regla `@font-face` compuesta para `'Spline Sans'` acotada específicamente al rango Unicode `U+019F, U+0259, U+0268, U+0275, U+028A` que delega esos puntos de código a **`Noto Sans`** aplicando un ajuste métrico **`size-adjust: 96%`** y `font-synthesis: none`.
-- **Resultado**: El grafema **`ɵ`** se funde con la misma altura-x, peso (`700`) y proporción geométrica que el resto de los caracteres de `Spline Sans` en cualquier dispositivo o sistema operativo.
+### 3.2 Jerarquía Visual `Namtrik > Castellano` y Cursivas Lexicográficas
+- **Primacía visual Namtrik > Castellano**: En fichas léxicas (`TermRow`), resultados de búsqueda (`SearchBox`), cabeceras de campos (`FieldHero`) y tarjetas semánticas —especialmente en vista móvil— el lema en **Namtrik** (`font-namtrik` con `Andika`) encabeza con mayor jerarquía tipográfica y visual respecto a la glosa en castellano.
+- **Reglas de cursiva accesible**:
+  - **Voces Namtrik dentro de prosa castellana**: renderizadas por `<NamtrikInlineText />` en `<i lang="gum" className="font-namtrik italic">` (detectando `[ɵƟ]`, voces puente `C1`–`C6` y marcado `_texto_` cultural); la palabra **`Guambía`** permanece explícitamente en redonda.
+  - **Nombres científicos biológicos**: `<ScientificName />` envuelve directamente `nombreCientifico` en `<i lang="la" className="italic">`.
+  - **Abreviaturas gramaticales**: mostradas en cursiva tipográfica real accesible (`WCAG 2.2 AA`) en las fichas públicas.
+
+---
+
+## 4. Geometría de Portada: Espiral Polar `C¹` Hermite y Hero Limpio (`Spec 021`)
+
+### 4.1 Espiral de Cosmovisión Misak (`misakSpiralLayout.ts`)
+Sustituyendo la constelación flotante previa con animaciones continuas GPU (`misakNodeDrift`), la portada traza el recorrido cosmogónico en **sentido horario desde el centro hacia afuera**:
+> **`Ya` → `Ya tul` → `Tra tul` → `Kau ushamera` → `Tusrmera` → `Namui nu pirɵ`** *(extensible dinámicamente a `N > 6` campos futuros).*
+
+- **Precisión matemática**: Interpolación polar **`C¹` monótona** (Hermite / Fritsch-Carlson sobre `ρ(θ)` muestreada cada `~3.5°`) sobre un único `<svg aria-hidden="true">` (`fill="none"`, `vector-effect="non-scaling-stroke"`), pasando por el centro exacto de cada nodo con **`0.0 px` de desvío** y moderación de excentricidad horizontal (`rx <= 1.55 · ry`).
+- **Legibilidad adaptativa**: Los nodos mantienen visibles ícono + etiqueta Namtrik (`lang="gum"`) en escritorio y móvil vertical (`375×667`, `390×800`, `390×844`, etc.), degradando a `icon-only` (`>= 48×48 px`) únicamente en *landscape* compacto donde las etiquetas colisionarían.
+
+### 4.2 Hero Limpio, Título Unificado y Controles de Carrusel
+- **Identidad unificada**: `<title>` raíz y regiones `aria-live` usan **`Wamtɵrmarɵpik – Diccionario`**, suprimiendo la redundancia `"Misak"` junto a `"Diccionario"` en el rotador del Hero.
+- **Controles minimalistas sin paginadores**: Se retiran los puntos paginadores del Hero, conservando únicamente los **`3` controles accesibles** (*Anterior*, *Pausar/Reanudar*, *Siguiente*, todos `>= 48×48 px`) acompañados de un anuncio accesible para lectores de pantalla cuando `slides.length > 1`.
