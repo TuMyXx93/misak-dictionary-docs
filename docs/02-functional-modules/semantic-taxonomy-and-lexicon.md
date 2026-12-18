@@ -24,7 +24,7 @@ graph TD
 
 ### Distribución Oficial de los `6` Campos Semánticos Activos (`v1`)
 
-| Campo | Nombre en Namtrik | Castellano | Subcampos | Alcance y Particularidades (`v0.8.0`) |
+| Campo | Nombre en Namtrik | Castellano | Subcampos | Alcance y Particularidades (`v0.9.0`) |
 | :---: | :--- | :--- | :---: | :--- |
 | **`C1`** | **Ya** | *La casa* | `6` | *Nakchak*, *Wallikatɵ*, *Yaketa*, *Yamenta*, *Ya chitɵtɵkaik kuik*, *Pek pek Misak*; incluye `37` microcampos (con `9` subniveles recursivos en *Namui asru mɵrɵraik*). |
 | **`C2`** | **Ya tul** | *La huerta* | `5` | Terminología agrícola, partes de las plantas, pan coger, plantas medicinales (*Mɵ tsilɵmera*) y animales domésticos (*Ya ushamera*, `2` microcampos). |
@@ -37,21 +37,21 @@ graph TD
 
 ---
 
-## 2. Espiral Polar `C¹` Hermite y Portadas Taxonómicas (`Spec 017`, `Spec 021`)
+## 2. Espiral Polar `C¹` Hermite, Portadas y Formato en Cabeceras (`Spec 017`, `Spec 021`, `Spec 022`)
 
 - **Espiral de Cosmovisión Misak (`misakSpiralLayout.ts`, `ADR-0016`)**: Posiciona los `6` campos activos en sentido horario desde el centro hacia afuera (**`Ya` → `Ya tul` → `Tra tul` → `Kau ushamera` → `Tusrmera` → `Namui nu pirɵ`**) mediante interpolación polar `C¹` monótona (Hermite / Fritsch-Carlson sobre `ρ(θ)` con muestreo `~3.5°` y **`0.0 px` de desvío nodal**), preservando etiquetas Namtrik visibles en escritorio y móvil vertical e `icon-only` en *landscape* bajo.
-- **Portadas y Galerías (`TaxonomyCoverImage`, `ADR-0012`)**: En `/campos` y niveles derivados, la fotografía WebP ratificada (`taxonomia_medios`) toma el protagonismo visual excluyendo el emblema SVG de respaldo cuando existe portada disponible.
+- **Portadas y Renderizado Seguro (`TaxonomyCoverImage`, `Spec 022`)**: En `/campos` y niveles derivados, la fotografía WebP ratificada (`taxonomia_medios`) excluye el emblema SVG de respaldo; los títulos y descripciones de `CamposIndex`, `FieldHero`, `SubfieldCard`, `MicrofieldCard` y `MicrofieldSubnivel` usan `<NamtrikInlineText language="namtrik" />`, limpiando delimitadores en `alt` con `stripInlineFormatting`.
 
 ---
 
-## 3. Modelo Léxico Canónico: «Sentido + Formas» (`1.671` Sentidos · `1.789` Formas)
+## 3. Modelo Léxico Canónico (`1.671` Sentidos) y Extracción OOXML Endurecida (`Spec 022`, `Spec 023`)
 
-- **Sentido Léxico (`1.671` activos)** con código de negocio estable independiente de la posición de fila (`ADR-0014`): almacena glosa en castellano, explicación ampliada, oración de contexto, `nombreCientifico` (`<i lang="la">`), par dialógico pregunta/respuesta y estado editorial (`borrador` | `ratificado`).
-- **Formas Namtrik (`1.789` activas)** reconciliadas *in-place* por `orden` (`LexiconRepository`) para preservar `medios_culturales.forma_id` asociados a lemas principales y variantes (`V. 1..3`), homónimos, marcas `neol.` y las `46` abreviaturas gramaticales.
-- **Ubicación Polimórfica Multinivel**: Cada sentido puede habitar directamente en un Campo (`C3`, `C5`), Subcampo (`C2.S4`, `C6.S1..S9`), Microcampo o Subnivel recursivo.
+- **Sentido Léxico (`1.671` activos)** con código de negocio estable (`ADR-0014`) y **Formas Namtrik (`1.789` activas)** reconciliadas *in-place* por `orden` para preservar `medios_culturales.forma_id` (`V. 1..3`, homónimos, `neol.`, `46` abreviaturas).
+- **Preservación de Runs Inline OOXML para `C7`+ (`Spec 022`)**: `ooxmlWorkbookReader.ts` y `lexiconParser.ts` extraen runs inline `<r><rPr><b/>/<i/></rPr>` desde libros `.xlsm` (ignorando `styles.xml`) hacia sintaxis `**negrita**`/`_cursiva_` en campos futuros (`C7`+) sin contaminar `nombreCientifico`, lemas ni `espanolGlosa` con `**`.
+- **Cotas Anti-*ZIP Bomb* y Bloqueo de *Path Traversal* (`Spec 023`)**: El lector OOXML puro solo lee entradas `.xml`/`.rels` (ignorando `xl/vbaProject.bin` y macros) aplicando límites estrictos (`maxTotalEntries: 5000`, `maxXmlEntries: 2000`, `maxEntryUncompressedBytes: 25 MiB`, `maxTotalUncompressedBytes: 64 MiB`, `maxCompressionRatio: 100` desde `1 MiB`, `inflateRawSync(..., { maxOutputLength })`), validación de offsets/firma local y bloqueo de `../`, `\`, `\0`.
 
 <details>
-<summary><strong>🧭 Evidencias de Navegación Taxonómica <code>C1</code>–<code>C6</code> (<code>6</code> capturas — <code>v0.8.0</code>)</strong></summary>
+<summary><strong>🧭 Evidencias de Navegación Taxonómica <code>C1</code>–<code>C6</code> (<code>6</code> capturas — <code>v0.9.0</code>)</strong></summary>
 
 | Campo `C1 · Ya` (Cabecera y Fotografía) | Campo `C1 · Ya` (Subcampos Territoriales) |
 | :---: | :---: |
@@ -69,9 +69,9 @@ graph TD
 
 ---
 
-[shot-cs1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/3.CS1.webp?v=0.8.0
-[shot-cs1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/4.CS1.webp?v=0.8.0
-[shot-cs1-ss1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/5.CS1-SS1.webp?v=0.8.0
-[shot-cs1-ss1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/6.CS1-SS1.webp?v=0.8.0
-[shot-cs1-ss1-ms1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/7.CS1-SS1-MS1.webp?v=0.8.0
-[shot-cs]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/8.CS.webp?v=0.8.0
+[shot-cs1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/3.CS1.webp?v=0.9.0
+[shot-cs1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/4.CS1.webp?v=0.9.0
+[shot-cs1-ss1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/5.CS1-SS1.webp?v=0.9.0
+[shot-cs1-ss1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/6.CS1-SS1.webp?v=0.9.0
+[shot-cs1-ss1-ms1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/7.CS1-SS1-MS1.webp?v=0.9.0
+[shot-cs]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/8.CS.webp?v=0.9.0

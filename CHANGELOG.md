@@ -6,6 +6,34 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) y
 
 ---
 
+## [0.9.0] - 2026-12-13
+
+### 🚀 Formato Inline Seguro, `TermRow` Móvil y Micro-Barra `/admin` (`Spec 022`)
+- **Motor dual `<NamtrikInlineText language="namtrik" | "spanish" />`**:
+  - Evolución de `namtrikInlineTokenizer.ts` (`0` `dangerouslySetInnerHTML`, `0` dependencias WYSIWYG) para soportar `**negrita**` (`font-bold` `700`), `_cursiva_` y `**_negrita+cursiva_**` usando únicamente los `8` `.woff2` de `Andika` + `Noto Sans` (**`0 B` adicionales en fuentes**).
+  - Función `stripInlineFormatting` aplicada en atributos accesibles (`aria-label`, `alt`, `AudioPlayButton.lema`, `CulturalResourceRegistry`, `TaxonomyCoverImage`, `mediaUrl`).
+- **Jerarquía móvil en `TermRow.tsx` y cobertura pública completa**:
+  - Glosa castellana en `text-base sm:text-lg font-semibold` preservando proporción **`Namtrik / Castellano >= 1.25×`**, subordinación visual de contextos/explicaciones y divisor horizontal móvil en `1` columna (`border-t border-white/10 pt-3`) anulado en escritorio.
+  - Cobertura `<NamtrikInlineText language="namtrik" />` en `TermRow`, `FieldHero`, `SubfieldCard`, `MicrofieldCard`, `MicrofieldSubnivel`, `CamposIndex` y `CulturalMediaLightbox`.
+- **Micro-barra editorial accesible en `/admin` (`CampoNamtrik` `none | italic | full`)**:
+  - Barra `role="toolbar"` (`inlineFormatEditor.ts`) con tap targets `>= 44px`, atajos `Ctrl/Cmd+B` y `Ctrl/Cmd+I`, preservación de foco táctil (`preventDefault`) y vista previa `aria-live`, integrada en `SentidoEditorPage`, `TaxonomiaAdminPage`, `AdminMediaUploadModal` y `AdminMediaEditModal`.
+- **Búsqueda PostgreSQL 18 (`0` migraciones SQL) y extracción OOXML `.xlsm` (`C7`+)**:
+  - `PalabraRepository.ts` y `ListSentidosAdminUseCase.ts` limpian `**` y `_` en `=`, `LIKE` y `~` sobre `espanol_glosa` manteniendo intactos `@@` (`tsvector`) y `similarity(...)` (`pg_trgm`) para preservar índices GIN.
+  - `ooxmlWorkbookReader.ts` y `lexiconParser.ts` extraen runs inline `<b/>`/`<i/>` desde `.xlsm` para campos futuros (`C7`+) sin contaminar `nombreCientifico`, lemas ni `espanolGlosa`.
+
+### 🛡️ Seguridad en `7` Capas, ClamAV Asíncrono en CI y Endurecimiento HTTP/OOXML (`Spec 023`)
+- **Escaneo antimalware asíncrono diario R2 (`.github/workflows/scan-media-r2.yml`, `` `$0 USD` ``)**:
+  - Ejecución diaria (`07:00 UTC`) y bajo demanda (`scan` | `eicar-dry-run`) por lotes en GitHub Actions con el contenedor oficial **`clamav/clamav:stable`** sobre el prefijo `media/` de `<R2_MEDIA_BUCKET>` (excluyendo `backups/*` y `quarantine/*`; nunca síncrono dentro del contenedor backend de `512 MB RAM`).
+  - Prueba controlada `eicar-dry-run` ensamblada en runtime (`68` bytes sin cadena literal en Git) y cuarentena forense `quarantine/<TS>/<object_key>` + `.forensic.json` previa verificación `aws s3api head-object` antes de `aws s3 rm`, regla de ciclo de vida sugerida de `90` días y **`0` escrituras en Neon**.
+- **Endurecimiento binario (`magic-byte-validator.ts`, `UploadMediaUseCase.ts`, `ooxmlWorkbookReader.ts`)**:
+  - `detectDangerousSignature` previo al clasificador (`MZ`, `\x7fELF`, Mach-O, `PK\x03\x04`, `#!`, `%PDF-`, BOM UTF-16 `FF FE`/`FE FF`, marcado web) + validación MPEG **Layer III** de `4` bytes cerrando el bypass BOM UTF-16LE `0xFF 0xFE`; retiro de `'svg'`/`'bin'` con fallo cerrado `400` y saneado de `originalFilename`; límites por tipo (`10 MiB` audio/imagen, `25 MiB` documentos, hasta `100 MiB` video) y cotas anti-*ZIP bomb* + bloqueo de *path traversal* en `ooxmlWorkbookReader.ts`.
+- **Frontera HTTP Edge/Backend (`nosniff`, allowlist `10` MIMEs y `415` fail-closed)**:
+  - `X-Content-Type-Options: nosniff` en todas las respuestas (`proxy.ts`, `stream.ts`, `sendMediaStream.ts`, `mediaRoutes.ts`, `adminMediaRoutes.ts`), lista blanca cerrada de **`10` MIMEs**, rechazo fail-closed **`415 INVALID_MEDIA_CONTENT_TYPE`** sin caché Edge ni URLs presignadas, degradación segura (`CSP sandbox`, `private, no-store`) y `Content-Disposition` saneado (`<= 180` chars).
+- **Política de Seguridad (`SECURITY.md`) y Métricas Verificadas**:
+  - Documentación integral de las **`7` capas defensivas**, reporte responsable vía **GitHub Security Advisories**, **`1.539` pruebas unitarias/API** (`815` web en `111` suites + `724` backend en `94` suites), **`14/14` PG 18** (`searchRankingMisak`), **`18/18` E2E Playwright WCAG 2.2 AA**, Biome **`518` archivos** (`0` errores) y bundle inicial **`81.28 kB`** (`-65.66 %`).
+
+---
+
 ## [0.8.0] - 2026-12-08
 
 ### 🚀 Funcionalidades e Identidad Tipográfica (`Spec 021`, `ADR-0016`)

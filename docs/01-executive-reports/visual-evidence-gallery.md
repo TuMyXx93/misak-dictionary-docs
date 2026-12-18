@@ -1,6 +1,6 @@
-# Galería Visual de Evidencias (`v0.8.0`) 🖼️
+# Galería Visual de Evidencias (`v0.9.0`) 🖼️
 
-Catálogo ejecutivo de las **`19` capturas verificadas** de **`Wamtɵrmarɵpik — Diccionario Misak`** en su versión **`v0.8.0`**, alojadas en el bucket público exclusivo de documentación (`?v=0.8.0`). Las secciones se organizan en bloques desplegables por ámbito funcional para facilitar revisiones técnicas y presentaciones ante el Cabildo y el Equipo Lingüístico.
+Catálogo ejecutivo de las **`19` capturas verificadas** de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.9.0`), alojadas en el repositorio público de evidencias visuales (`?v=0.9.0`). Las secciones se organizan en bloques desplegables por ámbito funcional para facilitar revisiones técnicas y presentaciones ante el Cabildo y el Equipo Lingüístico.
 
 ---
 
@@ -9,7 +9,7 @@ Catálogo ejecutivo de las **`19` capturas verificadas** de **`Wamtɵrmarɵpik �
 
 | Vista Principal y Hero Limpio (`Wamtɵrmarɵpik – Diccionario`) | Espiral Polar `C¹` de los 6 Campos (`Ya → Namui nu pirɵ`) |
 | :---: | :---: |
-| ![Portada principal de Wamtɵrmarɵpik en v0.8.0 con tipografía Andika, controles minimalistas sin paginadores y Escudo oficial][shot-home] | ![Sección territorial y Espiral de Cosmovisión Misak polar C1 recorriendo los 6 campos desde Ya hasta Namui nu pirɵ][shot-home-2] |
+| ![Portada principal de Wamtɵrmarɵpik con tipografía Andika, controles minimalistas sin paginadores y Escudo oficial][shot-home] | ![Sección territorial y Espiral de Cosmovisión Misak polar C1 recorriendo los 6 campos desde Ya hasta Namui nu pirɵ][shot-home-2] |
 
 </details>
 
@@ -37,7 +37,7 @@ Catálogo ejecutivo de las **`19` capturas verificadas** de **`Wamtɵrmarɵpik �
 <details>
 <summary><strong>3. Búsqueda Global Híbrida, Términos y Visor Multimedia (<code>3</code> capturas)</strong></summary>
 
-| Buscador Global Híbrido `<dialog>` Semaforizado | Ficha Léxica, Cursivas y Nombres Científicos |
+| Buscador Global Híbrido `<dialog>` Semaforizado | Ficha Léxica, Formato Inline y Nombres Científicos |
 | :---: | :---: |
 | ![Buscador global nativo dialog mostrando resultados multinivel semaforizados, equivalencias bilingües y atajos de teclado][shot-search] | ![Visualización detallada de términos en Namtrik con jerarquía primaria, cursivas lexicográficas, epítetos científicos en latín y audio][shot-terminos] |
 
@@ -69,32 +69,32 @@ Catálogo ejecutivo de las **`19` capturas verificadas** de **`Wamtɵrmarɵpik �
 
 | Portada Móvil (`Andika`) | Navegación y Espiral Móvil | Buscador y Lupa Flotante |
 | :---: | :---: | :---: |
-| <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil1.webp?v=0.8.0" width="240" alt="Vista móvil de la portada principal de Wamtɵrmarɵpik con tipografía Andika y controles táctiles" /><br>[Ver tamaño completo][shot-movil1] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil2.webp?v=0.8.0" width="240" alt="Espiral de Cosmovisión Misak en pantalla móvil vertical manteniendo etiquetas Namtrik visibles" /><br>[Ver tamaño completo][shot-movil2] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil3.webp?v=0.8.0" width="240" alt="Buscador global híbrido en móvil adaptado al viewport y lupa flotante persistente" /><br>[Ver tamaño completo][shot-movil3] |
+| <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil1.webp?v=0.9.0" width="240" alt="Vista móvil de la portada principal de Wamtɵrmarɵpik con tipografía Andika y controles táctiles" /><br>[Ver tamaño completo][shot-movil1] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil2.webp?v=0.9.0" width="240" alt="Espiral de Cosmovisión Misak en pantalla móvil vertical manteniendo etiquetas Namtrik visibles" /><br>[Ver tamaño completo][shot-movil2] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil3.webp?v=0.9.0" width="240" alt="Buscador global híbrido en móvil adaptado al viewport y lupa flotante persistente" /><br>[Ver tamaño completo][shot-movil3] |
 
 | Catálogo Semántico Móvil | Ficha Léxica y Audio Móvil | |
 | :---: | :---: | :---: |
-| <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil4.webp?v=0.8.0" width="240" alt="Exploración de campos y subcampos semánticos en diseño móvil con tap targets accesibles" /><br>[Ver tamaño completo][shot-movil4] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil5.webp?v=0.8.0" width="240" alt="Ficha léxica móvil con jerarquía Namtrik sobre Castellano, cursiva lexicográfica y reproducción de audio" /><br>[Ver tamaño completo][shot-movil5] | *Capturas verificadas en móvil vertical con áreas táctiles `≥ 48×48 px` y tipografía `Andika` offline.* |
+| <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil4.webp?v=0.9.0" width="240" alt="Exploración de campos y subcampos semánticos en diseño móvil con tap targets accesibles" /><br>[Ver tamaño completo][shot-movil4] | <img src="https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil5.webp?v=0.9.0" width="240" alt="Ficha léxica móvil con jerarquía Namtrik sobre Castellano, cursiva lexicográfica y reproducción de audio" /><br>[Ver tamaño completo][shot-movil5] | *Capturas verificadas en móvil vertical con áreas táctiles `≥ 48×48 px` y tipografía `Andika` offline.* |
 
 </details>
 
 ---
 
-[shot-home]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.home.webp?v=0.8.0
-[shot-home-2]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/2.home.webp?v=0.8.0
-[shot-cs1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/3.CS1.webp?v=0.8.0
-[shot-cs1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/4.CS1.webp?v=0.8.0
-[shot-cs1-ss1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/5.CS1-SS1.webp?v=0.8.0
-[shot-cs1-ss1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/6.CS1-SS1.webp?v=0.8.0
-[shot-cs1-ss1-ms1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/7.CS1-SS1-MS1.webp?v=0.8.0
-[shot-cs]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/8.CS.webp?v=0.8.0
-[shot-search]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/9.search.webp?v=0.8.0
-[shot-terminos]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/10.terminos.webp?v=0.8.0
-[shot-imagen]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/11.imagen.webp?v=0.8.0
-[shot-login]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/12.login.webp?v=0.8.0
-[shot-dashboard-light]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/13.dashboard-light.webp?v=0.8.0
-[shot-dashboard-dark]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/14.dashboard-dark.webp?v=0.8.0
-[shot-movil1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil1.webp?v=0.8.0
-[shot-movil2]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil2.webp?v=0.8.0
-[shot-movil3]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil3.webp?v=0.8.0
-[shot-movil4]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil4.webp?v=0.8.0
-[shot-movil5]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil5.webp?v=0.8.0
+[shot-home]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.home.webp?v=0.9.0
+[shot-home-2]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/2.home.webp?v=0.9.0
+[shot-cs1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/3.CS1.webp?v=0.9.0
+[shot-cs1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/4.CS1.webp?v=0.9.0
+[shot-cs1-ss1-a]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/5.CS1-SS1.webp?v=0.9.0
+[shot-cs1-ss1-b]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/6.CS1-SS1.webp?v=0.9.0
+[shot-cs1-ss1-ms1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/7.CS1-SS1-MS1.webp?v=0.9.0
+[shot-cs]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/8.CS.webp?v=0.9.0
+[shot-search]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/9.search.webp?v=0.9.0
+[shot-terminos]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/10.terminos.webp?v=0.9.0
+[shot-imagen]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/11.imagen.webp?v=0.9.0
+[shot-login]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/12.login.webp?v=0.9.0
+[shot-dashboard-light]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/13.dashboard-light.webp?v=0.9.0
+[shot-dashboard-dark]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/14.dashboard-dark.webp?v=0.9.0
+[shot-movil1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil1.webp?v=0.9.0
+[shot-movil2]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil2.webp?v=0.9.0
+[shot-movil3]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil3.webp?v=0.9.0
+[shot-movil4]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil4.webp?v=0.9.0
+[shot-movil5]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil5.webp?v=0.9.0

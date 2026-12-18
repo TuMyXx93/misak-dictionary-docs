@@ -1,6 +1,6 @@
 # Registros de Decisiones Arquitectónicas (ADRs) 💡
 
-Los **Architecture Decision Records (ADRs)** documentan las decisiones técnicas, lingüísticas, operativas y de diseño estructural más relevantes tomadas durante la evolución de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.8.0`), siguiendo el formato de Michael Nygard (*Contexto → Decisión → Consecuencias*).
+Los **Architecture Decision Records (ADRs)** documentan las decisiones técnicas, lingüísticas, operativas y de diseño estructural más relevantes tomadas durante la evolución de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.9.0`), siguiendo el formato de Michael Nygard (*Contexto → Decisión → Consecuencias*).
 
 ---
 

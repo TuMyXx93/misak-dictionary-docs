@@ -1,12 +1,12 @@
-# Bitácora Ejecutiva de Hitos SDD (`Spec 001` – `Spec 021`) 🏛️
+# Bitácora Ejecutiva de Hitos SDD (`Spec 001` – `Spec 023`) 🏛️
 
 El desarrollo de **`Wamtɵrmarɵpik — Diccionario Misak`** se rige por la metodología **Spec-Driven Development (SDD)**: ninguna funcionalidad se codifica sin antes contar con una especificación formal aprobada (requisitos en notación **EARS** + criterios de aceptación **Gherkin**), un plan técnico respaldado por **ADRs** y una lista de tareas verificables.
 
-A continuación se presenta el registro ejecutivo completo de las **21 especificaciones y entregas consolidadas** hasta **`v0.8.0`**:
+A continuación se presenta el registro ejecutivo completo de las **23 especificaciones y entregas consolidadas** hasta **`v0.9.0`**:
 
 ---
 
-## Mapa General de Especificaciones Completadas (`Spec 001` – `Spec 021`)
+## Mapa General de Especificaciones Completadas (`Spec 001` – `Spec 023`)
 
 | Spec / Hito | Nombre del Hito | Dominio Principal | ADR Vinculado | Estado |
 | :---: | :--- | :--- | :---: | :---: |
@@ -32,10 +32,12 @@ A continuación se presenta el registro ejecutivo completo de las **21 especific
 | **`Spec 020`** | Resiliencia de Sesiones Admin (`CAS + RefreshGraceStore`), Streaming Mismo Origen `$0 USD` y E2E Playwright `Slow 3G` | Resiliencia / Edge / QA | `ADR-0015` | ✅ Completada |
 | **`v0.7.1`** | Hotfix Lightbox `<dialog>` *Top-Layer*, Interruptor `PUBLIC_ACCESS_ENABLED` y Monitor *Keep-Warm* | UX / Gobernanza / Operación | `ADR-0013`, `ADR-0015` | ✅ Completada |
 | **`Spec 021`** | Tipografía `Andika` WOFF2-Only, `<NamtrikInlineText />`, `<ScientificName />`, Espiral Polar `C¹` y Escudo Oficial Sin Recorte | Tipografía / Cosmovisión / Identidad | `ADR-0016` | ✅ Completada |
+| **`Spec 022`** | Formato Inline Dual (`**negrita**`, `_cursiva_`, `**_combinado_**`), `TermRow` Móvil, Micro-Barra `/admin` y Runs OOXML `<b/>`/`<i/>` | Tipografía / Editorial / Búsqueda | `ADR-0016` *(extiende)* | ✅ Completada |
+| **`Spec 023`** | Seguridad en `7` Capas, Escaneo Antimalware ClamAV en CI sobre R2 y Endurecimiento HTTP/Binario/OOXML | Seguridad / Cloud / CI | `ADR-0013`, `ADR-0015` *(extiende)* | ✅ Completada |
 
 ---
 
-## Detalle Ejecutivo de Entregables (`Spec 001` – `Spec 021`)
+## Detalle Ejecutivo de Entregables (`Spec 001` – `Spec 023`)
 
 ### 🔹 `Spec 001` – `Spec 012 v0.3.0` — Fundación SDD, Corpus `v1` (`C1`–`C4`), Búsqueda Híbrida y Gobierno Editorial
 - Constitución del proyecto (`L0`), autenticación Argon2id + RBAC de 6 roles, taxonomía recursiva inicial (`65` nodos `C1`–`C4`), modelo `Sentido + Formas` (`1.351` sentidos iniciales), panel administrativo en chunk diferido, medios culturales con *magic bytes* y `HTTP 206`, tarjetas 3D de símbolos Misak, matriz bilingüe con fusión RRF, modal `<dialog>` (`⌘K`/`/`), lupa flotante `FabAnchor`, *Deep Linking* anti-CLS y catálogo inicial de `41` abreviaturas.
@@ -77,9 +79,18 @@ A continuación se presenta el registro ejecutivo completo de las **21 especific
 
 ### 🔹 Hotfix `v0.7.1` — Lightbox Top-Layer, `PUBLIC_ACCESS_ENABLED` y Monitor *Keep-Warm*
 - Migración de `CulturalMediaLightbox` a `<dialog>` nativo portaleado a `document.body` (*top-layer*) compatible con `content-visibility: auto`.
-- Interruptor gobernable `PUBLIC_ACCESS_ENABLED` (`publicAccessGuard`, `503 PUBLIC_ACCESS_RESTRICTED`, vista previa editorial `X-Misak-Preview: 1` sin caché, `GET /api/public/status`), validación de enteros positivos (`400 INVALID_ID`/`INVALID_QUERY`) y monitor *keep-warm* en `GET /health` cada `10 min` sin despertar Neon.
+- Interruptor gobernable `PUBLIC_ACCESS_ENABLED` (`publicAccessGuard`, `503 PUBLIC_ACCESS_RESTRICTED`, vista previa editorial `X-Misak-Preview: 1` sin caché, `GET /api/public/status`), validación de enteros positivos (`400 INVALID_ID`/`INVALID_QUERY`) y monitor *keep-warm* en `GET https://<BACKEND_ORIGIN>/health` cada `10 min` sin despertar Neon.
 
 ### 🔹 `Spec 021` — Tipografía `Andika`, Cursivas, Espiral Polar `C¹` y Escudo Oficial (`ADR-0016`)
 - Autoalojamiento estricto de **`Andika`** (`8` `.woff2`, `0` `.woff`, `408.08 KiB` precache, CSP `font-src 'self'`), retiro de `Spline Sans` (`ADR-0006` sustituido por `ADR-0016`) y jerarquía móvil `Namtrik > Castellano`.
 - `<NamtrikInlineText />` (`_texto_` cultural vs neutro, exclusión de `Guambía`), `<ScientificName />` directo en `<i lang="la">`, abreviaturas en cursiva real accesible, título unificado **`Wamtɵrmarɵpik – Diccionario`** y retiro de paginadores Hero conservando `3` controles + anuncio SR.
 - **Espiral de Cosmovisión Misak polar `C¹` Hermite** (`misakSpiralLayout.ts`, `0.0 px` de desvío nodal), regeneración del **Escudo oficial** sin recorte (`18 %` `maskable`), fallback de solo lectura hacia `uploads/media` en `LocalStorageAdapter` y endurecimiento de audio móvil.
+
+### 🔹 `Spec 022` — Formato Inline Seguro, `TermRow` Móvil, Micro-Barra `/admin` y OOXML `.xlsm`
+- **Motor dual seguro `<NamtrikInlineText language="namtrik" | "spanish" />`**: soporte `**negrita**` (`font-bold` `700`), `_cursiva_` y `**_negrita+cursiva_**` con `0` `dangerouslySetInnerHTML`, `0` dependencias WYSIWYG externas y `0 B` extra sobre los `8` `.woff2` de `Andika` + `Noto Sans`, más `stripInlineFormatting` en atributos accesibles y cobertura pública en todas las vistas.
+- **Refinamiento `TermRow.tsx` móvil y micro-barra `/admin`**: glosa castellana `text-base sm:text-lg font-semibold` con ratio `Namtrik / Castellano >= 1.25×` y divisor horizontal móvil en `1` columna; `CampoNamtrik` (`none | italic | full`, `role="toolbar"`, tap targets `>= 44px`, `Ctrl/Cmd+B`/`I`, vista previa `aria-live`) en `SentidoEditorPage`, `TaxonomiaAdminPage` y modales de medios.
+- **Compatibilidad PG 18 (`0` migraciones SQL) y OOXML `C7`+**: limpieza de `**`/`_` en `=`, `LIKE` y `~` preservando índices GIN `tsvector`/`pg_trgm` (`14/14` `searchRankingMisak`), y extracción de runs `<b/>`/`<i/>` en `ooxmlWorkbookReader.ts` + `lexiconParser.ts` sin contaminar `nombreCientifico`, lemas ni `espanolGlosa`.
+
+### 🔹 `Spec 023` — Seguridad en `7` Capas, Antimalware ClamAV en CI y Endurecimiento HTTP/OOXML
+- **Escaneo antimalware asíncrono diario R2 (`scan-media-r2.yml`, `` `$0 USD` ``)**: ejecución por lotes en GitHub Actions con **`clamav/clamav:stable`** sobre `media/` de `<R2_MEDIA_BUCKET>` (no síncrono en el contenedor backend de `512 MB RAM`), modo controlado `eicar-dry-run` (sin literal en Git) y cuarentena forense `quarantine/<TS>/` + `.forensic.json` previa verificación `head-object` antes de `rm` (`90` días de retención sugerida, `0` escrituras en Neon).
+- **Endurecimiento binario y HTTP fail-closed**: `detectDangerousSignature` previo + cabecera MPEG **Layer III** de `4` bytes cerrando el bypass BOM UTF-16LE `0xFF 0xFE`, retiro de `'svg'`/`'bin'`, cotas anti-*ZIP bomb* + bloqueo de *path traversal* en `ooxmlWorkbookReader.ts`, `X-Content-Type-Options: nosniff`, allowlist cerrada de `10` MIMEs con bloqueo `415 INVALID_MEDIA_CONTENT_TYPE` y publicación de [`SECURITY.md`](../../SECURITY.md) con reporte vía **GitHub Security Advisories**.

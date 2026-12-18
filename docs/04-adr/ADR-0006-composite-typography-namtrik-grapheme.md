@@ -16,7 +16,7 @@ La fuente display seleccionada inicialmente para titulares (`Spline Sans`) carec
 ## 💡 Decisión Histórica
 1. **Pila Tipográfica Compuesta con `@font-face` y `unicode-range`**: Declarar reglas compuestas (`MisakNamtrikHarmony`) restringidas a `U+019F, U+0259, U+0268, U+0275, U+028A` delegadas a `Noto Sans` con `size-adjust: 96%` y `font-synthesis: none`.
 2. **Componente Canónico de Marca `<MisakWordmark />`**: Centralizar la representación de **`Wamtɵrmarɵpik`** y el normalizador ortográfico hacia `ɵ` (`U+0275`) y `Ɵ` (`U+019F`).
-3. **Jerarquía Cromática Semántica (`Opción A′`)**: Estandarizar los encabezados estructurales estáticos (`h1`, `h2`, `h3`) en **Blanco Puro (`#FFFFFF`, contraste `21:1` WCAG 2.2 AAA)**, reservando `#E52D6D` para elementos interactivos *(vigente en `v0.8.0`)*.
+3. **Jerarquía Cromática Semántica (`Opción A′`)**: Estandarizar los encabezados estructurales estáticos (`h1`, `h2`, `h3`) en **Blanco Puro (`#FFFFFF`, contraste `21:1` WCAG 2.2 AAA)**, reservando `#E52D6D` para elementos interactivos *(vigente)*.
 
 ## ⚖️ Consecuencias
 - Resolvió el salto visual inicial hasta `Spec 021`, momento en que `Andika` WOFF2-only (`ADR-0016`) eliminó las heurísticas métricas y dependencias externas tipográficas para el alfabeto Namtrik.

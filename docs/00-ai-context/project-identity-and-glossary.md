@@ -3,7 +3,7 @@
 **Proyecto**: `Wamtɵrmarɵpik — Diccionario Misak` *(Título de interfaz pública: `Wamtɵrmarɵpik – Diccionario`)*  
 **Comunidad Titular**: Pueblo Indígena Misak — Cabildo Indígena del Resguardo de Guambia (Cauca, Colombia)  
 **Curaduría Lingüística**: Equipo Lingüístico Misak  
-**Versión de Plataforma**: `v0.8.0`
+**Versión de Plataforma**: `v0.9.0`
 
 ---
 
@@ -27,11 +27,9 @@ El proyecto se desarrolla bajo el mandato y respaldo institucional del **Cabildo
   - **Gobernadora**: *Máma*, Liliana Pechené Muelas
   - **Vicegobernador**: *Taita*, Esteban Ussa Tombé
 - **Órgano Técnico-Cultural**: **Equipo Lingüístico Misak** (investigación comunitaria, normalización ortográfica, documentación etnográfica y ratificación editorial).
-- **Canales Institucionales de Contacto**:
-  - `cabildoguambia@yahoo.es`
-  - `lingumisak@gmail.com`
-  - `barmuel@gmail.com`
-  - `gyalanda@edumisak.edu.co`
+- **Canales Institucionales**:
+  - Canales oficiales del **Cabildo Indígena del Resguardo de Guambia** y del **Equipo Lingüístico Misak** (repositorio oficial `TuMyXx93`).
+  - Reporte responsable de vulnerabilidades técnicas exclusivamente vía **GitHub Security Advisories** (ver [`SECURITY.md`](../../SECURITY.md)).
 
 ---
 
@@ -39,7 +37,7 @@ El proyecto se desarrolla bajo el mandato y respaldo institucional del **Cabildo
 
 La navegación primaria del diccionario se articula en una **Espiral de Cosmovisión Misak (`C¹`)** con **6 Campos Semánticos activos y poblados** (`C1`–`C6`, vinculados 1:1 a `6` *Home Slots* dinámicos extensibles a `N`), más 2 campos proyectados en reserva conceptual:
 
-| Código / Slot | Nombre en Namtrik | Traducción al Castellano | Significado Cultural y Alcance Semántico | Estado en `v0.8.0` |
+| Código / Slot | Nombre en Namtrik | Traducción al Castellano | Significado Cultural y Alcance Semántico | Estado en `v0.9.0` |
 | :---: | :--- | :--- | :--- | :---: |
 | **`C1`** (`ya`) | **Ya** | **La casa** | El hogar y el fogón central (*nakkuk*) de la vida Misak: cocina (*nakchak*), sabiduría propia, principios, alimentos tradicionales, parentesco, vestido, partes del cuerpo, saludos, sala de semillas, corredor de tejidos (*pasrɵntsik*, *pɵrtsi*, *wasr*, *kuari*) y diversidad étnica (*Pek pek Misak*). | **Activo y Poblado** |
 | **`C2`** (`ya-tul`) | **Ya tul** | **La huerta** | El cultivo cercano a la casa: terminología agrícola, partes y reproducción de las plantas, productos de pan coger, plantas medicinales (*mɵ tsilɵmera*) y animales domésticos (*ya ushamera*). | **Activo y Poblado** |
@@ -85,15 +83,15 @@ Para cualquier investigación de marca, diseño o narrativa sobre el proyecto, e
 
 ---
 
-## 6. Convenciones de Renderizado Lingüístico y Tipográfico (`Spec 021`)
+## 6. Convenciones de Renderizado Lingüístico y Formato Inline (`Spec 021`, `Spec 022`)
 
-La capa pública aplica reglas estrictas para distinguir lenguas y taxonomía biológica sin inyectar HTML crudo (`0` `dangerouslySetInnerHTML`):
+La capa pública y editorial aplican reglas estrictas para distinguir lenguas, formato tipográfico y taxonomía biológica sin inyectar HTML crudo (`0` `dangerouslySetInnerHTML`, `0` dependencias WYSIWYG externas):
 
 1. **`<ScientificName />` (Taxonomía Biológica)**:
    - Envuelve directamente el campo `nombreCientifico` en `<i lang="la" className="italic">` (en fuente `Noto Sans`), sin listas cerradas ni heurísticas frágiles, garantizando que epítetos botánicos y zoológicos aparezcan en cursiva latina accesible.
-2. **`<NamtrikInlineText />` y Marcado Editorial `_texto_` (`namtrikInlineTokenizer.ts`)**:
-   - Tokeniza la prosa bilingüe diferenciando:
-     - **`kind: 'namtrik'` (`<i lang="gum" className="font-namtrik italic">`)**: palabras con grafemas exclusivos `[ɵƟ]`, voces culturales del glosario puente `C1`–`C6`, y texto delimitado por `_texto_` cuando contiene términos Namtrik.
-     - **`kind: 'italic'` (`<i className="italic">`)**: cursiva neutra en prosa cuando `_texto_` contiene voces no Namtrik (como nombres latinos secundarios `_Verbena officinalis_`), ignorando identificadores `snake_case`.
+2. **Motor Dual `<NamtrikInlineText language="namtrik" | "spanish" />` (`namtrikInlineTokenizer.ts`)**:
+   - Tokeniza texto plano y delimitado soportando **`**negrita**`** (`font-bold` `700`), **`_cursiva_`** (`italic`) y **`**_negrita+cursiva_**`** con **`0 B` adicionales** sobre los `8` archivos `.woff2` de `Andika` + `Noto Sans`.
+   - En modo `spanish`, diferencia **`kind: 'namtrik'` (`<i lang="gum" className="font-namtrik italic">`)** (palabras con `[ɵƟ]`, voces culturales puente `C1`–`C6` y `_texto_` con contenido Namtrik) frente a **`kind: 'italic'` (`<i className="italic">`)** para cursiva neutra en prosa (p. ej. `_Verbena officinalis_`), ignorando `snake_case`.
+   - **`stripInlineFormatting`** limpia los delimitadores `**` y `_` para atributos accesibles (`aria-label`, `alt`, `AudioPlayButton.lema`).
    - **Exclusiones explícitas en redonda**: El topónimo **`Guambía`**, los préstamos andinos asimilados al castellano regional (*jigra*, *chumbe*, *anaco*, *tulpa*) y partículas aisladas ambiguas (*pi*, *pura*, *taita*) **no** se marcan como `<i lang="gum">` y permanecen en tipografía redonda.
-   - **Ruta evolutiva `C7`+**: Para futuras entregas `.xlsm`, `ooxmlWorkbookReader.ts` preservará las cursivas `<r><rPr><i/></rPr>` como marcado `_texto_` y el editor `/admin` incorporará el mismo control editorial explícito.
+   - **Micro-barra `/admin` y ruta OOXML `C7`+ (`Spec 022`)**: El componente `CampoNamtrik` ofrece modos `none | italic | full` con barra accesible `role="toolbar"`, y `ooxmlWorkbookReader.ts` + `lexiconParser.ts` extraen runs `<b/>`/`<i/>` desde `.xlsm` para futuros campos (`C7`+) sin contaminar `nombreCientifico`, lemas ni `espanolGlosa`.
