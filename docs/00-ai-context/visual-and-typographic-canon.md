@@ -1,6 +1,6 @@
 # Canon Visual, Simbólico y Tipográfico Oficial 🎨
 
-> **Propósito:** Especificar con exactitud matemática y simbólica la identidad visual vigente de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.8.0`). Este documento sustituye las referencias preliminares basadas en `Spline Sans` (`ADR-0006`, sustituido por `ADR-0016`) y constituye la norma obligatoria para diseño UI, material gráfico e investigación de marca.
+> **Propósito:** Especificar con exactitud matemática y simbólica la identidad visual vigente de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.9.0`). Este documento sustituye las referencias preliminares basadas en `Spline Sans` (`ADR-0006`, sustituido por `ADR-0016`) y constituye la norma obligatoria para diseño UI, material gráfico e investigación de marca.
 
 ---
 
@@ -68,12 +68,15 @@ El alfabeto **Namtrik** emplea de forma intensiva la vocal central **`ɵ`** (`U+
   - **Cobertura nativa e idempotente**: Incluye glifos nativos de alta legibilidad para **`ɵ` (`U+0275`)**, **`Ɵ` (`U+019F`)**, vocales acentuadas y `ñ`/`Ñ` con `font-synthesis: none`, erradicando cualquier *per-character fallback*.
   - **Tipografía complementaria (`Noto Sans`)**: Se conserva para prosa en castellano, abreviaturas gramaticales (`AbbreviationBadge`), epítetos científicos (`<i lang="la">`) y el panel editorial administrativo.
 
-### 3.2 Jerarquía Visual `Namtrik > Castellano` y Cursivas Lexicográficas
-- **Primacía visual Namtrik > Castellano**: En fichas léxicas (`TermRow`), resultados de búsqueda (`SearchBox`), cabeceras de campos (`FieldHero`) y tarjetas semánticas —especialmente en vista móvil— el lema en **Namtrik** (`font-namtrik` con `Andika`) encabeza con mayor jerarquía tipográfica y visual respecto a la glosa en castellano.
-- **Reglas de cursiva accesible**:
-  - **Voces Namtrik dentro de prosa castellana**: renderizadas por `<NamtrikInlineText />` en `<i lang="gum" className="font-namtrik italic">` (detectando `[ɵƟ]`, voces puente `C1`–`C6` y marcado `_texto_` cultural); la palabra **`Guambía`** permanece explícitamente en redonda.
-  - **Nombres científicos biológicos**: `<ScientificName />` envuelve directamente `nombreCientifico` en `<i lang="la" className="italic">`.
-  - **Abreviaturas gramaticales**: mostradas en cursiva tipográfica real accesible (`WCAG 2.2 AA`) en las fichas públicas.
+### 3.2 Jerarquía Visual `Namtrik > Castellano` y Formato Inline Seguro (`Spec 021`, `Spec 022`)
+- **Primacía visual `Namtrik / Castellano >= 1.25×`**: En fichas léxicas (`TermRow.tsx`, glosa castellana en `text-base sm:text-lg font-semibold`, contextos Namtrik `text-white/85` y explicaciones `text-white/75` con divisor horizontal móvil en `1` columna anulado en escritorio), resultados de búsqueda (`SearchBox`), cabeceras de campos (`FieldHero`) y tarjetas semánticas, el lema en **Namtrik** (`Andika`) encabeza con mayor jerarquía tipográfica respecto a la glosa en castellano.
+- **Motor dual seguro `<NamtrikInlineText language="namtrik" | "spanish" />` (`0 B` extra en fuentes)**:
+  - Soporta **`**negrita**`** (`font-bold`, peso `700`), **`_cursiva_`** (`italic`) y **`**_negrita+cursiva_**`** sobre los mismos `8` archivos `.woff2` de `Andika` + `Noto Sans`, con **`0` `dangerouslySetInnerHTML`** y **`0` dependencias WYSIWYG externas**.
+  - En prosa castellana (`language="spanish"`), distingue `<i lang="gum" className="font-namtrik italic">` (grafemas `[ɵƟ]`, voces puente `C1`–`C6` y marcado `_texto_` cultural) frente a `<i className="italic">` neutro; la palabra **`Guambía`** permanece explícitamente en redonda.
+  - `stripInlineFormatting` limpia delimitadores `**` y `_` en atributos accesibles (`aria-label`, `alt`, `AudioPlayButton.lema`).
+- **Nombres científicos y abreviaturas**:
+  - `<ScientificName />` envuelve directamente `nombreCientifico` en `<i lang="la" className="italic">`.
+  - Las `46` abreviaturas gramaticales se muestran en cursiva tipográfica real accesible (`WCAG 2.2 AA`) en las fichas públicas.
 
 ---
 

@@ -1,6 +1,6 @@
-# Gobierno Editorial, Portada DAM, Acceso Público y Flujo de Ratificación 🏛️
+# Gobierno Editorial, Micro-Barra Inline, Acceso Público y Flujo de Ratificación 🏛️
 
-El **Panel de Gobierno Editorial** (`Spec 006`, `Spec 008`, `Spec 012`–`014`, `Spec 017`, `Spec 020`, `v0.7.1`) dota al **Equipo Lingüístico Misak** y a las autoridades del **Cabildo Indígena del Resguardo de Guambia** de una suite administrativa aislada en `4` chunks independientes (`admin`, `admin-editorial`, `admin-home`, `admin-media-governance`) con temas **Claro**, **Oscuro** y **Sistema** validados bajo **WCAG 2.2 AA**.
+El **Panel de Gobierno Editorial** (`Spec 006`, `Spec 008`, `Spec 012`–`014`, `Spec 017`, `Spec 020`, `v0.7.1`, `Spec 022`, `Spec 023`) dota al **Equipo Lingüístico Misak** y a las autoridades del **Cabildo Indígena del Resguardo de Guambia** de una suite administrativa aislada en `4` chunks independientes (`admin`, `admin-editorial`, `admin-home`, `admin-media-governance`) con temas **Claro**, **Oscuro** y **Sistema** validados bajo **WCAG 2.2 AA**.
 
 | Acceso Seguro al Panel (`/admin/login`) | Tablero Editorial — Tema Claro | Tablero Editorial — Tema Oscuro |
 | :---: | :---: | :---: |
@@ -22,27 +22,31 @@ stateDiagram-v2
 ```
 
 ### Garantías del Flujo Editorial (`Spec 013`, `ADR-0009`)
-1. **Prohibición de Auto-Ratificación y Versión Real**: Ningún editor puede ratificar un registro cuyo último cambio haya sido suyo (`409 SELF_RATIFICATION_FORBIDDEN`). La ratificación individual y por lote (`snapshot`) propaga siempre la propiedad obligatoria `version: number`, desambiguando `VERSION_CONFLICT`, `ALREADY_RATIFIED`, `INVALID_EDITORIAL_STATE` y `BATCH_RATIFICATION_CONFLICT`.
+1. **Prohibición de Auto-Ratificación y Versión Real**: Ningún editor puede ratificar un registro cuyo último cambio haya sido suyo (`409 SELF_RATIFICATION_FORBIDDEN`). La ratificación individual y por lote (`snapshot`) propaga siempre `version: number`, desambiguando `VERSION_CONFLICT`, `ALREADY_RATIFIED`, `INVALID_EDITORIAL_STATE` y `BATCH_RATIFICATION_CONFLICT`.
 2. **Fuente Única RBAC (`ADMIN_ROUTE_POLICIES`)**: El router, la barra lateral y `canAccessAdminPath` consumen un contrato único, evitando falsas pantallas de «Sin permiso» post-login y bloqueando de inmediato cuentas suspendidas (`403 AUTH_ACCOUNT_SUSPENDED`).
 3. **Resiliencia de Sesión en Redes Inestables (`Spec 020`, `ADR-0015`)**: `SessionRepository.rotateSession()` opera atómicamente con **CAS** dentro de `$transaction` + `RefreshGraceStore` (`15 s`), coordinado en el navegador mediante `navigator.locks` + `BroadcastChannel`, refresh proactivo cada `12 min` y banner no destructivo que conserva formularios abiertos ante errores transitorios `502`/`503`/`504`.
 
 ---
 
-## 2. Portada Administrable (`/admin/portada`), Taxonomía Visual y Control de Acceso
+## 2. Micro-Barra Editorial Accesible (`/admin`) y Editor Multiforma (`Spec 022`)
 
-- **Consola `/admin/portada` (`Spec 017`, `ADR-0012`)**:
-  - **`HeroSlidesManager`**: gestión de diapositivas del carrusel Hero conectadas al DAM (con filtro *"Desde Taxonomía"*, badges de origen `Campo`/`Subcampo`/`Microcampo` vs. `Directa`, puntos focales separados escritorio/móvil, *scrim*, vigencia y unicidad activa `uq_hero_slides_medio_active`).
-  - **`HomeSlotsManager` y `HeroConfigForm`**: configuración dinámica de los `6` *Home Slots* activos (`C1`–`C6`, extensibles a `N`) y parámetros de rotación del Hero (`HOME_HERO_CONFIG` con OCC `version`).
-  - **Curación Bidireccional y Cola de Revisión**: desde `/admin/taxonomia`, `TaxonomyMediaSection` administra la portada única (`portada`) y galería (`galeria`) de cada nodo con acción directa *"Mostrar en Hero"* / *"Quitar del Hero"*; `/admin/revision` incorpora la pestaña de **Slides del Hero** junto a sentidos y nodos.
-- **Control de Acceso Público (`PUBLIC_ACCESS_ENABLED`, `v0.7.1`)**:
-  - Interruptor gobernado desde `/admin/ajustes` con diálogo de confirmación (`SystemSettingsService` + auditoría `settings:manage`) complementario a `PUBLIC_ONLY_RATIFIED`.
-  - Cuando está desactivado, `publicAccessGuard` responde **`503 PUBLIC_ACCESS_RESTRICTED`** (`Cache-Control: no-store`, `Retry-After: 3600`) al público mostrando la pantalla institucional WCAG 2.2 AA (`PublicRestrictedScreen`), mientras los usuarios editoriales autenticados obtienen **vista previa en vivo** (`X-Misak-Preview: 1`, `Cache-Control: private, no-store`) excluida de caché Edge y Workbox.
+- **Micro-Barra `CampoNamtrik` (`inlineFormatEditor.ts`, `Spec 022`)**:
+  - Integrada en `SentidoEditorPage`, `TaxonomiaAdminPage`, `AdminMediaUploadModal` y `AdminMediaEditModal` con modos `formatting="none" | "italic" | "full"` (`0` dependencias WYSIWYG externas).
+  - Implementa `role="toolbar"` con `flex-wrap`, tap targets **`>= 44 px`**, `preventDefault` para preservar el foco táctil en móvil, atajos **`Ctrl/Cmd + B`** (`**negrita**`) y **`Ctrl/Cmd + I`** (`_cursiva_`), inserción centrada cuando no hay selección y vista previa en tiempo real en región **`aria-live`**.
+- **Editor Multiforma (`SentidoEditorPage`)**: gestión in-place de múltiples formas (`1..N`, `V. 1..3`), homónimos, neologismos, taxonomía biológica (`nombreCientifico`), modo dialógico, inserción asistida de `ɵ` y gestor in-situ de las **`46` abreviaturas oficiales**.
 
 ---
 
-## 3. Editor Multiforma, Árbol Taxonómico, Papelera y 6 Roles RBAC
+## 3. Portada Administrable (`/admin/portada`), Cuarentena y Control de Acceso
 
-- **Editor Multiforma (`SentidoEditorPage`)**: gestión in-place de múltiples formas (`1..N`, `V. 1..3`), homónimos, neologismos, taxonomía biológica (`nombreCientifico`), modo dialógico, inserción asistida de `ɵ` y gestor in-situ de las **`46` abreviaturas oficiales**.
+- **Consola `/admin/portada` (`Spec 017`, `ADR-0012`)**: `HeroSlidesManager` (filtro *"Desde Taxonomía"*, badges de origen, puntos focales escritorio/móvil, *scrim*, vigencia y unicidad `uq_hero_slides_medio_active`), `HomeSlotsManager`, `HeroConfigForm` (`HOME_HERO_CONFIG` con OCC `version`), curación bidireccional `TaxonomyMediaSection` (*"Mostrar en Hero"* / *"Quitar del Hero"*) y cola de **Slides del Hero** en `/admin/revision`.
+- **Cuarentena Multimedia y Alertas ClamAV (`Spec 023`)**: Todo recurso recién subido nace en `borrador` (`404` público) hasta su ratificación en `/admin`. Cuando el escaneo asíncrono diario en CI detecta una amenaza y la mueve a `quarantine/<TS>/` (sin escribir en PostgreSQL/Neon), el equipo editorial gestiona el rechazo o retiro definitivo desde `/admin` dejando traza en `AuditLog`.
+- **Control de Acceso Público (`PUBLIC_ACCESS_ENABLED`, `v0.7.1`)**: Interruptor desde `/admin/ajustes` (`SystemSettingsService` + auditoría `settings:manage`); cuando está desactivado, `publicAccessGuard` responde **`503 PUBLIC_ACCESS_RESTRICTED`** (`Cache-Control: no-store`, `Retry-After: 3600`, pantalla `PublicRestrictedScreen` WCAG 2.2 AA) y habilita vista previa editorial sin caché (`X-Misak-Preview: 1`, `private, no-store`).
+
+---
+
+## 4. Árbol Taxonómico, Papelera y 6 Roles RBAC
+
 - **Árbol Taxonómico (`/admin/taxonomia`) y Papelera (`/admin/papelera`)**: protección `HTTP 409 Conflict` frente a borrado de nodos con dependencias; papelera recuperable (habilitada para `media_admin` acotada a `nivel === 'medio'`) con limpieza de objetos en almacenamiento al purgar (`super_admin`) y bitácora `AuditLog` inmutable.
 
 | Rol Institucional | Responsabilidad Principal en el Ecosistema |
@@ -56,6 +60,6 @@ stateDiagram-v2
 
 ---
 
-[shot-login]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/12.login.webp?v=0.8.0
-[shot-dashboard-light]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/13.dashboard-light.webp?v=0.8.0
-[shot-dashboard-dark]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/14.dashboard-dark.webp?v=0.8.0
+[shot-login]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/12.login.webp?v=0.9.0
+[shot-dashboard-light]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/13.dashboard-light.webp?v=0.9.0
+[shot-dashboard-dark]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/14.dashboard-dark.webp?v=0.9.0

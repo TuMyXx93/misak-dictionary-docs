@@ -1,6 +1,6 @@
 # Modelo Conceptual de Dominio 🗄️
 
-El modelo de datos de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.8.0`) ha sido diseñado a partir de la estructura real del pensamiento y la lengua **Namtrik**, evolucionando a lo largo de **`19` migraciones Prisma (`0001`–`0019`)** sobre **PostgreSQL 18.6 (`pgvector`)** y **Prisma 7.4**.
+El modelo de datos de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.9.0`) ha sido diseñado a partir de la estructura real del pensamiento y la lengua **Namtrik**, consolidado sobre **`19` migraciones Prisma (`0001`–`0019`, con `0` migraciones nuevas en `v0.9.0`)** en **PostgreSQL 18.6 (`pgvector`)** y **Prisma 7.4**.
 
 ---
 
@@ -34,23 +34,23 @@ erDiagram
 
 ---
 
-## 2. Los Cinco Subdominios del Sistema
+## 2. Los Subdominios del Sistema
 
 ### 2.1 Subdominio de Taxonomía Territorial Recursiva (`76` Nodos)
 - **Campos Semánticos (`CampoSemantico` — `6` activos)**: *Ya* (`C1`), *Ya tul* (`C2`), *Tra tul* (`C3`), *Kau ushamera* (`C4`), *Tusrmera* (`C5`, sin subcampos) y *Namui nu pirɵ* (`C6`, `9` subcampos).
-- **Espacios de Portada (`HomeSlot` — `6` activos extensibles a `N`)**: Vinculación 1:1 dinámica con `C1..C6` (`posicion`, `clave`, `etiqueta`), migrados de `7` slots fijos a lista extensible `.min(1)` en `Spec 019`.
+- **Espacios de Portada (`HomeSlot` — `6` activos extensibles a `N`)**: Vinculación 1:1 dinámica con `C1..C6` (`posicion`, `clave`, `etiqueta`), migrados a lista extensible `.min(1)` en `Spec 019`.
 - **Subcampos (`27`) y Microcampos (`43`: `34` nivel 1 + `9` subniveles recursivos)**: Jerarquía con prevención de ciclos, protección `409 Conflict` ante dependencias y conteo exclusivo de registros activos (`deleted_at IS NULL`).
 
-### 2.2 Subdominio Léxico, Matricial y Gramatical
-- **Sentido Léxico (`SentidoLexico` — `1.671` activos)**: Identificado por `codigo` de negocio estable e inmutable (desacoplado de `posicion` y fila Excel, `ADR-0014`), tipo (`estandar` | `dialogico`), glosa, explicación, contexto, `nombreCientifico`, vector `pgvector`, estado (`borrador` | `ratificado`), `version` OCC y borrado lógico `deletedAt`.
+### 2.2 Subdominio Léxico, Matricial y Gramatical (Compatible con Formato Inline `Spec 022`)
+- **Sentido Léxico (`SentidoLexico` — `1.671` activos)**: Identificado por `codigo` de negocio estable e inmutable (`ADR-0014`), tipo (`estandar` | `dialogico`), glosa (`espanol_glosa` con soporte de formato inline `**negrita**`/`_cursiva_` sin cambios de esquema SQL), explicación, contexto, `nombreCientifico`, vector `pgvector`, estado (`borrador` | `ratificado`), `version` OCC y borrado lógico `deletedAt`.
+  - En consultas SQL (`PalabraRepository.ts`, `ListSentidosAdminUseCase.ts`), las comparaciones `=`, `LIKE` y regex POSIX `~` limpian `**` y `_` manteniendo intactos los operadores `@@` (`tsvector`) y `similarity(...)` (`pg_trgm`) para preservar los índices GIN existentes sin migraciones nuevas.
 - **Forma Namtrik (`FormaNamtrik` — `1.789` activas)**: Variantes ordenadas (`orden = 1` lema principal, `V. 1..3`, homónimos, `esNeologismo`), reconciliadas *in-place* por `orden` para preservar `medios_culturales.forma_id`.
-- **Ubicación Polimórfica (`SentidoUbicacion`)**, **Matriz Bilingüe (`EquivalenciaBilingue` — `1.960` en Neon / `2.055` en local)** y **Catálogo de Abreviaturas (`AbreviaturaGramatical` — `46` oficiales)** con protección `409 Conflict`.
+- **Ubicación Polimórfica (`SentidoUbicacion`)**, **Matriz Bilingüe (`EquivalenciaBilingue` — `1.960` en Neon / `2.055` en local, limpia con `stripInlineFormatting`)** y **Catálogo de Abreviaturas (`AbreviaturaGramatical` — `46` oficiales)** con protección `409 Conflict`.
 
-### 2.3 Subdominio Multimedia DAM, WebP y Colocación Visual (`Spec 017`)
-- **Medio Cultural (`MedioCultural`)**: Recurso multimedia con clave lógica POSIX (`objectKey`), SHA-256 (deduplicación CAS), `altText`, `consentimientoComunitario`, `licenciaComunitaria`, estado editorial y `version` OCC.
-- **Variantes WebP (`MedioVariante` — `medios_variantes`)**: Derivados generados con `sharp` sin EXIF/GPS (`thumb_320`, `card_640`, `medium_1024`, `hero_1600`).
-- **Diapositivas Hero (`HeroSlide` — `hero_slides`)**: Referencia a `medio_id` con índice único parcial `uq_hero_slides_medio_active`, punto focal separado escritorio/móvil (`focal_x/y`, `mobile_focal_x/y`), *scrim*, vigencia y `version` OCC.
-- **Medios Taxonómicos (`TaxonomiaMedio` — `taxonomia_medios`)**: Vínculo con exactamente un nodo taxonómico mediante `CHECK (num_nonnulls(...) = 1)`, `rol IN ('portada', 'galeria')` e índices únicos parciales que garantizan a lo sumo una portada activa por nodo.
+### 2.3 Subdominio Multimedia DAM, WebP y Colocación Visual (`Spec 017`, `Spec 023`)
+- **Medio Cultural (`MedioCultural`)**: Recurso multimedia con límites por formato (`10 MiB` audio/imagen, `25 MiB` documento, hasta `100 MiB` video), allowlist cerrada de `10` MIMEs, clave lógica POSIX (`objectKey`), SHA-256 (deduplicación CAS), `altText`, `consentimientoComunitario`, `licenciaComunitaria`, estado editorial inicial `borrador` (cuarentena previa a ratificación) y `version` OCC.
+- **Variantes WebP (`MedioVariante` — `medios_variantes`)**: Derivados generados vía CDR `sharp` sin EXIF/GPS/ICC/XMP (`thumb_320`, `card_640`, `medium_1024`, `hero_1600`).
+- **Diapositivas Hero (`HeroSlide`) y Medios Taxonómicos (`TaxonomiaMedio`)**: Unicidad activa `uq_hero_slides_medio_active` en Hero y restricción `CHECK (num_nonnulls(...) = 1)` + portada única por nodo en taxonomía.
 
 ### 2.4 Subdominio de Gobernanza, Configuración y Auditoría
 - **Usuarios, Roles, Permisos y Sesiones (`RBAC` + CAS)**: 6 roles institucionales y `Session` con rotación atómica CAS (`revoked_at IS NULL`).

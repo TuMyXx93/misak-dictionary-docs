@@ -8,7 +8,7 @@ Esta plataforma es una iniciativa dedicada a la salvaguarda, enseñanza y difusi
 
 ## 📌 Naturaleza de Este Repositorio (`misak-dictionary-docs`)
 
-> Este repositorio público aloja la **documentación ejecutiva, informes de progreso, especificaciones funcionales, arquitectura conceptual y el Hub de Contexto "AI-Ready"** del proyecto. El código fuente se gestiona en un repositorio privado bajo normas estrictas de propiedad intelectual y soberanía comunitaria.
+> Este repositorio público aloja la **documentación ejecutiva, informes de progreso, especificaciones funcionales, arquitectura conceptual y el Hub de Contexto "AI-Ready"** del proyecto. El código fuente se gestiona en un repositorio privado bajo normas estrictas de propiedad intelectual, política **Zero-Leak** y soberanía comunitaria.
 
 Las colaboraciones externas a través de este repositorio se canalizan en dos ámbitos:
 
@@ -23,11 +23,9 @@ De acuerdo con la **Constitución del Proyecto (`C1.1` – `C1.3`)**:
 
 1. **Autoridad Competente**: Todo el contenido lingüístico y simbólico en lengua Namtrik es supervisado y ratificado exclusivamente por el **Equipo Lingüístico Misak** bajo la autoridad legítima del **Cabildo Indígena del Resguardo de Guambia**.
 2. **Fidelidad Ortográfica (`ɵ` `U+0275`)**: Toda contribución escrita en Namtrik debe emplear el grafema central normativo **`ɵ`** (`U+0275`) / **`Ɵ`** (`U+019F`) y respetar la estructura primaria `Namtrik → Castellano`.
-3. **Canales Institucionales de Contacto**:
-   - `lingumisak@gmail.com`
-   - `cabildoguambia@yahoo.es`
-   - `barmuel@gmail.com`
-   - `gyalanda@edumisak.edu.co`
+3. **Canales Institucionales y Reportes de Seguridad**:
+   - Consultas lingüísticas o documentales: a través de los canales institucionales del **Cabildo Indígena del Resguardo de Guambia** / **Equipo Lingüístico Misak** o mediante Issues en este repositorio público (`TuMyXx93/misak-dictionary-docs`).
+   - Vulnerabilidades de seguridad: exclusivamente mediante **GitHub Security Advisories** siguiendo [`SECURITY.md`](SECURITY.md).
 
 ---
 
@@ -37,7 +35,7 @@ De acuerdo con la **Constitución del Proyecto (`C1.1` – `C1.3`)**:
    - Describe con claridad la sugerencia utilizando el prefijo `[Cultural]` (para observaciones lingüísticas o de identidad) o `[Docs]` (para mejoras en los documentos de este repositorio).
 2. **Pull Requests sobre Documentación**:
    - Realiza un *Fork* de este repositorio y crea una rama descriptiva (`docs/mejora-...`).
-   - Verifica que tus cambios respeten la denominación oficial **`Wamtɵrmarɵpik — Diccionario Misak`**, el glosario canónico ([`docs/00-ai-context/project-identity-and-glossary.md`](docs/00-ai-context/project-identity-and-glossary.md)) y el canon visual ([`docs/00-ai-context/visual-and-typographic-canon.md`](docs/00-ai-context/visual-and-typographic-canon.md)).
+   - Verifica que tus cambios respeten la denominación oficial **`Wamtɵrmarɵpik — Diccionario Misak`**, el glosario canónico ([`docs/00-ai-context/project-identity-and-glossary.md`](docs/00-ai-context/project-identity-and-glossary.md)), el canon visual ([`docs/00-ai-context/visual-and-typographic-canon.md`](docs/00-ai-context/visual-and-typographic-canon.md)) y la política **Zero-Leak** (`0` correos personales, `0` URLs privadas, `0` identificadores de infraestructura interna).
 
 ---
 

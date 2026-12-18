@@ -1,8 +1,8 @@
 # Arquitectura de Despliegue y Operación (`$0 USD` — arc42 §7) 🚀
 
-Este documento describe la vista de despliegue (*Deployment View*, **arc42 §7** / **Modelo C4**) y la guía operativa (**Diátaxis**) de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.8.0`), operando en nube pública a costo fijo **`` `$0 USD` `` / mes** (`ADR-0013`, `ADR-0015`, `v0.7.1`) con portabilidad íntegra hacia Docker (`docker/compose.yml` y `docker/compose.prod.yml`).
+Este documento describe la vista de despliegue (*Deployment View*, **arc42 §7** / **Modelo C4**) y la guía operativa (**Diátaxis**) de **`Wamtɵrmarɵpik — Diccionario Misak`** (`v0.9.0`), operando en nube pública a costo fijo **`` `$0 USD` `` / mes** (`ADR-0013`, `ADR-0015`, `v0.7.1`, `Spec 023`) con portabilidad íntegra hacia Docker (`docker/compose.yml` y `docker/compose.prod.yml`).
 
-> **Política Zero-Leak:** Todos los servicios, dominios, endpoints y depósitos de almacenamiento privados se expresan mediante placeholders canónicos (`https://<PUBLIC_DOMAIN>`, `https://<BACKEND_ORIGIN>`, `<BACKEND_SERVICE>`, `<R2_MEDIA_BUCKET>`, `<CF_ACCOUNT_ID>`).
+> **Política Zero-Leak:** Todos los servicios, dominios, endpoints y depósitos de almacenamiento privados se expresan mediante placeholders canónicos (`https://<PUBLIC_DOMAIN>`, `https://<BACKEND_ORIGIN>`, `<BACKEND_SERVICE>`, `<R2_MEDIA_BUCKET>`, `<R2_PUBLIC_DOCS_BUCKET>`, `<CF_ACCOUNT_ID>`).
 
 ---
 
@@ -11,53 +11,56 @@ Este documento describe la vista de despliegue (*Deployment View*, **arc42 §7**
 ```mermaid
 flowchart TB
     User["Usuario / PWA Offline-First\n(Navegador Móvil / Escritorio)"]
-    Pages["Cloudflare Pages + Pages Functions BFF\n(https://PUBLIC_DOMAIN · proxy.ts + stream.ts anti-SSRF)"]
+    Pages["Cloudflare Pages + Pages Functions BFF\n(https://PUBLIC_DOMAIN · proxy.ts + stream.ts anti-SSRF + 415)"]
     Backend["Render Docker (BACKEND_SERVICE)\n(https://BACKEND_ORIGIN · Fastify 5 + Node 24 LTS · 512 MB RAM)"]
     Neon[("Neon PostgreSQL 18 + pgvector\n(Pool -pooler en runtime · Directo para CLI/Dump)")]
-    R2Priv[("Cloudflare R2 Privado (R2_MEDIA_BUCKET)\n(0 egress · WebP / Audio / Video + backups/db/)")]
-    GHA["GitHub Actions\n(CI Biome/Tests/E2E + Backup diario AES-256)"]
+    R2Priv[("Cloudflare R2 Privado (R2_MEDIA_BUCKET)\n(0 egress · media/, backups/db/, quarantine/)")]
+    GHA["GitHub Actions\n(CI Biome/Tests/E2E · Backup AES-256 · ClamAV R2 Scan)"]
     KeepWarm["Monitor Keep-Warm\n(GET /health cada 10 min · sin despertar Neon)"]
-    R2Docs[("Bucket Público Exclusivo de Documentación\n(bucket-misakdictionary-docs · solo capturas PNG/WebP)")]
+    R2Docs[("Bucket Público Exclusivo de Documentación\n(R2_PUBLIC_DOCS_BUCKET · solo capturas WebP)")]
 
     User -->|"HTTPS Mismo Origen"| Pages
     Pages -->|"/api/* · /auth/* (X-Misak-Edge-Secret)"| Backend
-    Pages -->|"/api/media/:uuid/stream (200/206 anti-SSRF)"| R2Priv
+    Pages -->|"/api/media/:uuid/stream (200/206 anti-SSRF + 10 MIMEs)"| R2Priv
     Backend -->|"Prisma 7 + SSL (PG_POOL_MAX=8)"| Neon
     Backend -->|"S3 SigV4 (S3_FORCE_PATH_STYLE=true)"| R2Priv
     KeepWarm -->|"Liveness puro (exento de edgeProxyGuard)"| Backend
-    GHA -->|"pg_dump 18 + AES-256-CBC -> .dump.enc"| R2Priv
+    GHA -->|"pg_dump 18 + AES-256-CBC -> backups/db/"| R2Priv
+    GHA -->|"ClamAV clamav/clamav:stable sobre media/"| R2Priv
     GHA -.->|"Solo evidencias visuales públicas de docs"| R2Docs
 ```
 
 ---
 
-## 2. Decisiones Arquitectónicas a `$0 USD` / Mes (`ADR-0013`, `ADR-0015`)
+## 2. Decisiones Arquitectónicas a `$0 USD` / Mes (`ADR-0013`, `ADR-0015`, `Spec 023`)
 
 ### 2.1 Contención Estricta de Memoria en `512 MB RAM`
 Para operar de forma estable dentro del contenedor gratuito de Render (`<BACKEND_SERVICE>`, `512 MB RAM`, `750 h/mes`):
 - **Heap y asignador Linux**: `NODE_OPTIONS=--max-old-space-size=256` y `MALLOC_ARENA_MAX=2` en `apps/backend-service/Dockerfile`, evitando retención excesiva de arenas glibc.
-- **Procesamiento secuencial de imágenes (`sharp`)**: `sharp.cache(false)` y `sharp.concurrency(1)`, generando los `4` perfiles WebP (`thumb_320`, `card_640`, `medium_1024`, `hero_1600`) de forma secuencial con `limitInputPixels: 40_000_000`.
-- **Argon2id y cargas**: `ARGON2_MEMORY_KIB=19456` (`timeCost: 3`, `parallelism: 1`, mínimo OWASP vigente) y límite `MAX_VIDEO_UPLOAD_MB=25` en staging de `512 MB`.
+- **Procesamiento secuencial de imágenes (`sharp`)**: `sharp.cache(false)` y `sharp.concurrency(1)`, generando los `4` perfiles WebP (`thumb_320`, `card_640`, `medium_1024`, `hero_1600`) de forma secuencial con `limitInputPixels: 40_000_000` y stripping EXIF/GPS/ICC/XMP (*CDR*).
+- **Argon2id y cargas**: `ARGON2_MEMORY_KIB=19456` (`timeCost: 3`, `parallelism: 1`, mínimo OWASP vigente) y topes por formato (`10 MiB` audio/imagen, `25 MiB` documentos y `MAX_VIDEO_UPLOAD_MB=25` en staging de `512 MB`, hasta `100 MiB` configurable).
 - **Pool PostgreSQL resiliente**: `PG_POOL_MAX=8`, `PG_CONNECT_TIMEOUT_MS=15000` (tolerante al despertar *scale-to-zero* de Neon Free) y `keepAlive: true` con mapeo unificado de fallos transitorios a `503 SERVICE_UNAVAILABLE`.
 
-### 2.2 Entrega Edge en Mismo Origen (`200`/`206`), Caché y Workbox `image`-Only
-- **Proxy BFF + Streaming anti-SSRF**: `functions/_shared/proxy.ts` reenvía `/api/*` y `/auth/*` con `AbortSignal.timeout(28_000)` y reintentos breves solo en `GET`/`HEAD`. Para medios públicos, `functions/api/media/[uuid]/stream.ts` resuelve la redirección `302` hacia R2 validando estrictamente `Location` (solo `https:`, sin credenciales/puerto, sufijo `.r2.cloudflarestorage.com` o allowlist explícita), reenvía únicamente `Range`/`If-Range`/`If-None-Match` y entrega `200`/`206` en el mismo origen sin almacenar el cuerpo en RAM y sin consumir ancho de banda saliente de Render (`5 GB/mes`).
-- **Caché multinivel filtrada**:
-  - En el borde (activa con dominio propio), `caches.default` cachea únicamente respuestas `GET` `200` de `image/*` sin `Range`, `download=1` ni `X-Misak-Preview: 1`.
-  - En el cliente PWA, **Workbox 7.4** limita su `runtimeCaching` estrictamente a `request.destination === 'image'` y `statuses: [200]` (`CacheFirst` con `&h=`, `StaleWhileRevalidate` sin `&h=`), bloqueando respuestas `private`/`no-store` vía `cacheWillUpdate` y excluyendo por completo los chunks `admin*`.
+### 2.2 Frontera Edge en Mismo Origen (`nosniff`, Allowlist `10` MIMEs, `415`) y Workbox
+- **Proxy BFF + Streaming anti-SSRF**: `functions/_shared/proxy.ts` reenvía `/api/*` y `/auth/*` con `AbortSignal.timeout(28_000)` y emite `X-Content-Type-Options: nosniff` incluso en respuestas de error JSON. En `functions/api/media/[uuid]/stream.ts`, el borde valida anti-SSRF en `Location` hacia R2 (solo `https:`, sin credenciales/puerto, `.r2.cloudflarestorage.com` o allowlist explícita), impone lista blanca cerrada de **`10` MIMEs** (`audio/mpeg`, `audio/ogg`, `audio/wav`, `audio/webm`, `image/webp`, `image/jpeg`, `image/png`, `video/mp4`, `video/webm`, `video/ogg`), bloquea con **`415 INVALID_MEDIA_CONTENT_TYPE`** (sin caché Edge) respuestas fuera de lista y entrega `200`/`206` sin consumir ancho de banda saliente de Render (`5 GB/mes`).
+- **Caché multinivel filtrada**: En el borde (con dominio propio), `caches.default` cachea únicamente respuestas `GET` `200` válidas de `image/*` sin `Range`, `download=1` ni `X-Misak-Preview: 1`. En la PWA, **Workbox 7.4** limita `runtimeCaching` a `request.destination === 'image'` y `statuses: [200]`, bloqueando `private`/`no-store` y excluyendo chunks `admin*`.
 
 ### 2.3 Operación *Keep-Warm* Sin Despertar Neon (`cron-job.org`)
-- **Liveness vs. Readiness**: `GET /health` está exento de `edgeProxyGuard` y responde `200 { "status": "ok" }` sin consultar PostgreSQL; `GET /health/ready` ejecuta `SELECT 1` pero exige `X-Misak-Edge-Secret`.
+- **Liveness vs. Readiness**: `GET https://<BACKEND_ORIGIN>/health` está exento de `edgeProxyGuard` y responde `200 { "status": "ok" }` sin consultar PostgreSQL; `GET /health/ready` ejecuta `SELECT 1` pero exige `X-Misak-Edge-Secret`.
 - **Frecuencia controlada**: Monitor programado cada **`10 minutos`** (`*/10 * * * *`, `America/Bogota`, `24/7`, `744 h/mes <= 750 h/mes`), timeout `30 s` y alertas tras `3` fallos consecutivos, manteniendo caliente `<BACKEND_SERVICE>` sin consumir `CU-hours` de Neon Free.
 
-### 2.4 Respaldos Cifrados AES-256, No-Indexación Reversible y Paridad Docker
-- **Respaldo diario automático (`.github/workflows/backup-db.yml`)**: Contenedor `postgres:18-alpine` ejecuta `pg_dump --format=custom --no-owner --no-privileges` sobre la conexión directa sin `-pooler`, cifra el volcado con **`OpenSSL AES-256-CBC`** (`-pbkdf2 -iter 600000 -salt`), genera firma `.sha256`, elimina el archivo plano y sube `.dump.enc` + `.sha256` a `<R2_MEDIA_BUCKET>/backups/db/`, donde una regla *lifecycle* de R2 expira los respaldos tras **`30` días** (complementado por espejo semanal con `rclone`).
-- **No-indexación reversible (`generate-edge-files.mjs`)**: `VITE_ROBOTS_POLICY=noindex` inyecta `X-Robots-Tag: noindex, nofollow, noarchive` en `dist/_headers` y emite `Disallow: /` en `dist/robots.txt`; cambiar a `allow` habilita la indexación pública sin tocar código fuente.
-- **Paridad Docker local/VPS**: `docker/compose.yml` y `docker/compose.prod.yml` montan el volumen persistente `media_data` sobre `storage/media` (con fallback de solo lectura hacia `uploads/media` en `LocalStorageAdapter` cuando usa `baseDir` por defecto) detrás de Nginx con `read_only: true` y `cap_drop: ALL`.
+### 2.4 Respaldos Cifrados AES-256 y Escaneo Antimalware Asíncrono ClamAV en CI (`Spec 023`)
+- **Respaldo diario automático (`.github/workflows/backup-db.yml`)**: Contenedor `postgres:18-alpine` ejecuta `pg_dump --format=custom --no-owner --no-privileges` sobre la conexión directa sin `-pooler`, cifra el volcado con **`OpenSSL AES-256-CBC`** (`-pbkdf2 -iter 600000 -salt`), genera `.sha256` y sube ambos artefactos a `<R2_MEDIA_BUCKET>/backups/db/`, con regla *lifecycle* de expiración a **`30` días**.
+- **Escaneo antimalware diario ClamAV en CI (`.github/workflows/scan-media-r2.yml`, `` `$0 USD` ``)**:
+  - Ejecución diaria (`07:00 UTC`) y `workflow_dispatch` (`mode: scan | eicar-dry-run`, `quarantine_infected`, `prefix`) con `permissions: { contents: read }`.
+  - Opera de forma **asíncrona por lotes en GitHub Actions** usando el contenedor oficial **`clamav/clamav:stable`** (no síncrono dentro del backend de `512 MB RAM`), sincronizando únicamente el prefijo validado `^media/([A-Za-z0-9/_-]*)$` (excluyendo `backups/*` y `quarantine/*`).
+  - El modo **`eicar-dry-run`** ensambla en runtime el archivo de prueba de `68` bytes (sin cadena literal en Git) y verifica detección positiva sin conectarse a R2 ni a Neon.
+  - Ante detecciones reales con `quarantine_infected=true`, copia el objeto a `quarantine/<UTC_TIMESTAMP>/<object_key>` y sube `<object_key>.forensic.json` (`sha256`, `sizeBytes`, `signature`, `runId`), verifica ambos con **`aws s3api head-object`** antes de ejecutar `aws s3 rm` sobre `media/`, deja **`0` escrituras en Neon** y falla (`::error::`) para revisión en `/admin`. Se recomienda regla *lifecycle* de **`90` días** en R2 para `quarantine/`.
+- **No-indexación reversible (`generate-edge-files.mjs`) y Paridad Docker**: `VITE_ROBOTS_POLICY=noindex|allow` controla `dist/_headers` y `dist/robots.txt`; localmente, `docker/compose.yml` y `docker/compose.prod.yml` montan `media_data` en `storage/media` detrás de Nginx endurecido (`read_only: true`, `cap_drop: ALL`).
 
 ---
 
-## 3. Contrato de Variables de Entorno (Solo Placeholders)
+## 3. Contrato de Variables de Entorno y Secretos CI (Solo Placeholders)
 
 ### 3.1 Cloudflare Pages & Pages Functions (`apps/web-client`)
 
@@ -86,12 +89,12 @@ Para operar de forma estable dentro del contenedor gratuito de Render (`<BACKEND
 | Storage R2 | `S3_ENDPOINT` · `S3_BUCKET` · `S3_REGION` | `https://<CF_ACCOUNT_ID>.r2.cloudflarestorage.com` · `<R2_MEDIA_BUCKET>` · `auto` | Bucket privado R2 con `S3_FORCE_PATH_STYLE=true` |
 | Storage R2 | `S3_ACCESS_KEY_ID` · `S3_SECRET_ACCESS_KEY` | `<R2_RUNTIME_KEY>` · `<R2_RUNTIME_SECRET>` | Credenciales acotadas al bucket del entorno |
 
-### 3.3 GitHub Actions — Respaldos Cifrados (`backup-db.yml`)
+### 3.3 GitHub Actions — Respaldos (`backup-db.yml`) y Escaneo Antimalware (`scan-media-r2.yml`)
 
-| Secreto GitHub | Placeholder Canónico | Uso |
-| :--- | :--- | :--- |
-| `NEON_DIRECT_DATABASE_URL` | `postgresql://<USER>:<PASSWORD>@<PG_DIRECT_HOST>/<DB>?sslmode=require` | `pg_dump` 18 sin PgBouncer |
-| `BACKUP_ENCRYPTION_PASSPHRASE` | `<BACKUP_PASSPHRASE>` | Cifrado `AES-256-CBC` PBKDF2 |
-| `R2_ENDPOINT` | `https://<CF_ACCOUNT_ID>.r2.cloudflarestorage.com` | Endpoint S3 R2 |
-| `R2_BUCKET` | `<R2_MEDIA_BUCKET>` | Depósito privado destino (`backups/db/`) |
-| `R2_BACKUP_ACCESS_KEY_ID` / `SECRET` | `<R2_BACKUP_KEY>` / `<R2_BACKUP_SECRET>` | Token acotado para carga de respaldos |
+| Workflow | Secreto GitHub | Placeholder Canónico | Uso |
+| :--- | :--- | :--- | :--- |
+| `backup-db.yml` | `NEON_DIRECT_DATABASE_URL` | `postgresql://<USER>:<PASSWORD>@<PG_DIRECT_HOST>/<DB>?sslmode=require` | `pg_dump` 18 sin PgBouncer |
+| `backup-db.yml` | `BACKUP_ENCRYPTION_PASSPHRASE` | `<BACKUP_PASSPHRASE>` | Cifrado `AES-256-CBC` PBKDF2 |
+| Ambos | `R2_ENDPOINT` · `R2_BUCKET` | `https://<CF_ACCOUNT_ID>.r2.cloudflarestorage.com` · `<R2_MEDIA_BUCKET>` | Endpoint S3 y depósito privado R2 |
+| `backup-db.yml` | `R2_BACKUP_ACCESS_KEY_ID` / `SECRET` | `<R2_BACKUP_KEY>` / `<R2_BACKUP_SECRET>` | Token acotado para respaldos |
+| `scan-media-r2.yml` | `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` | `<R2_SCAN_KEY>` / `<R2_SCAN_SECRET>` | Token `Object Read & Write` (o `Read only`) para escaneo ClamAV y `quarantine/` |

@@ -2,13 +2,13 @@
 
 <p align="center">
   <a href="https://github.com/TuMyXx93/misak-dictionary-docs">
-    <img src="https://img.shields.io/badge/Status-v0.8.0-brightgreen?style=for-the-badge&logo=github" alt="Status v0.8.0" />
+    <img src="https://img.shields.io/badge/Status-v0.9.0-brightgreen?style=for-the-badge&logo=github" alt="Status v0.9.0" />
   </a>
   <a href="docs/03-architecture/README.md">
     <img src="https://img.shields.io/badge/Architecture-Clean_Architecture_+_SDD-0055AA?style=for-the-badge&logo=diagramsdotnet" alt="Architecture" />
   </a>
   <a href="docs/01-executive-reports/quality-and-accessibility-kpis.md">
-    <img src="https://img.shields.io/badge/Tests-1.491_Unit_+_5_PG18_+_18_E2E_PASS-E52D6D?style=for-the-badge&logo=vitest" alt="Tests" />
+    <img src="https://img.shields.io/badge/Tests-1.539_Unit_+_14_PG18_+_18_E2E_PASS-E52D6D?style=for-the-badge&logo=vitest" alt="Tests" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/Patrimonio-Pueblo_Misak_(Guambia)-000000?style=for-the-badge" alt="Patrimonio Colectivo Misak" />
@@ -35,64 +35,64 @@
 ## 📌 Propósito de Este Repositorio Público (`misak-dictionary-docs`)
 
 > [!NOTE]
-> Este repositorio aloja la **documentación ejecutiva oficial, informes de avance laboral, especificaciones funcionales, registros de decisiones arquitectónicas (`ADR-0001`..`ADR-0016`) y el Hub de Contexto "AI-Ready"** de **`Wamtɵrmarɵpik — Diccionario Misak`** (`TuMyXx93`).  
+> Este repositorio aloja la **documentación ejecutiva oficial, informes de avance laboral, especificaciones funcionales, registros de decisiones arquitectónicas (`ADR-0001`..`ADR-0016`), postura de seguridad en `7` capas ([`SECURITY.md`](SECURITY.md)) y el Hub de Contexto "AI-Ready"** de **`Wamtɵrmarɵpik — Diccionario Misak`** (`TuMyXx93`).  
 > El código fuente propietario, la infraestructura privada y los volcados brutos del corpus se gestionan en un repositorio privado bajo estricta política de confidencialidad (**Zero-Leak Policy**) y salvaguarda del patrimonio colectivo del **Pueblo Misak**.
 
 ---
 
-## 📸 Vistazo Visual de la Plataforma (`v0.8.0`)
+## 📸 Vistazo Visual de la Plataforma (`v0.9.0`)
 
 | Escritorio — Portada y Espiral Polar `C¹` | Móvil — Portada Responsiva (`Andika`) |
 | :---: | :---: |
 | ![Portada principal en escritorio de Wamtɵrmarɵpik con Espiral de Cosmovisión Misak C¹ de 6 nodos][shot-home] | ![Portada móvil responsiva de Wamtɵrmarɵpik con tipografía Andika y jerarquía Namtrik][shot-movil1] |
 
-👉 Explora las `19` capturas verificadas de escritorio, catálogo taxonómico, panel editorial y móvil en la **[Galería Visual de Evidencias (`v0.8.0`)](docs/01-executive-reports/visual-evidence-gallery.md)**.
+👉 Explora las `19` capturas verificadas de escritorio, catálogo taxonómico, panel editorial y móvil en la **[Galería Visual de Evidencias (`v0.9.0`)](docs/01-executive-reports/visual-evidence-gallery.md)**.
 
 ---
 
-## 📊 Indicadores Consolidados del Ecosistema (`v0.8.0`)
+## 📊 Indicadores Consolidados del Ecosistema (`v0.9.0`)
 
 | Dimensión del Proyecto | Indicador Verificado | Detalle Ejecutivo |
 | :--- | :--- | :--- |
 | **Taxonomía Semántica (`v1`)** | **`6` campos (`C1..C6`) · `76` nodos · `6` Home Slots** | *Ya*, *Ya tul*, *Tra tul*, *Kau ushamera*, *Tusrmera* (`143` términos directos) y *Namui nu pirɵ* (`9` subcampos, `175` términos), con `27` subcampos y `43` microcampos/subniveles recursivos, extensibles dinámicamente a `N` campos. |
-| **Corpus Léxico Canónico (`v1`)** | **`1.671` sentidos · `1.789` formas Namtrik** | Modelo **`Sentido + Formas`** (`ADR-0003`) reconciliado *in-place* (`ADR-0014`) con variantes (`V. 1..3`), homónimos, neologismos, nombres científicos biológicos (`<i lang="la">`) y entradas dialógicas. |
-| **Matriz de Equivalencias Bilingüe** | **`1.960` en Neon (`2.055` en dev local)** | Conexión simétrica `Namtrik ↔ Castellano` por glosa directa, sub-acepción, núcleo nominal, raíz morfológica y búsqueda híbrida RRF (`ADR-0008`). |
+| **Corpus Léxico Canónico (`v1`)** | **`1.671` sentidos · `1.789` formas Namtrik** | Modelo **`Sentido + Formas`** (`ADR-0003`) reconciliado *in-place* (`ADR-0014`) con variantes (`V. 1..3`), homónimos, neologismos, formato inline seguro (`Spec 022`) y preservación OOXML `<b/>`/`<i/>` desde `.xlsm` para `C7`+. |
+| **Matriz de Equivalencias Bilingüe** | **`1.960` en Neon (`2.055` en dev local)** | Conexión simétrica `Namtrik ↔ Castellano` con limpieza de delimitadores en búsqueda (`0` migraciones SQL, índices GIN `tsvector`/`pg_trgm` intactos) y búsqueda híbrida RRF (`ADR-0008`). |
 | **Catálogo Gramatical Oficial** | **`46` abreviaturas lingüísticas** | Normalizadas desde el corpus del **Equipo Lingüístico Misak** (migraciones `0015` y `0019`), renderizadas en cursiva lexicográfica accesible y protegidas ante borrado con `409 Conflict`. |
-| **Pruebas Automatizadas** | **`1.491` unitarios · `5/5` PG 18 · `18/18` E2E** | `701` backend (`93` suites) + `790` web (`110` suites) en Vitest 4.1, `5/5` suites de integración PostgreSQL 18 real (`32` tests) y `18/18` E2E Playwright (`Slow 3G` + `axe-core` WCAG 2.2 AA con `0` violaciones críticas/serias). |
-| **Gobernanza SDD y ADRs** | **`21` Specs (`Spec 001`–`021`) · `16` ADRs (`0001`–`0016`)** | Requisitos EARS, aceptación Gherkin, `19` migraciones Prisma (`0001..0019`), Biome `2.4.6` (`515` archivos / `0` errores) y `16` ADRs canónicos. |
-| **Identidad Visual, Bundle y Cloud** | **`Andika` (`8/8` `.woff2`) · `81.30 kB` (`-65.65 %`) · `` `$0 USD` ``** | Tipografía `Andika` autoalojada para `ɵ`/`Ɵ` (`ADR-0016`), Espiral polar `C¹` Hermite, Escudo oficial sin recorte (`18 %` `maskable`), streaming mismo origen `200`/`206` anti-SSRF y operación `` `$0 USD` `` (`ADR-0013`, `ADR-0015`). |
+| **Pruebas Automatizadas** | **`1.539` unitarios · `14/14` PG 18 · `18/18` E2E** | `815` web (`111` suites) + `724` backend (`94` suites) en Vitest 4.1, `14/14` escenarios de integración PG 18 (`searchRankingMisak`, incl. formato inline `Spec 022`) y `18/18` E2E Playwright (`Slow 3G` + `axe-core` WCAG 2.2 AA con `0` violaciones críticas/serias). |
+| **Gobernanza SDD y Calidad Estática** | **`23` Specs (`Spec 001`–`023`) · `16` ADRs · `518` Biome** | Requisitos EARS, aceptación Gherkin, `19` migraciones Prisma (`0001..0019`, `0` nuevas), Biome `2.4.6` (`518` archivos / `0` errores) y `16` ADRs canónicos. |
+| **Identidad Visual, Bundle y Seguridad** | **`Andika` (`8/8` `.woff2`) · `81.28 kB` (`-65.66 %`) · `7` Capas** | Tipografía `Andika` (`0 B` extra en `Spec 022`), Espiral polar `C¹` Hermite, Escudo sin recorte, defensa en `7` capas con escaneo diario **ClamAV** en CI sobre `<R2_MEDIA_BUCKET>` (`$0 USD`) y streaming mismo origen `200`/`206`. |
 
 ---
 
 ## 🧭 Arquitectura Documental del Repositorio
 
-Explora cada sección según tu rol o necesidad (informes ejecutivos, evaluación funcional, arquitectura de sistemas y despliegue o integración con agentes de IA):
+Explora cada sección según tu rol o necesidad (informes ejecutivos, evaluación funcional, arquitectura de sistemas y despliegue, seguridad o integración con agentes de IA):
 
 ### 1. 🧠 [Hub de Contexto "AI-Ready" e Identidad del Equipo Lingüístico](docs/00-ai-context/README.md)
 *(Insumo estructurado para conectar con otros chats de IA y sesiones de investigación de marca)*
-- 📖 **[Identidad del Proyecto, Cosmovisión y Glosario Canónico](docs/00-ai-context/project-identity-and-glossary.md)** — Título `Wamtɵrmarɵpik – Diccionario`, corpus `C1..C6`, `<ScientificName />` en `<i lang="la">`, `<NamtrikInlineText />` (`_texto_`) y exclusión de `Guambía`.
-- 🎨 **[Canon Visual, Simbólico y Tipográfico Oficial](docs/00-ai-context/visual-and-typographic-canon.md)** — Los 4 colores sagrados Misak, Bandera (1980), Escudo *Nuisuik* (1988) sin recorte (`18 %` `maskable`), tipografía **`Andika` WOFF2-only (`ADR-0016`)** y **Espiral polar `C¹` Hermite**.
+- 📖 **[Identidad del Proyecto, Cosmovisión y Glosario Canónico](docs/00-ai-context/project-identity-and-glossary.md)** — Título `Wamtɵrmarɵpik – Diccionario`, corpus `C1..C6`, `<ScientificName />` en `<i lang="la">`, motor dual `<NamtrikInlineText language="namtrik" | "spanish" />` (`**negrita**`, `_cursiva_`, `**_combinado_**`) y exclusión de `Guambía`.
+- 🎨 **[Canon Visual, Simbólico y Tipográfico Oficial](docs/00-ai-context/visual-and-typographic-canon.md)** — Los 4 colores sagrados Misak, Bandera (1980), Escudo *Nuisuik* (1988) sin recorte (`18 %` `maskable`), tipografía **`Andika` WOFF2-only (`ADR-0016`)**, formato inline sin peso extra en fuentes y **Espiral polar `C¹` Hermite**.
 - 🎯 **[Dossier Estratégico: Creación del Logo del Equipo Lingüístico Misak](docs/00-ai-context/linguistic-team-brand-brief.md)** — Brief integral (valores, semiótica en espiral, tejido *pɵrtsi*, grafema `ɵ` y especificaciones técnicas) para diseñar el tercer emblema de la galería oficial.
 
 ### 2. 📊 [Informes Ejecutivos y Avances Laborales](docs/01-executive-reports/README.md)
-- 📌 **[Estado Ejecutivo Consolidado (`v0.8.0`)](docs/01-executive-reports/current-state.md)** — Panorama operativo `Spec 001`–`021`, `19` migraciones, arquitectura `` `$0 USD` `` y control `PUBLIC_ACCESS_ENABLED`.
-- 🖼️ **[Galería Visual de Evidencias (`v0.8.0`)](docs/01-executive-reports/visual-evidence-gallery.md)** — Catálogo ejecutivo con las `19` capturas verificadas de escritorio, taxonomía, búsqueda, panel editorial y móvil.
-- 🏛️ **[Bitácora de Hitos SDD (`Spec 001` a `Spec 021`)](docs/01-executive-reports/sdd-milestones-log.md)** — Trazabilidad ejecutiva completa de cada especificación entregada hasta `v0.8.0`.
-- 🧪 **[Indicadores de Calidad, Accesibilidad y Soberanía (KPIs)](docs/01-executive-reports/quality-and-accessibility-kpis.md)** — `1.491` unitarios, `5/5` PG 18, `18/18` E2E Playwright WCAG 2.2 AA (`0` críticas/serias), `81.30 kB` (`-65.65 %`), `8/8` `.woff2` y Biome (`515` archivos / `0` errores).
+- 📌 **[Estado Ejecutivo Consolidado (`v0.9.0`)](docs/01-executive-reports/current-state.md)** — Panorama operativo `Spec 001`–`023`, `19` migraciones, arquitectura `` `$0 USD` ``, control `PUBLIC_ACCESS_ENABLED`, motor dual inline (`Spec 022`) y seguridad en `7` capas (`Spec 023`).
+- 🖼️ **[Galería Visual de Evidencias (`v0.9.0`)](docs/01-executive-reports/visual-evidence-gallery.md)** — Catálogo ejecutivo con las `19` capturas verificadas de escritorio, taxonomía, búsqueda, panel editorial y móvil.
+- 🏛️ **[Bitácora de Hitos SDD (`Spec 001` a `Spec 023`)](docs/01-executive-reports/sdd-milestones-log.md)** — Trazabilidad ejecutiva completa de cada especificación entregada hasta `v0.9.0`.
+- 🧪 **[Indicadores de Calidad, Accesibilidad y Soberanía (KPIs)](docs/01-executive-reports/quality-and-accessibility-kpis.md)** — `1.539` unitarios, `14/14` PG 18 (`searchRankingMisak`), `18/18` E2E Playwright WCAG 2.2 AA (`0` críticas/serias), `81.28 kB` (`-65.66 %`), `8/8` `.woff2` y Biome (`518` archivos / `0` errores).
 
 ### 3. ✨ [Módulos Funcionales y Experiencia de Usuario](docs/02-functional-modules/README.md)
-- 🌿 **[Taxonomía Semántica Recursiva y Modelo «Sentido + Formas»](docs/02-functional-modules/semantic-taxonomy-and-lexicon.md)** — `6` campos (`C1..C6`), `76` nodos, `6` *home-slots* dinámicos, espiral polar `C¹` Hermite y `1.671` sentidos.
-- 🔍 **[Buscador Global Híbrido Multinivel y UX Mobile/Desktop](docs/02-functional-modules/hybrid-search-and-ux.md)** — Búsqueda híbrida PG 18, `<ScientificName />`, `<NamtrikInlineText />`, `Andika` móvil y capturas en escritorio/móvil.
+- 🌿 **[Taxonomía Semántica Recursiva y Modelo «Sentido + Formas»](docs/02-functional-modules/semantic-taxonomy-and-lexicon.md)** — `6` campos (`C1..C6`), `76` nodos, `6` *home-slots* dinámicos, espiral polar `C¹`, preservación OOXML `<b/>`/`<i/>` (`C7`+) y cotas anti-*ZIP bomb*.
+- 🔍 **[Buscador Global Híbrido Multinivel y UX Mobile/Desktop](docs/02-functional-modules/hybrid-search-and-ux.md)** — Búsqueda híbrida PG 18 compatible con formato inline (`0` migraciones SQL), `<NamtrikInlineText language="namtrik" | "spanish" />`, `stripInlineFormatting`, `TermRow.tsx` móvil (`>= 1.25×` + divisor horizontal) y capturas en escritorio/móvil.
 - 📖 **[Catálogo Dinámico de las 46 Abreviaturas Gramaticales](docs/02-functional-modules/abbreviations-and-grammar.md)** — Clasificación lingüística oficial en cursiva lexicográfica accesible e insignias interactivas.
-- 🔊 **[Sistema Multimedia Escalonado y Experiencia Offline Rural](docs/02-functional-modules/cultural-media-experience.md)** — Pipeline `WebP`, streaming mismo origen `200`/`206`, Lightbox `<dialog>` *top-layer* y `LocalStorageAdapter`.
-- 🏛️ **[Gobierno Editorial, Ratificación Cultural y Gestión Taxonómica](docs/02-functional-modules/editorial-governance-workflow.md)** — Hero/DAM (`Spec 017`), `PUBLIC_ACCESS_ENABLED`, sesiones resilientes, papelera y auditoría inmutable.
+- 🔊 **[Sistema Multimedia Escalonado y Experiencia Offline Rural](docs/02-functional-modules/cultural-media-experience.md)** — Límites por formato, validación *magic bytes* + MPEG Layer III (`4` bytes), CDR WebP, streaming `200`/`206` con allowlist `10` MIMEs + `415` fail-closed, Lightbox `<dialog>` *top-layer* y escaneo ClamAV diario en CI.
+- 🏛️ **[Gobierno Editorial, Ratificación Cultural y Gestión Taxonómica](docs/02-functional-modules/editorial-governance-workflow.md)** — Hero/DAM (`Spec 017`), micro-barra editorial accesible en `/admin` (`CampoNamtrik` `none | italic | full`), `PUBLIC_ACCESS_ENABLED`, sesiones resilientes y auditoría inmutable.
 
 ### 4. 🏗️ [Arquitectura Conceptual y Despliegue del Sistema](docs/03-architecture/README.md)
 - 🌐 **[Topología del Sistema, Monorepo y Clean Architecture](docs/03-architecture/system-topology.md)**
 - 🚀 **[Arquitectura de Despliegue y Operación (`$0 USD` — arc42 §7)](docs/03-architecture/deployment-and-operations.md)**
 - 🗄️ **[Modelo Conceptual de Dominio](docs/03-architecture/domain-model-conceptual.md)**
 - 🎨 **[Arquitectura Frontend, Sistema de Diseño y PWA](docs/03-architecture/frontend-design-system.md)**
-- 🛡️ **[Soberanía de Datos Indígenas (CARE) y Postura de Seguridad](docs/03-architecture/data-sovereignty-and-security.md)**
+- 🛡️ **[Soberanía de Datos Indígenas (CARE) y Postura de Seguridad](docs/03-architecture/data-sovereignty-and-security.md)** & **[Política de Seguridad (`SECURITY.md`)](SECURITY.md)**
 
 ### 5. 💡 [Registros de Decisiones Arquitectónicas (`ADR-0001` – `ADR-0016`)](docs/04-adr/README.md)
 - 📝 [ADR-0001: Adopción de Spec-Driven Development (SDD)](docs/04-adr/ADR-0001-spec-driven-development.md)
@@ -121,7 +121,7 @@ Explora cada sección según tu rol o necesidad (informes ejecutivos, evaluació
 - **Entidad Titular**: **Cabildo Indígena del Resguardo de Guambia** (Cauca, Colombia)
   - *Máma*, Liliana Pechené Muelas — Gobernadora
   - *Taita*, Esteban Ussa Tombé — Vicegobernador
-- **Investigación y Curaduría Lingüística**: **Equipo Lingüístico Misak** (`lingumisak@gmail.com` · `cabildoguambia@yahoo.es`)
+- **Investigación y Curaduría Lingüística**: **Equipo Lingüístico Misak** (canales institucionales del Cabildo y repositorio oficial `TuMyXx93`; reportes de vulnerabilidades exclusivamente mediante **GitHub Security Advisories**, ver [`SECURITY.md`](SECURITY.md)).
 - **Propiedad Intelectual Colectiva**: Todo el contenido lingüístico, simbólico, taxonómico y audiovisual en lengua **Namtrik** pertenece de manera inalienable al patrimonio colectivo del **Pueblo Indígena Misak**. La documentación técnica de este repositorio se publica con fines informativos, académicos y de transparencia institucional.
 
 ---
@@ -130,5 +130,5 @@ Explora cada sección según tu rol o necesidad (informes ejecutivos, evaluació
   <b>Wamtɵrmarɵpik — Diccionario Misak</b> · Preservación digital y soberanía lingüística del <b>Pueblo Indígena Misak</b>.
 </p>
 
-[shot-home]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.home.webp?v=0.8.0
-[shot-movil1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil1.webp?v=0.8.0
+[shot-home]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/1.home.webp?v=0.9.0
+[shot-movil1]: https://pub-f4bbdbcc77a049858b71eaebcbec7e58.r2.dev/screenshots/movil1.webp?v=0.9.0

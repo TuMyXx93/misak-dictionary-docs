@@ -1,12 +1,12 @@
 # Hoja de Ruta Estratégica (Roadmap) 🛣️
 
-Este documento presenta el estado de avance real de **`Wamtɵrmarɵpik — Diccionario Misak`** al cierre de la versión consolidada **`v0.8.0`** (`Spec 001` – `Spec 021`) y las siguientes etapas planificadas junto al **Equipo Lingüístico Misak** y el **Cabildo Indígena del Resguardo de Guambia**.
+Este documento presenta el estado de avance real de **`Wamtɵrmarɵpik — Diccionario Misak`** al cierre de la versión consolidada **`v0.9.0`** (`Spec 001` – `Spec 023`) y las siguientes etapas planificadas junto al **Equipo Lingüístico Misak** y el **Cabildo Indígena del Resguardo de Guambia**.
 
 ---
 
 ## 🟢 Fase 1: Fundación Arquitectónica y Gobernanza SDD (Completada ✅)
 
-- [x] **Monorepo Modular y Calidad Automatizada**: Node.js `24.15.0` LTS, `pnpm 10.20`, TypeScript `5.9.3` y **Biome `2.4.6`** (`515` archivos / `0` errores).
+- [x] **Monorepo Modular y Calidad Automatizada**: Node.js `24.15.0` LTS, `pnpm 10.20`, TypeScript `5.9.3` y **Biome `2.4.6`** (`518` archivos / `0` errores).
 - [x] **Metodología Spec-Driven Development (`Spec 001`, `ADR-0001`, `ADR-0002`)**: Constitución del proyecto (`L0`), especificaciones EARS + Gherkin y `16` ADRs (`ADR-0001`..`ADR-0016`).
 - [x] **Seguridad Institucional y RBAC (`Spec 002`, `Spec 008`, `ADR-0004`)**: Cifrado **Argon2id**, sesión híbrida en memoria con cookies `HttpOnly` y **6 roles institucionales**.
 
@@ -30,20 +30,25 @@ Este documento presenta el estado de avance real de **`Wamtɵrmarɵpik — Dicci
 
 ---
 
-## 🟡 Fase 4: Ratificación `C5`–`C6`, Cursivas OOXML `C7`+ y Apertura Pública (En Progreso 🔄)
+## 🟢 Fase 4: Formato Inline Editorial y Seguridad en `7` Capas (Completada ✅ — `v0.9.0`)
 
-- [ ] **Preservación de Cursivas OOXML para `C7`+ (`ooxmlWorkbookReader.ts` + `/admin`)**:
-  - Capturar automáticamente las corridas en cursiva (`<r><rPr><i/></rPr>`) de futuras entregas `.xlsm` como marcado `_texto_` en `ooxmlWorkbookReader.ts` y habilitar un botón explícito de **Cursiva** en el editor de `/admin`, eliminando la dependencia del glosario puente `C1`–`C6`.
+- [x] **Motor Dual Inline, `TermRow` Móvil, Micro-Barra `/admin` y OOXML `<b/>`/`<i/>` (`Spec 022`)**: Soporte `**negrita**`, `_cursiva_` y `**_combinado_**` (`0` `dangerouslySetInnerHTML`, `0` WYSIWYG, **`0 B` extra** en `8` `.woff2` de `Andika` + `Noto Sans`), `stripInlineFormatting` en atributos accesibles, `TermRow.tsx` móvil (`Namtrik / Castellano >= 1.25×` + divisor horizontal), micro-barra accesible `CampoNamtrik` (`none | italic | full`, `role="toolbar"`, `>= 44px`, `Ctrl/Cmd+B`/`I`, `aria-live`), compatibilidad PG 18 con `0` migraciones SQL (`14/14` `searchRankingMisak`) y preservación de runs `<b/>`/`<i/>` en `.xlsm` para `C7`+.
+- [x] **Defensa en `7` Capas, ClamAV Asíncrono en CI y Política [`SECURITY.md`](../../SECURITY.md) (`Spec 023`)**: Escaneo antimalware diario `.github/workflows/scan-media-r2.yml` (`clamav/clamav:stable`, `` `$0 USD` ``, `eicar-dry-run` sin literal en Git, cuarentena forense `quarantine/<TS>/` + `.forensic.json` previa `head-object`, `0` escrituras Neon), cierre del bypass BOM UTF-16LE en MP3 (`detectDangerousSignature` + MPEG Layer III `4` bytes), allowlist cerrada de `10` MIMEs + `415 INVALID_MEDIA_CONTENT_TYPE`, `nosniff`, cotas anti-*ZIP bomb* en `ooxmlWorkbookReader.ts` y reporte responsable vía **GitHub Security Advisories**.
+
+---
+
+## 🟡 Fase 5: Ratificación `C5`–`C6`, Apertura Pública y Campos `C7`+ (En Progreso 🔄)
+
 - [ ] **Ratificación Cultural de `C5`–`C6` y Apertura de `PUBLIC_ACCESS_ENABLED`**:
   - Revisión y ratificación comunitaria de *Tusrmera* (`C5`) y *Namui nu pirɵ* (`C6`) en `/admin/revision`, carga progresiva de pronunciaciones e ilustraciones en `/admin/medios`, y transición controlada de `PUBLIC_ACCESS_ENABLED=true` junto con `VITE_ROBOTS_POLICY=allow` para apertura pública.
 - [ ] **Identidad Visual Oficial del Equipo Lingüístico Misak**:
   - Diseño y ratificación del **Logo oficial del Equipo Lingüístico Misak** (según [`docs/00-ai-context/linguistic-team-brand-brief.md`](../00-ai-context/linguistic-team-brand-brief.md)) para la tercera tarjeta 3D en `/#simbolos`.
 - [ ] **Ingesta Futura de `C7`+ (*Namui nu isuik*, *Srɵ wammera*) y Retiro Controlado de Tablas Heredadas**:
-  - Incorporación de nuevos campos semánticos sobre la arquitectura extensible a `N` slots, junto con la migración Prisma dedicada para retirar las tablas heredadas vacías (`Opción B` de `ADR-0007`) tras respaldo verificado.
+  - Incorporación de nuevos campos semánticos aprovechando la preservación OOXML de formato inline (`Spec 022`) sobre la arquitectura extensible a `N` slots, junto con la migración Prisma dedicada para retirar las tablas heredadas vacías (`Opción B` de `ADR-0007`) tras respaldo verificado.
 
 ---
 
-## 🔵 Fase 5: Secciones Educativas Dinámicas y Expansión Semántica (Próxima Etapa 📅)
+## 🔵 Fase 6: Secciones Educativas Dinámicas y Expansión Semántica (Próxima Etapa 📅)
 
 - [ ] **Módulo Educativo Infantil y Pedagógico 100 % Dinámico**:
   - Secciones interactivas para el aprendizaje escolar del Namtrik gobernadas desde el panel editorial.
